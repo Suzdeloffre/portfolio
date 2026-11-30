@@ -1,0 +1,722 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "welcome": "Welcome to the portfolio of a Computer Science student",
+    "title": "Portfolio",
+    "name": "Suzanne Deloffre",
+    "formation": "3rd-year CS Bachelor's student — IUT Nord Franche-Comté (Belfort)",
+    "alternance": "Application development, data analysis — 14-month apprenticeship at EFS"
+  },
+  "about": {
+    "title": "About",
+    "intro": "I am a third-year Computer Science student at IUT de Belfort. From September 2025 to November 2026, I worked as an apprentice in the IT department of the Établissement français du sang (EFS) in Besançon, where I built two internal tools and provided IT support.\n\nMy background is non-linear: literature, hospitality, then computer science. It taught me to listen to non-technical users and explain technical issues clearly, which I practised with the laboratory teams at the Dijon biobank.\n\nI am looking for a 14-week internship starting in January, followed by further studies (Master's or engineering school). I have played the cello for ten years and dance Argentine tango; my interest in data from this community led to my ticketing analysis project.",
+    "watchTitle": "Tech Watch & Research",
+    "watchSources": [
+      "Cypress vs Playwright comparison (July 2026) — Playwright chosen for SSO support",
+      "Barcode terminal comparison Zebra TC22 / Honeywell EDA52 (Sept. 2026)",
+      "CERT-FR / ANSSI, Le Monde Informatique, GitHub Trending"
+    ],
+    "languagesTitle": "Languages",
+    "languages": [
+      "English: B2",
+      "Italian: B1",
+      "Spanish: A2",
+      "Russian: A1"
+    ],
+    "cvLabel": "Download my CV",
+    "softSkillsTitle": "Soft Skills",
+    "softSkills": [
+      "Adapting to changing needs",
+      "Communicating with non-technical users",
+      "Writing clear documentation",
+      "Planning and adjusting",
+      "Testing methodically",
+      "Critical analysis",
+      "Finding solutions independently"
+    ],
+    "hobbiesTitle": "Hobbies & Interests",
+    "hobbies": [
+      {
+        "emoji": "🎻",
+        "label": "Cello",
+        "detail": "10 years at CRR de Besançon"
+      },
+      {
+        "emoji": "💃",
+        "label": "Argentine Tango",
+        "detail": "Dance and cultural data analysis"
+      }
+    ]
+  },
+  "experiences": {
+    "title": "Background",
+    "items": [
+      {
+        "id": "exp1",
+        "year": "Sept. 2025 – Nov. 2026",
+        "title": "Software Development & IT Support Apprentice",
+        "company": "EFS Bourgogne-Franche-Comté, Besançon",
+        "description": "Two internal business tools developed; national and local IT support; technical documentation; unit and functional testing.",
+        "photo": "exp-efs"
+      },
+      {
+        "id": "exp2",
+        "year": "2024 – present",
+        "title": "Bachelor's in Computer Science (BUT)",
+        "company": "IUT Nord Franche-Comté, Belfort",
+        "description": "Ongoing degree (3rd year).",
+        "photo": "exp-iut"
+      },
+      {
+        "id": "exp3",
+        "year": "Oct. 2023 – Aug. 2024",
+        "title": "Administrative Assistant",
+        "company": "CIO de Besançon",
+        "description": "Modernisation of the public digital guidance interface; weekly documentary watch; reception and appointments.",
+        "photo": "exp-cio"
+      },
+      {
+        "id": "exp4",
+        "year": "2023",
+        "title": "Hospitality Receptionist / Housekeeper Diploma",
+        "company": "Cours Hôtelier de Besançon",
+        "description": "Guest reception, floor management and housekeeping duties.",
+        "photo": "exp-hotel"
+      },
+      {
+        "id": "exp5",
+        "year": "2021 – 2022",
+        "title": "1st Year Bachelor's in Modern Literature",
+        "company": "UFR SLHS, Besançon",
+        "description": "",
+        "photo": "exp-lettres"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "categories": [
+      {
+        "id": "languages",
+        "label": "Programming Languages",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": "Très bon"
+          },
+          {
+            "name": "PHP",
+            "level": "Bon"
+          },
+          {
+            "name": "Java",
+            "level": "Bon"
+          },
+          {
+            "name": "Python",
+            "level": "Bon"
+          },
+          {
+            "name": "PowerShell",
+            "level": "Maîtrisé"
+          },
+          {
+            "name": "HTML / CSS",
+            "level": "Bon"
+          },
+          {
+            "name": "Kotlin",
+            "level": "Moyen"
+          },
+          {
+            "name": "C / C# / C++ / Swift",
+            "level": "Novice"
+          }
+        ]
+      },
+      {
+        "id": "frameworks",
+        "label": "Frameworks & Environments",
+        "skills": [
+          {
+            "name": "Vue.js / Vite",
+            "level": "Moyen"
+          },
+          {
+            "name": "Node.js / Axios",
+            "level": "Moyen"
+          },
+          {
+            "name": "Bootstrap",
+            "level": "Bon"
+          },
+          {
+            "name": ".NET WinForms",
+            "level": "Bon"
+          },
+          {
+            "name": "Playwright",
+            "level": "Bon"
+          },
+          {
+            "name": "Flutter",
+            "level": "Novice"
+          }
+        ]
+      },
+      {
+        "id": "databases",
+        "label": "Databases",
+        "skills": [
+          {
+            "name": "Oracle",
+            "level": "Bon"
+          },
+          {
+            "name": "MySQL / MariaDB",
+            "level": "Bon"
+          },
+          {
+            "name": "PostgreSQL",
+            "level": "Moyen"
+          },
+          {
+            "name": "SQLite / MongoDB",
+            "level": "Moyen"
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "label": "Tools & Systems",
+        "skills": [
+          {
+            "name": "VS Code / IntelliJ / PyCharm / DataGrip",
+            "level": "Bon"
+          },
+          {
+            "name": "Git / GitHub",
+            "level": "Bon"
+          },
+          {
+            "name": "Linux (Debian) / Windows",
+            "level": "Bon"
+          },
+          {
+            "name": "Jenkins / Gradle / Maven",
+            "level": "Moyen"
+          },
+          {
+            "name": "Figma / Unity",
+            "level": "Moyen"
+          }
+        ]
+      }
+    ],
+    "levels": {
+      "Novice": "Beginner",
+      "Moyen": "Intermediate",
+      "Bon": "Good",
+      "Très bon": "Very good",
+      "Maîtrisé": "Proficient"
+    },
+    "voyage": "Journey to",
+    "colSkill": "Skill",
+    "colLevel": "Level"
+  },
+  "projects": {
+    "title": "Projects",
+    "readMore": "Read more",
+    "close": "Close",
+    "tech": "Technologies",
+    "dates": "Dates",
+    "context": "Context & Goals",
+    "problem": "Features",
+    "solution": "Challenges & Solutions",
+    "difficulties": "Role & Method",
+    "learnings": "Skills applied",
+    "critique": "Next steps & Reflection",
+    "items": [
+      {
+        "id": "verifetiquette",
+        "numId": 1,
+        "groupe": "alternance",
+        "statut": "completed",
+        "annee": "2025-2026",
+        "title": "VerifEtiquette: securing sample preparation at the Dijon biobank",
+        "shortTitle": "VerifEtiquette",
+        "image": "/images/projets/verifetiquette.webp",
+        "dates": "Sept. 2025 – Apr. 2026",
+        "lien": "",
+        "competences": [
+          "Requirements analysis",
+          "Process modelling",
+          "Interface development",
+          "Acceptance testing",
+          "Technical documentation"
+        ],
+        "tech": [
+          "PowerShell",
+          ".NET WinForms",
+          "ZPL",
+          "Regular expressions",
+          ".ini file"
+        ],
+        "summary": "A program that enforces the right sequence of steps when preparing blood samples at the EFS biobank in Dijon, and visibly blocks any labelling error.",
+        "stamp": "timbre",
+        "details": {
+          "resume": "At the EFS biobank in Dijon, technicians prepare blood samples (\"straws\") for research laboratories. A labelling error makes the sample unusable. I built a program that enforces the right sequence of steps and visibly blocks any error.",
+          "contexte": "Apprenticeship project at the Établissement français du sang (French blood service), from September 2025 to April 2026, carried out on my own with the biobank teams (about ten users, a few operations per month). Deployed in March 2026; user acceptance testing ended in April 2026.",
+          "objectifs": [
+            "Replace a way of working with no defined process: each technician worked in whatever order they wanted, sometimes transferring the straws before printing the tube label.",
+            "Avoid wrong or forgotten labels and mismatched straws, which made samples unusable. I have no figures on losses before the tool."
+          ],
+          "fonctionnalites": [
+            "Enforces an order: reading the request form, printing the label, sticking the label on the tube before the transfer, scanning each straw one after the other.",
+            "Blocks on error, with a visible signal, without losing the operation in progress.",
+            "Checks the authorised technician's sign-off.",
+            "Keeps a timestamped log of every operation in a file.",
+            "Settings can be changed without touching the code, in an .ini file: printer, log folder, list of sign-offs."
+          ],
+          "defis": [
+            {
+              "probleme": "A process that had never been written down, especially regarding when to stick the label.",
+              "solution": "A workflow drawn from the first meeting, validated with the biobank and updated at every exchange."
+            },
+            {
+              "probleme": "A need that grew: barcode checking, then log files, then checking technicians' sign-offs.",
+              "solution": "A modular architecture that made it possible to add each need without starting over."
+            },
+            {
+              "probleme": "ZPL printing: my workstation did not have the right printer drivers.",
+              "solution": "In Dijon, the Zebra printer is installed as \"Generic / Text Only\"; the ZPL file is sent to it as text and the printer converts it."
+            },
+            {
+              "probleme": "The barcode scanner: the key sent at the end of a scan was not the same in Besançon and at the biobank, and Escape triggered the \"back\" button.",
+              "solution": "Problem observed on site, behaviour reproduced with a test scanner, then a MouseClick event used instead of Click. Fix deployed the same day."
+            },
+            {
+              "probleme": "Two bugs found during acceptance testing: a hyphen in the barcode key broke validation; an error message cleared too early made it look like an error on an empty field.",
+              "solution": "Fixed by going back over the acceptance test table (validation order, initialisation order of two variables)."
+            }
+          ],
+          "role": "Sole developer: gathering requirements with users, workflow, development, acceptance testing, deployment by remote control of the workstation concerned, documentation published on the EFS national wiki so that support can step in without me.",
+          "evolutions": "A single window with dynamic content rather than several successive windows: it would make the code lighter and easier to maintain. I have already factored the repeated elements (Cancel button, titles) into utility functions.",
+          "traces": [
+            {
+              "src": "/images/traces/initialiserChemintraceVerifEtiquette.png",
+              "alt": "Log path initialisation: reading the .ini file, then checks (network drive, folder, write permissions)."
+            },
+            {
+              "src": "/images/traces/ficheInitiVerifEtiquette2.png",
+              "alt": "National wiki documentation sheet: configuration file."
+            },
+            {
+              "src": "/images/traces/ficheInitiVerifEtiquette4.png",
+              "alt": "National wiki documentation sheet: possible malfunctions."
+            },
+            {
+              "src": "/images/traces/workFlowverifEtiquette.png",
+              "alt": "Workflow of the decanting process, validated with the biobank."
+            },
+            {
+              "src": "/images/traces/scanVerifAutoverifetiquette.png",
+              "alt": "Scan handler: format validation, comparison with the reference code, error reported without closing the form."
+            },
+            {
+              "src": "/images/traces/rapportTestLivrable2Dedale.png",
+              "alt": "VerifEtiquette acceptance test report. (File name to check: it contains \"Dedale\".)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dedale-stock",
+        "numId": 2,
+        "groupe": "alternance",
+        "statut": "in production (deliverable 4 unfinished)",
+        "annee": "2025-2026",
+        "title": "Stock management module in DEDALE",
+        "shortTitle": "DEDALE Stock",
+        "image": "/images/projets/dedale-stock.webp",
+        "dates": "Jan. 2026 – Nov. 2026",
+        "lien": "",
+        "competences": [
+          "Integration into an existing application",
+          "Database modelling",
+          "Web development",
+          "Planning by deliverables",
+          "Automated testing"
+        ],
+        "tech": [
+          "PHP",
+          "Oracle",
+          "JavaScript",
+          "AJAX",
+          "Bootstrap",
+          "Playwright"
+        ],
+        "summary": "Module for tracking small IT equipment added to the regional DEDALE application: barcode scanning, movement history, threshold alerts.",
+        "stamp": "timbre2",
+        "details": {
+          "resume": "The Besançon IT department lends cables, mice and privacy filters to users, but did not track this stock: orders were placed when the shortage was noticed, often too late. I added to the regional DEDALE application a module that tracks the stock, records every movement by barcode scan and warns when a threshold is reached.",
+          "contexte": "Apprenticeship project at EFS, from January to November 2026, developed on my own inside the regional DEDALE application (code from the 2000s), with reviews by a colleague from the development team. Project split into 4 deliverables: the first three are delivered and the module has been in production since late July 2026; the fourth could not be finished before the end of my apprenticeship. The module was presented to the regional IT department; its specifications were validated by the IT asset manager.",
+          "objectifs": [
+            "Give the IT asset manager a view of the stock status and inventory.",
+            "Keep a record of every movement.",
+            "Alert before running out, to avoid orders placed too late."
+          ],
+          "fonctionnalites": [
+            "Successive scanning of EAN codes with a barcode scanner, with no handling between two products (scan buffer).",
+            "Stock inventory in the database (the inventory carried out in June was imported into it); creating, editing and deactivating items and categories.",
+            "Movement history with search and sorting; a movement can be cancelled up to 10 days later, flagged visually with the date and user; a history entry for every manual change of quantity.",
+            "Threshold alerts with three states (not handled, in progress, handled), a follow-up comment and a visual banner."
+          ],
+          "defis": [
+            {
+              "probleme": "Old code and an unintuitive database, with deprecated functions.",
+              "solution": "A data dictionary and a logical model written to find my way around, reviewed throughout the project."
+            },
+            {
+              "probleme": "Following existing conventions: the application's functions looked for a primary key ending in \"_cle\".",
+              "solution": "Renaming my keys rather than rewriting the application's functions."
+            },
+            {
+              "probleme": "A product could be chosen by scan or from a list, which created two variables and inconsistencies.",
+              "solution": "A single product key and a product–EAN list loaded when the page starts, instead of an SQL query on every scan."
+            },
+            {
+              "probleme": "The scan buffer: a change of product during a session.",
+              "solution": "The pending scan is saved automatically when the product changes and when the countdown expires."
+            },
+            {
+              "probleme": "The existing input-cleaning function also encoded text as HTML, which broke the saving of accented characters.",
+              "solution": "A dedicated cleaning function, validated with a colleague."
+            },
+            {
+              "probleme": "A method of the application created a form inside a form.",
+              "solution": "Replaced with HTML submit buttons."
+            },
+            {
+              "probleme": "A delay of more than a month, due to maintenance tasks (for example preparing workstations for the new apprentices) and to errors that do not show on screen, not planned in the schedule.",
+              "solution": "Priorities reassessed and some features postponed to later deliverables."
+            }
+          ],
+          "role": "Sole developer of the module: specifications with version history, modelling of the new tables in the existing Oracle database, PHP and JavaScript development, test reports for each deliverable, automated Playwright tests (completed), presentations to the steering committee and the regional IT department. Testing tool chosen after a comparison: Playwright selected over Cypress for its handling of DEDALE's single sign-on (SSO), its CI/CD integration, its reports and because it is free.",
+          "evolutions": "Still to do (deliverable 4):\n- Email alerts: started and tested in the development environment.\n- Printing EAN labels in ZPL: internal codes are generated, printing is not finished.\n- Mobile scanning terminal: comparison of two models (Zebra TC22 and Honeywell EDA52), quote requested; the initial idea was a Raspberry Pi.\n- User roles and a neutral account for the terminal.\n- Version control: the code is archived by hand as a ZIP; the next step is a Git repository.\n\nWhat I would do differently next time: plan a margin in the schedule for support tasks and debugging.",
+          "traces": [
+            {
+              "src": "/images/traces/soumettreBuffer.png",
+              "alt": "JavaScript function submitting the scan buffer."
+            },
+            {
+              "src": "/images/traces/onsessionExpired.png",
+              "alt": "Scan session expiry function."
+            },
+            {
+              "src": "/images/traces/MLDdedale.png",
+              "alt": "Logical data model: existing tables (pink) and the module's new tables (blue)."
+            },
+            {
+              "src": "/images/traces/cdcDedaleHistorique.png",
+              "alt": "Data dictionary of the history table."
+            },
+            {
+              "src": "/images/traces/ganntDedaleprevi.png",
+              "alt": "Planned Gantt chart of the project in six deliverables."
+            },
+            {
+              "src": "/images/traces/rapportTestLivrable2Dedale1.png",
+              "alt": "Deliverable 2 test report."
+            },
+            {
+              "src": "/images/traces/critereRecetteCadreProjetDedale.png",
+              "alt": "Specifications: acceptance criteria and version history."
+            }
+          ]
+        }
+      },
+      {
+        "id": "plazatango-billetterie",
+        "numId": 3,
+        "groupe": "personnel",
+        "statut": "completed",
+        "annee": "2025-2026",
+        "title": "Ticket sales analysis of the PlazaTango festival (2022-2026)",
+        "shortTitle": "PlazaTango Tickets",
+        "image": "/images/projets/plazatango.webp",
+        "dates": "June 2026 – Oct. 2026",
+        "lien": "https://github.com/Suzdeloffre/PlazaTango-billetterie",
+        "competences": [
+          "Data cleaning",
+          "Statistical analysis",
+          "Data visualisation",
+          "Writing a report for a non-technical audience",
+          "Critical thinking"
+        ],
+        "tech": [
+          "Python",
+          "pandas",
+          "NumPy",
+          "Matplotlib",
+          "Seaborn",
+          "Jupyter"
+        ],
+        "summary": "Using five years of anonymised ticket sales, an analysis of a tango festival audience's behaviour and recommendations to build participant loyalty.",
+        "stamp": "timbre3",
+        "details": {
+          "resume": "The PlazaTango association organises a tango festival in Belfort. Using five years of anonymised ticket sales, I set out to understand who comes, how the audience returns from one year to the next, and which offers could make them want to come more often.",
+          "contexte": "Personal project, from June to October 2026, carried out on my own for the PlazaTango association. Data: 805 tickets, 601 orders, 247 buyers identified by an anonymised code, 2022 to 2026 editions. Deliverables: a Jupyter notebook and an 18-page report written for both technical and non-technical readers. The association found the report very thorough.",
+          "objectifs": [
+            "Understand the audience's behaviour.",
+            "Find out how to build their loyalty.",
+            "Come up with offers that encourage people to take part more or to come back every year."
+          ],
+          "fonctionnalites": [
+            "Cleaning: 12 labels harmonised between the ticketing platform and the programme, prices recalculated for the editions sold on another platform, 163 missing totals rebuilt, 30 mislabelled tickets reclassified, 44 incomplete tickets excluded.",
+            "Analysis: revenue by product, buying profiles, return rate by buyer cohort, purchase lead times.",
+            "Results: revenue goes from €6,730 (2024) to €7,925 (2026), with a dip to €6,175 in 2025 (+17.8% between 2024 and 2026); the Pass accounts for 30% of revenue in 2024 and 52% in 2026; Saturday accounts for 63% of masterclass tickets and 56% of milonga tickets sold individually; paid masterclass tickets drop from 62 to 46 while the offer grows from 6 to 8 classes; only 13% to 26% of buyers come back from one edition to the next, and a returning buyer does not spend more per edition (€79 vs €76): their value lies in their repeated attendance."
+          ],
+          "defis": [
+            {
+              "probleme": "Incomplete or mislabelled data (two ticketing platforms, different labels, missing totals).",
+              "solution": "Cleaning and rebuilding rules documented in the notebook and flagged in the report."
+            },
+            {
+              "probleme": "The data measures sales, not actual attendance, and Passes are not linked to an activity.",
+              "solution": "Conclusions are limited to sales, and hypotheses are kept separate from findings in the report."
+            },
+            {
+              "probleme": "The invoiced prices of the 2025 Passes differ from those in the programme (a possible €460 gap in revenue).",
+              "solution": "Invoiced amounts used and the gap flagged as a point to confirm."
+            },
+            {
+              "probleme": "The 2022 and 2023 editions had a different festival format.",
+              "solution": "Comparisons focused on 2024-2026."
+            }
+          ],
+          "role": "On my own: collecting the exports, cleaning, analysis, visualisations, writing the report and the recommendations.",
+          "evolutions": "Recommendations submitted for 2027, from the most solid to simple tests: build loyalty (presale reserved for past buyers, survey for those who did not return); clarify the Pass policy; reduce the number of paid masterclasses; test three packages on a small scale (Friday + Saturday, Saturday Pass \"Workshop + Ball\", early-bird price); make data collection more reliable (actual attendance, price paid).",
+          "traces": [
+            {
+              "src": "/images/traces/plazatango-rapport.pdf",
+              "alt": "PlazaTango 2022-2026 ticket sales analysis report."
+            },
+            {
+              "src": "",
+              "alt": "Revenue by edition. (Chart to export from the notebook.)"
+            },
+            {
+              "src": "",
+              "alt": "Share of Passes in revenue. (Chart to export from the notebook.)"
+            },
+            {
+              "src": "",
+              "alt": "Buyer return rate by cohort. (Chart to export from the notebook.)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "retrofutur",
+        "numId": 4,
+        "groupe": "personnel",
+        "statut": "in progress",
+        "annee": "2025-2026",
+        "title": "Retrofutur: a distraction-free phone home screen",
+        "shortTitle": "Retrofutur",
+        "image": "/images/projets/retrofutur.webp",
+        "dates": "Ongoing",
+        "lien": "https://github.com/Suzdeloffre/Retrofutur",
+        "competences": [
+          "Mobile development",
+          "Interface design",
+          "Using APIs"
+        ],
+        "tech": [
+          "Kotlin",
+          "Transit APIs (SNCF)"
+        ],
+        "summary": "Mobile app that replaces the phone's home screen with a minimal display: notifications, shortcuts to the essentials and transit timetables.",
+        "stamp": "timbre4",
+        "details": {
+          "resume": "Mobile app written in Kotlin that replaces the phone's home screen with just a few elements, to limit distraction.",
+          "contexte": "Ongoing personal project. Start date to be added.",
+          "objectifs": [],
+          "fonctionnalites": [
+            "Notifications shown in a box.",
+            "Icons giving access to messages, calls, WhatsApp and other apps.",
+            "Bus and train timetables displayed from transit APIs: works at times, still unstable."
+          ],
+          "defis": [
+            {
+              "probleme": "Bus and train timetable display sometimes fails.",
+              "solution": "Being fixed."
+            }
+          ],
+          "role": "Project carried out on my own.",
+          "evolutions": "- Calendar and to-do list on the home screen.\n- Stabilise the public transport display.",
+          "traces": [
+            {
+              "src": "",
+              "alt": "Screenshot of the app. (To be added.)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "farkle",
+        "numId": 5,
+        "groupe": "personnel",
+        "statut": "in progress",
+        "annee": "2025-2026",
+        "title": "Farkle: a mobile dice game",
+        "shortTitle": "Farkle",
+        "image": "/images/projets/farkle.webp",
+        "dates": "Ongoing",
+        "lien": "https://github.com/Suzdeloffre/Farkle",
+        "competences": [
+          "Mobile development",
+          "Game logic",
+          "Designing a teaching aid"
+        ],
+        "tech": [
+          "Kotlin",
+          "Android"
+        ],
+        "summary": "Android dice game inspired by Kingdom Come: Deliverance II, playable by two people locally, with a tutorial mode to learn the rules.",
+        "stamp": "timbre",
+        "details": {
+          "resume": "Dice game inspired by Kingdom Come: Deliverance II, developed in Kotlin for Android. Two players can take turns on the same device, and a tutorial feature explains the rules to those who do not know them.",
+          "contexte": "Ongoing personal project. Start date to be added. No public repository yet: it still needs to be created.",
+          "objectifs": [],
+          "fonctionnalites": [
+            "Two-player games, locally, taking turns.",
+            "Tutorial feature to learn the rules."
+          ],
+          "defis": [],
+          "role": "Project carried out on my own.",
+          "evolutions": "A cross-platform rewrite is being considered, with login, player account, game history and adding friends. For now, it is an idea, not development that has started.",
+          "traces": [
+            {
+              "src": "",
+              "alt": "Screenshot of the game. (To be added.)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lifequest",
+        "numId": 6,
+        "groupe": "personnel",
+        "statut": "in design",
+        "annee": "2025-2026",
+        "title": "LifeQuest: a personal ERP (in design)",
+        "shortTitle": "LifeQuest",
+        "image": "/images/projets/lifequest.webp",
+        "dates": "Ongoing",
+        "lien": "https://github.com/Suzdeloffre/LifeQuest-ERP",
+        "competences": [
+          "Requirements analysis",
+          "Software architecture"
+        ],
+        "tech": [],
+        "summary": "Project in design: an app that would bring together project management, inventory, budget, to-do list and calendar, with a game system for motivation.",
+        "stamp": "timbre2",
+        "details": {
+          "resume": "An app that would bring together project management, inventory, budget, to-do list and calendar, with a game system for motivation, to avoid juggling many apps. At this point, only the architecture and the requirements are being thought through.",
+          "contexte": "Personal project in design. No code written at this stage.",
+          "objectifs": [],
+          "fonctionnalites": [],
+          "defis": [],
+          "role": "Project carried out on my own.",
+          "evolutions": "Define the architecture and the requirements, then choose the technologies.",
+          "traces": []
+        }
+      }
+    ],
+    "prev": "Prev",
+    "next": "Next",
+    "prevAria": "Previous project",
+    "nextAria": "Next project",
+    "selectAria": "Project selection",
+    "postcard": "Post Card",
+    "sections": {
+      "resume": "In short",
+      "contexte": "Context",
+      "objectifs": "Goals",
+      "fonctionnalites": "Features",
+      "defis": "Challenges & solutions",
+      "role": "My role",
+      "competences": "Skills used",
+      "evolutions": "Next steps & hindsight",
+      "traces": "Evidence"
+    },
+    "problemLabel": "Problem",
+    "solutionLabel": "Solution",
+    "cardLeft": "Correspondence",
+    "cardRight": "Address",
+    "repoLink": "View the GitHub repository"
+  },
+  "contact": {
+    "title": "Contact",
+    "formTitle": "Contact",
+    "formSubtitle": "An internship, a question, a project? Write to me — I'm always happy to chat over a cup of coffee.",
+    "fields": {
+      "name": "Last name",
+      "firstname": "First name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "message": "Message"
+    },
+    "consent": "I agree to have my personal data stored to be contacted, for a maximum of 1 year.",
+    "consentYes": "Yes",
+    "consentNo": "No",
+    "send": "Send",
+    "successMsg": "Message sent successfully! I'll get back to you soon.",
+    "errorMsg": "An error occurred. Please try again or email me directly.",
+    "cups": [
+      {
+        "id": "email",
+        "label": "Email",
+        "value": "sc.deloffre@gmail.com",
+        "icon": "email"
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "value": "07 60 37 55 76",
+        "icon": "phone"
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "value": "github.com/Suzdeloffre",
+        "icon": "github",
+        "href": "https://github.com/Suzdeloffre"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/suzannedeloffre",
+        "icon": "linkedin",
+        "href": "https://linkedin.com/in/suzannedeloffre"
+      }
+    ],
+    "cupsHint": "☕ Click a cup to see the contact detail",
+    "open": "Open",
+    "copy": "Copy",
+    "copied": "✓ Copied"
+  },
+  "footer": {
+    "copy": "Portfolio Suzanne DELOFFRE — 2026",
+    "legal": "Legal notice",
+    "privacy": "Privacy policy",
+    "backToTop": "Back to top"
+  }
+}

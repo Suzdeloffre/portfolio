@@ -1,0 +1,421 @@
+# projects.md : contenu des projets pour le portfolio
+
+Source : document « Contenu du portfolio – Suzanne Deloffre », version du 28 novembre 2026.
+Ce fichier sert à générer `projects.json` (modèle : id, annee, titre, image, description, competences, technologies, dateDebut, dateFin, lien).
+Champs ajoutés par rapport au modèle : `titreCourt` (titre affiché sur la carte postale, le titre complet reste dans la fenêtre de détail), `groupe`, `statut`, `resume`, `contexte`, `objectifs`, `fonctionnalites`, `defis`, `role`, `evolutions`, `traces`.
+Une valeur vide (`""` ou `[]`) signifie « à compléter ». `lien` : dépôt GitHub du projet ; les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
+
+Règles de conversion :
+- Un bloc `## projet: ...` = un objet du tableau JSON, dans l'ordre du fichier.
+- `competences` et `technologies` sont des listes de textes courts.
+- `defis` est une liste d'objets `{ "probleme": ..., "solution": ... }`.
+- `traces` est une liste d'objets `{ "src": ..., "alt": ... }`. Les chemins d'image sont à adapter à ton dossier.
+- Les textes sont à garder tels quels (sans ajouter de chiffre ni de fait).
+
+À vérifier avant publication : accord de l'EFS pour les traces des projets d'alternance (workflow, wiki, schéma de base, dictionnaire de données) et accord de l'association PlazaTango pour publier ses chiffres.
+
+---
+
+## projet: verifetiquette
+
+- id: 1
+- groupe: alternance
+- statut: terminé
+- annee: 2025-2026
+- titre: VerifEtiquette : sécuriser la préparation d'échantillons à la biothèque de Dijon
+- titreCourt: VerifEtiquette
+- image: /images/projets/verifetiquette.webp
+- dateDebut: Sept. 2025
+- dateFin: Avr. 2026
+- lien: ""
+- competences: ["Analyse du besoin", "Modélisation de processus", "Développement d'interface", "Tests de recette", "Documentation technique"]
+- technologies: ["PowerShell", ".NET WinForms", "ZPL", "Expressions régulières", "Fichier .ini"]
+
+### description
+
+Programme qui impose le bon ordre des gestes lors de la préparation d'échantillons sanguins à la biothèque de l'EFS à Dijon, et bloque toute erreur d'étiquette de façon visible.
+
+### resume
+
+À la biothèque de l'EFS à Dijon, des techniciens préparent des échantillons sanguins (des « paillettes ») pour des laboratoires de recherche. Une erreur d'étiquette rend l'échantillon inutilisable. J'ai créé un programme qui impose le bon ordre des gestes et bloque toute erreur visible.
+
+### contexte
+
+Projet d'alternance à l'Établissement français du sang, de septembre 2025 à avril 2026, réalisé seule avec les équipes de la biothèque (environ dix utilisateurs, quelques opérations par mois). Déployé en mars 2026 ; la recette s'est terminée en avril 2026.
+
+### objectifs
+
+- Remplacer un fonctionnement sans processus défini : chaque technicien travaillait dans l'ordre qu'il voulait, parfois en transvasant les paillettes avant d'imprimer l'étiquette du tube.
+- Éviter les étiquettes erronées ou oubliées et les paillettes qui ne correspondent pas, qui rendaient des échantillons inutilisables. Je n'ai pas de chiffre sur les pertes avant l'outil.
+
+### fonctionnalites
+
+- Impose un ordre : lecture du formulaire de demande, impression de l'étiquette, étiquette collée sur le tube avant le transvasement, scan de chaque paillette l'une après l'autre.
+- Bloque en cas d'erreur, avec un signal visible, sans perdre l'opération en cours.
+- Vérifie le visa du technicien autorisé.
+- Garde une trace horodatée de chaque opération dans un fichier.
+- Paramètres modifiables sans toucher au code, dans un fichier .ini : imprimante, dossier des traces, liste des visas.
+
+### defis
+
+- probleme: Un processus qui n'avait jamais été écrit, notamment sur le moment où coller l'étiquette.
+  solution: Un workflow dessiné dès la première réunion, validé avec la biothèque et mis à jour à chaque échange.
+- probleme: Un besoin qui a grandi : vérification des codes-barres, puis fichiers de traces, puis vérification des visas des techniciens.
+  solution: Une architecture modulaire qui a permis d'ajouter chaque besoin sans tout reprendre.
+- probleme: L'impression en ZPL : mon poste n'avait pas les bons pilotes d'imprimante.
+  solution: À Dijon, l'imprimante Zebra est installée en « Generic / Text Only » ; le fichier ZPL lui est envoyé comme texte et elle le convertit.
+- probleme: La douchette : la touche envoyée en fin de scan n'était pas la même à Besançon et à la biothèque, et Échap déclenchait le bouton « retour ».
+  solution: Problème observé sur place, comportement reproduit avec une douchette de test, puis événement MouseClick à la place de Click. Correctif déployé le jour même.
+- probleme: Deux bugs de la recette : un tiret dans la clé du code-barres faussait la validation ; un message d'erreur effacé trop tôt faisait croire à une erreur sur un champ vide.
+  solution: Corrigés en reprenant le tableau de recette (ordre de validation, ordre d'initialisation de deux variables).
+
+### role
+
+Seule développeuse : recueil du besoin avec les utilisateurs, workflow, développement, tests de recette, déploiement par prise en main à distance du poste concerné, documentation publiée sur le wiki national de l'EFS pour que le support puisse intervenir sans moi.
+
+### evolutions
+
+Une fenêtre unique à contenu dynamique plutôt que plusieurs fenêtres successives : elle alourdirait moins le code et serait plus facile à maintenir. J'ai déjà factorisé les éléments répétés (bouton Annuler, titres) dans des fonctions utilitaires.
+
+### traces
+
+- src: /images/traces/initialiserChemintraceVerifEtiquette.png
+  alt: Initialisation du chemin des traces : lecture du fichier .ini puis vérifications (lecteur réseau, dossier, droits d'écriture).
+- src: /images/traces/ficheInitiVerifEtiquette2.png
+  alt: Fiche de documentation du wiki national : fichier de configuration.
+- src: /images/traces/ficheInitiVerifEtiquette4.png
+  alt: Fiche de documentation du wiki national : dysfonctionnements possibles.
+- src: /images/traces/workFlowverifEtiquette.png
+  alt: Workflow du processus de décantation, validé avec la biothèque.
+- src: /images/traces/scanVerifAutoverifetiquette.png
+  alt: Gestionnaire de scan : validation du format, comparaison au code de référence, erreur signalée sans fermer le formulaire.
+- src: /images/traces/rapportTestLivrable2Dedale.png
+  alt: Rapport de tests de recette de VerifEtiquette. (Nom de fichier à vérifier : il contient « Dedale ».)
+
+---
+
+## projet: dedale-stock
+
+- id: 2
+- groupe: alternance
+- statut: en production (livrable 4 non terminé)
+- annee: 2025-2026
+- titre: Module de gestion de stock dans DEDALE
+- titreCourt: Stock DEDALE
+- image: /images/projets/dedale-stock.webp
+- dateDebut: Janv. 2026
+- dateFin: Nov. 2026
+- lien: ""
+- competences: ["Intégration dans un existant", "Modélisation de base de données", "Développement web", "Planification par livrables", "Tests automatisés"]
+- technologies: ["PHP", "Oracle", "JavaScript", "AJAX", "Bootstrap", "Playwright"]
+
+### description
+
+Module de suivi du petit matériel informatique ajouté à l'application régionale DEDALE : scan de codes-barres, historique des mouvements, alertes de seuil.
+
+### resume
+
+Le service informatique de Besançon prête câbles, souris et filtres de confidentialité aux utilisateurs, mais ne suivait pas ce stock : on commandait quand on voyait le manque, souvent trop tard. J'ai ajouté à l'application régionale DEDALE un module qui suit le stock, enregistre chaque mouvement par scan de code-barres et prévient quand un seuil est atteint.
+
+### contexte
+
+Projet d'alternance à l'EFS, de janvier à novembre 2026, développé seule dans l'application régionale DEDALE (code des années 2000), avec relecture d'un collègue du pôle développement. Projet découpé en 4 livrables : les trois premiers sont livrés et le module est en production depuis fin juillet 2026 ; le quatrième n'a pas pu être terminé avant la fin de mon alternance. Le module a été présenté à la DSI régionale ; son cahier des charges a été validé par le gestionnaire de parc.
+
+### objectifs
+
+- Donner au gestionnaire de parc une vue de l'état du stock et de l'inventaire.
+- Garder une trace de chaque mouvement.
+- Alerter avant la rupture, pour éviter les commandes trop tardives.
+
+### fonctionnalites
+
+- Scan successif de codes EAN avec une douchette, sans manipulation entre deux produits (buffer de scan).
+- Inventaire du stock en base (l'inventaire réalisé en juin y a été intégré) ; création, modification et désactivation des articles et des catégories.
+- Historique des mouvements avec recherche et tri ; annulation d'un mouvement jusqu'à 10 jours après, signalée visuellement avec la date et l'utilisateur ; entrée d'historique à chaque modification manuelle de quantité.
+- Alertes de seuil avec trois états (non traitée, en cours, traitée), un commentaire de suivi et un bandeau visuel.
+
+### defis
+
+- probleme: Un code ancien et une base de données peu intuitive, avec des fonctions dépréciées.
+  solution: Un dictionnaire de données et un modèle logique écrits pour m'y retrouver, relus tout au long du projet.
+- probleme: Respecter les conventions existantes : les fonctions de l'application cherchaient une clé primaire terminée par « _cle ».
+  solution: Renommer mes clés plutôt que réécrire les fonctions de l'application.
+- probleme: Un produit pouvait être choisi par scan ou par liste, ce qui créait deux variables et des incohérences.
+  solution: Une seule clé produit et une liste produits-EAN chargée au démarrage de la page, au lieu d'une requête SQL à chaque scan.
+- probleme: Le buffer de scan : un changement de produit en cours de session.
+  solution: Enregistrement automatique du scan en attente au changement de produit et à l'expiration du compte à rebours.
+- probleme: La fonction existante de nettoyage des saisies encodait aussi le texte en HTML, ce qui cassait l'enregistrement des accents.
+  solution: Une fonction de nettoyage dédiée, validée avec un collègue.
+- probleme: Une méthode de l'application créait un formulaire dans un formulaire.
+  solution: Remplacement par des boutons de soumission HTML.
+- probleme: Un retard de plus d'un mois, dû aux missions de maintenance (par exemple la préparation des postes des nouveaux alternants) et à des erreurs qu'on ne voit pas à l'écran, non prévues au planning.
+  solution: Priorités réévaluées et certaines fonctionnalités reportées aux livrables suivants.
+
+### role
+
+Seule développeuse du module : cahier des charges avec historique des versions, modélisation des nouvelles tables dans la base Oracle existante, développement PHP et JavaScript, rapports de tests par livrable, tests automatisés Playwright (terminés), présentations au comité de pilotage et à la DSI régionale. Choix de l'outil de tests par comparatif : Playwright retenu face à Cypress pour sa gestion de l'authentification unique (SSO) de DEDALE, son intégration en CI/CD, ses rapports et sa gratuité.
+
+### evolutions
+
+Ce qui reste à faire (livrable 4) :
+- Envoi d'alertes par mail : commencé et testé en environnement de développement.
+- Impression des étiquettes EAN en ZPL : les codes internes sont générés, l'impression n'est pas terminée.
+- Terminal de scan mobile : comparatif de deux modèles (Zebra TC22 et Honeywell EDA52), devis demandé ; la piste initiale était un Raspberry Pi.
+- Rôles d'utilisateurs et compte neutre pour le terminal.
+- Suivi de versions : le code est archivé à la main en ZIP, l'étape suivante est un dépôt Git.
+
+Ce que je referais : prévoir dans le planning une marge pour les missions de support et pour le débogage.
+
+### traces
+
+- src: /images/traces/soumettreBuffer.png
+  alt: Fonction de soumission du buffer de scan en JavaScript.
+- src: /images/traces/onsessionExpired.png
+  alt: Fonction d'expiration de la session de scan.
+- src: /images/traces/MLDdedale.png
+  alt: Modèle logique de données : tables existantes (rose) et nouvelles tables du module (bleu).
+- src: /images/traces/cdcDedaleHistorique.png
+  alt: Dictionnaire de données de la table d'historique.
+- src: /images/traces/ganntDedaleprevi.png
+  alt: Diagramme de Gantt prévisionnel du projet en six livrables.
+- src: /images/traces/rapportTestLivrable2Dedale1.png
+  alt: Rapport de tests du livrable 2.
+- src: /images/traces/critereRecetteCadreProjetDedale.png
+  alt: Cahier des charges : critères de recette et historique des versions.
+
+---
+
+## projet: plazatango-billetterie
+
+- id: 3
+- groupe: personnel
+- statut: terminé
+- annee: 2025-2026
+- titre: Analyse de la billetterie du festival PlazaTango (2022-2026)
+- titreCourt: Billetterie PlazaTango
+- image: /images/projets/plazatango.webp
+- dateDebut: Juin 2026
+- dateFin: Oct. 2026
+- lien: https://github.com/Suzdeloffre/PlazaTango-billetterie
+- competences: ["Nettoyage de données", "Analyse statistique", "Visualisation de données", "Rédaction d'un rapport pour un public non technique", "Esprit critique"]
+- technologies: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter"]
+
+### description
+
+À partir de cinq ans de ventes de billets anonymisées, analyse du comportement du public d'un festival de tango et recommandations pour fidéliser les participants.
+
+### resume
+
+L'association PlazaTango organise un festival de tango à Belfort. À partir de cinq ans de ventes de billets anonymisées, j'ai cherché à comprendre qui vient, comment le public revient d'une année à l'autre, et quelles offres pourraient lui donner envie de venir plus souvent.
+
+### contexte
+
+Projet personnel, de juin à octobre 2026, réalisé seule pour l'association PlazaTango. Données : 805 billets, 601 commandes, 247 acheteurs identifiés par un code anonymisé, éditions 2022 à 2026. Livrables : un notebook Jupyter et un rapport de 18 pages écrit pour un lecteur technique comme non technique. L'association a jugé le rapport très complet.
+
+### objectifs
+
+- Comprendre le comportement du public.
+- Trouver comment le fidéliser.
+- Imaginer des offres qui incitent à participer davantage ou à revenir chaque année.
+
+### fonctionnalites
+
+- Nettoyage : 12 libellés harmonisés entre la billetterie et le programme, prix recalculés pour les éditions vendues sur une autre plateforme, 163 totaux manquants reconstitués, 30 billets mal étiquetés reclassés, 44 billets non aboutis exclus.
+- Analyse : chiffre d'affaires par produit, profils d'achat, taux de retour par cohorte d'acheteurs, délais d'achat.
+- Résultats : le chiffre d'affaires passe de 6 730 € (2024) à 7 925 € (2026), avec un creux à 6 175 € en 2025 (+17,8 % entre 2024 et 2026) ; le Pass représente 30 % du chiffre d'affaires en 2024 et 52 % en 2026 ; le samedi concentre 63 % des billets de masterclass et 56 % des billets de milonga vendus à l'unité ; les billets de masterclass payants passent de 62 à 46 alors que l'offre passe de 6 à 8 cours ; seuls 13 % à 26 % des acheteurs reviennent d'une édition à la suivante, et un revenant ne dépense pas plus par édition (79 € contre 76 €) : sa valeur tient à sa présence répétée.
+
+### defis
+
+- probleme: Des données incomplètes ou mal étiquetées (deux plateformes de billetterie, libellés différents, totaux manquants).
+  solution: Règles de nettoyage et de reconstitution documentées dans le notebook et signalées dans le rapport.
+- probleme: Les données mesurent des ventes, pas la présence réelle, et les Pass ne sont pas rattachés à une activité.
+  solution: Les conclusions sont limitées aux ventes, et les hypothèses sont distinguées des constats dans le rapport.
+- probleme: Les prix facturés des Pass 2025 diffèrent de ceux du programme (écart possible de 460 € sur le chiffre d'affaires).
+  solution: Montants facturés retenus et écart signalé comme point à confirmer.
+- probleme: Les éditions 2022 et 2023 ont un autre format de festival.
+  solution: Comparaisons centrées sur 2024-2026.
+
+### role
+
+Seule : collecte des exports, nettoyage, analyse, visualisations, rédaction du rapport et des recommandations.
+
+### evolutions
+
+Recommandations remises pour 2027, de la plus solide aux simples tests : fidéliser (prévente réservée aux anciens acheteurs, questionnaire aux non-revenants) ; clarifier la politique de Pass ; réduire le nombre de masterclasses payantes ; tester à petite échelle trois formules (Vendredi + Samedi, Pass Samedi « Stage + Bal », tarif d'anticipation) ; fiabiliser la collecte de données (présence réelle, prix payé).
+
+### traces
+
+- src: /images/traces/plazatango-rapport.pdf
+  alt: Rapport d'analyse de la billetterie PlazaTango 2022-2026.
+- src: ""
+  alt: Chiffre d'affaires par édition. (Graphique à exporter depuis le notebook.)
+- src: ""
+  alt: Part des Pass dans le chiffre d'affaires. (Graphique à exporter depuis le notebook.)
+- src: ""
+  alt: Taux de retour des acheteurs par cohorte. (Graphique à exporter depuis le notebook.)
+
+---
+
+## projet: retrofutur
+
+- id: 4
+- groupe: personnel
+- statut: en cours
+- annee: 2025-2026
+- titre: Retrofutur : un écran d'accueil de téléphone sans distraction
+- titreCourt: Retrofutur
+- image: /images/projets/retrofutur.webp
+- dateDebut: ""
+- dateFin: En cours
+- lien: https://github.com/Suzdeloffre/Retrofutur
+- competences: ["Développement mobile", "Conception d'interface", "Utilisation d'API"]
+- technologies: ["Kotlin", "API de transports (SNCF)"]
+
+### description
+
+Application mobile qui remplace l'écran d'accueil du téléphone par un affichage épuré : notifications, raccourcis vers l'essentiel et horaires de transports.
+
+### resume
+
+Application mobile écrite en Kotlin qui remplace l'écran d'accueil du téléphone par quelques éléments seulement, pour limiter la distraction.
+
+### contexte
+
+Projet personnel en cours. Date de début à compléter.
+
+### objectifs
+
+Limiter les distractions en ne gardant sur l'écran d'accueil que l'essentiel.
+
+### fonctionnalites
+
+- Notifications affichées dans un encadré.
+- Icônes d'accès aux messages, aux appels, à WhatsApp et à d'autres applications.
+- Affichage des horaires de bus et de train à partir des API de transports : fonctionne par moments, encore instable.
+
+### defis
+
+- probleme: Affichage des horaires de bus et de train parfois défaillant.
+  solution: En cours de correction.
+
+### role
+
+Projet réalisé seule.
+
+### evolutions
+
+- Agenda et liste de tâches sur l'écran d'accueil.
+- Stabiliser l'affichage des transports en commun.
+
+### traces
+
+- src: ""
+  alt: Capture d'écran de l'application. (À ajouter.)
+
+---
+
+## projet: farkle
+
+- id: 5
+- groupe: personnel
+- statut: en cours
+- annee: 2025-2026
+- titre: Farkle : jeu de dés mobile
+- titreCourt: Farkle
+- image: /images/projets/farkle.webp
+- dateDebut: ""
+- dateFin: En cours
+- lien: https://github.com/Suzdeloffre/Farkle
+- competences: ["Développement mobile", "Logique de jeu", "Conception d'une aide pédagogique"]
+- technologies: ["Kotlin", "Android"]
+
+### description
+
+Jeu de dés pour Android, inspiré de Kingdom Come: Deliverance II, jouable à deux en local avec un mode didactique pour apprendre les règles.
+
+### resume
+
+Jeu de dés inspiré de Kingdom Come: Deliverance II, développé en Kotlin pour Android. Deux joueurs peuvent jouer à tour de rôle sur le même appareil, et une fonction didactique explique les règles à ceux qui ne les connaissent pas.
+
+### contexte
+
+Projet personnel en cours. Date de début à compléter. Pas encore de dépôt public : il est à créer.
+
+### objectifs
+
+Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.
+
+### fonctionnalites
+
+- Parties à deux, en local, à tour de rôle.
+- Fonction didactique pour apprendre les règles.
+
+### defis
+
+[]
+
+### role
+
+Projet réalisé seule.
+
+### evolutions
+
+Refonte multiplateforme envisagée, avec connexion, compte joueur, historique des parties et ajout d'amis. Pour l'instant, c'est une piste, pas un développement commencé.
+
+### traces
+
+- src: ""
+  alt: Capture d'écran du jeu. (À ajouter.)
+
+---
+
+## projet: lifequest
+
+- id: 6
+- groupe: personnel
+- statut: en conception
+- annee: 2025-2026
+- titre: LifeQuest : un ERP personnel (en conception)
+- titreCourt: LifeQuest
+- image: /images/projets/lifequest.webp
+- dateDebut: ""
+- dateFin: En cours
+- lien: https://github.com/Suzdeloffre/LifeQuest-ERP
+- competences: ["Analyse des besoins", "Architecture logicielle"]
+- technologies: []
+
+### description
+
+Projet en conception : une application qui regrouperait gestion de projets, inventaire, budget, liste de tâches et agenda, avec un système de jeu pour la motivation.
+
+### resume
+
+Application qui regrouperait gestion de projets, inventaire, budget, liste de tâches et agenda, avec un système de jeu pour la motivation, afin d'éviter de multiplier les applications. Aujourd'hui, seuls l'architecture et le recueil des besoins sont en réflexion.
+
+### contexte
+
+Projet personnel en conception. Aucun code écrit à ce stade.
+
+### objectifs
+
+Centraliser les données personnelles dans une seule application au lieu de plusieurs.
+
+### fonctionnalites
+
+[]
+
+### defis
+
+[]
+
+### role
+
+Projet réalisé seule.
+
+### evolutions
+
+Définir l'architecture et les besoins, puis choisir les technologies.
+
+### traces
+
+[]

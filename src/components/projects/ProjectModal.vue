@@ -1,0 +1,379 @@
+<template>
+  <!-- Accessible project detail modal -->
+  <Teleport to="body">
+    <div
+      v-if="isOpen && project"
+      class="modal-backdrop"
+      @click.self="handleClose"
+      @keydown.escape="handleClose"
+      @keydown="trapFocus"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="`modal-title-${project.id}`"
+        class="modal-dialog"
+      >
+        <header class="modal-header">
+          <div>
+            <span class="modal-dates">{{ project.dates }}</span>
+            <h2 :id="`modal-title-${project.id}`" class="modal-title">
+              {{ project.title }}
+            </h2>
+            <!-- Only personal projects have a repo; EFS projects have no link on purpose -->
+            <a
+              v-if="project.lien"
+              :href="project.lien"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-brick repo-link"
+            >
+              {{ t('projects.repoLink') }} ↗
+            </a>
+          </div>
+
+          <button
+            type="button"
+            class="close-btn"
+            :aria-label="t('projects.close')"
+            @click="handleClose"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="modal-body">
+          <!-- Tech tags -->
+          <div v-if="project.tech?.length" class="modal-block">
+            <h3 class="block-label">{{ t('projects.tech') }}</h3>
+            <ul class="tech-list">
+              <li v-for="tech in project.tech" :key="tech" class="tech-pill">
+                {{ tech }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sections, in the order of projects.md. Empty sections are hidden. -->
+          <div
+            v-for="section in sections"
+            :key="section.key"
+            class="modal-block"
+            :class="{ wide: section.wide }"
+          >
+            <h3 class="block-label">{{ section.label }}</h3>
+
+            <p v-if="section.type === 'text'" class="block-text">{{ section.value }}</p>
+
+            <ul v-else-if="section.type === 'list'" class="block-list">
+              <li v-for="(item, i) in section.value" :key="i">{{ item }}</li>
+            </ul>
+
+            <ul v-else-if="section.type === 'tags'" class="tech-list">
+              <li v-for="item in section.value" :key="item" class="tech-pill">{{ item }}</li>
+            </ul>
+
+            <dl v-else-if="section.type === 'defis'" class="defis-list">
+              <div v-for="(d, i) in section.value" :key="i" class="defi">
+                <dt><strong>{{ t('projects.problemLabel') }} :</strong> {{ d.probleme }}</dt>
+                <dd v-if="d.solution"><strong>{{ t('projects.solutionLabel') }} :</strong> {{ d.solution }}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Traces: real image when the file exists, otherwise a labelled placeholder -->
+          <div v-if="traces.length" class="modal-block wide">
+            <h3 class="block-label">{{ t('projects.sections.traces') }}</h3>
+            <div class="traces-gallery">
+              <figure v-for="(trace, i) in traces" :key="i" class="trace-card">
+                <img
+                  v-if="trace.src && trace.src !== 'placeholder' && !brokenTraces.has(i)"
+                  :src="$asset(trace.src)"
+                  :alt="trace.alt"
+                  loading="lazy"
+                  class="trace-img"
+                  @error="markBroken(i)"
+                />
+                <div v-else class="img-placeholder trace-placeholder" aria-hidden="true"></div>
+                <figcaption class="trace-caption">{{ trace.label || trace.alt }}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Teleport>
+</template>
+
+<script setup>
+import { computed, reactive, watch, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const props = defineProps({
+  isOpen: { type: Boolean, required: true },
+  project: { type: Object, default: null },
+  trapFocus: { type: Function, required: true }
+})
+
+const emit = defineEmits(['close'])
+const { t } = useI18n()
+
+const isFilled = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()))
+
+// Builds the list of sections to show. Supports the projects.md structure
+// (resume, contexte, objectifs...) and the older one (context, problem...).
+const sections = computed(() => {
+  const p = props.project
+  if (!p) return []
+  const d = p.details || {}
+  const s = (key) => t(`projects.sections.${key}`)
+
+  const list = 'contexte' in d || 'resume' in d
+    ? [
+        { key: 'resume', label: s('resume'), type: 'text', value: d.resume || p.summary, wide: true },
+        { key: 'contexte', label: s('contexte'), type: 'text', value: d.contexte },
+        { key: 'objectifs', label: s('objectifs'), type: 'list', value: d.objectifs },
+        { key: 'fonctionnalites', label: s('fonctionnalites'), type: 'list', value: d.fonctionnalites, wide: true },
+        { key: 'defis', label: s('defis'), type: 'defis', value: d.defis, wide: true },
+        { key: 'role', label: s('role'), type: 'text', value: d.role },
+        { key: 'competences', label: s('competences'), type: 'tags', value: p.competences },
+        { key: 'evolutions', label: s('evolutions'), type: 'text', value: d.evolutions, wide: true }
+      ]
+    : [
+        { key: 'resume', label: s('resume'), type: 'text', value: p.summary, wide: true },
+        { key: 'context', label: t('projects.context'), type: 'text', value: d.context },
+        { key: 'problem', label: t('projects.problem'), type: 'text', value: d.problem },
+        { key: 'solution', label: t('projects.solution'), type: 'text', value: d.solution },
+        { key: 'difficulties', label: t('projects.difficulties'), type: 'text', value: d.difficulties },
+        { key: 'learnings', label: t('projects.learnings'), type: 'text', value: d.learnings },
+        { key: 'critique', label: t('projects.critique'), type: 'text', value: d.critique }
+      ]
+
+  return list.filter((sec) => isFilled(sec.value))
+})
+
+const traces = computed(() => props.project?.details?.traces || [])
+
+// Indexes of traces whose image file is missing
+const brokenTraces = reactive(new Set())
+function markBroken(i) {
+  brokenTraces.add(i)
+}
+watch(() => props.project, () => brokenTraces.clear())
+
+function handleClose() {
+  emit('close')
+}
+
+// Lock background scroll while modal is open
+watch(
+  () => props.isOpen,
+  (open) => {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+)
+
+onUnmounted(() => {
+  document.body.style.overflow = ''
+})
+</script>
+
+<style scoped>
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgb(var(--c-ink-rgb) / 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-parchment);
+  border: 2px solid var(--color-coffee);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgb(var(--c-ink-rgb) / 0.35);
+  padding: 2rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  border-bottom: 2px dashed var(--color-coffee);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-dates {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-brick);
+  font-weight: 600;
+}
+
+.modal-title {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  color: var(--color-navy);
+  line-height: 1.1;
+}
+
+.repo-link {
+  margin-top: 0.75rem;
+  text-decoration: none;
+}
+
+.close-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-old-paper);
+  border: 1.5px solid var(--color-coffee);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-btn:hover {
+  background: var(--color-brick);
+  color: var(--c-cream);
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.modal-body > .modal-block:first-child,
+.modal-block.wide {
+  grid-column: 1 / -1;
+}
+
+.block-text {
+  white-space: pre-line;
+}
+
+.block-list {
+  list-style: disc;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.defis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.defi {
+  border-left: 3px solid var(--color-brick);
+  padding-left: 0.75rem;
+}
+
+.defi dd {
+  margin: 0.2rem 0 0;
+}
+
+
+.modal-block {
+  background: rgb(var(--c-linen-rgb) / 0.5);
+  border: 1px solid rgb(var(--c-bronze-rgb) / 0.25);
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.block-label {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 0.4rem;
+}
+
+.modal-block p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.tech-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-coffee);
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+}
+
+.traces-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.trace-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.trace-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border: 1px solid rgb(var(--c-bronze-rgb) / 0.3);
+  border-radius: 3px;
+}
+
+.trace-placeholder {
+  height: 130px;
+}
+
+.trace-caption {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 0;
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-dialog {
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
+    padding: 1.25rem;
+  }
+}
+</style>

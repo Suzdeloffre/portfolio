@@ -1,0 +1,281 @@
+<template>
+  <section id="skills" class="skills-section">
+    <div class="skills-container">
+      <h2 class="section-title text-center mb-10">{{ t('skills.title') }}</h2>
+
+      <div class="tickets-list">
+        <!-- Each category is a train ticket rebuilt in CSS (so it can grow without being stretched) -->
+        <article
+          v-for="cat in categories"
+          :key="cat.id"
+          class="train-ticket"
+        >
+          <!-- Left: train vignette cropped from ticket-train.svg -->
+          <div class="ticket-vignette">
+            <img
+              :src="$asset('/svg/train-vignette.svg')"
+              alt=""
+              width="187"
+              height="172"
+              loading="lazy"
+              aria-hidden="true"
+              class="vignette-img"
+            />
+          </div>
+
+          <!-- Right: "Voyage vers..." banner + skills table -->
+          <div class="ticket-board">
+            <h3 class="ticket-banner">
+              <span class="banner-small">{{ t('skills.voyage') }}</span>
+              <span class="banner-dest">{{ cat.label }}</span>
+            </h3>
+
+            <table class="skills-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ t('skills.colSkill') }}</th>
+                  <th scope="col" class="col-level">{{ t('skills.colLevel') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="skill in cat.skills"
+                  :key="skill.name"
+                  class="skill-row"
+                >
+                  <td class="skill-name">{{ skill.name }}</td>
+                  <td class="skill-level-cell">
+                    <span
+                      class="skill-level"
+                      :class="levelClass(skill.level)"
+                    >
+                      {{ levels[skill.level] || skill.level }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm } = useI18n()
+const categories = computed(() => tm('skills.categories'))
+const levels = computed(() => tm('skills.levels'))
+
+function levelClass(level) {
+  const normalized = level
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, '-')
+  return `level-${normalized}`
+}
+</script>
+
+<style scoped>
+.skills-section {
+  padding: 3.5rem 1.5rem;
+  background-color: transparent;
+}
+
+.skills-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* Colours picked from ticket-train.svg */
+.train-ticket {
+  --ticket-paper: var(--c-linen);
+  --ticket-paper-dark: var(--c-sand);
+  --ticket-green: var(--c-sage);
+  --ticket-green-light: var(--c-kraft);
+  --notch: 18px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 1.75rem;
+  align-items: stretch;
+  padding: 1.5rem 2.25rem;
+  background: var(--ticket-paper);
+  border-radius: 14px;
+  /* Half-circle notches on the left and right edges, like the original ticket */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 98%, var(--c-ink)) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, var(--c-ink)) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 98%, var(--c-ink)) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, var(--c-ink)) right / 51% 100% no-repeat;
+  filter: drop-shadow(3px 6px 12px rgb(var(--c-ink-rgb) / 0.22));
+}
+
+.train-ticket:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+.train-ticket:nth-child(odd) {
+  transform: rotate(-0.6deg);
+}
+
+/* Train image in a double green frame */
+.ticket-vignette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* the vignette already carries its own green frame */
+  align-self: center;
+}
+
+.vignette-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ticket-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Top-right banner: "Voyage vers <category>" */
+.ticket-banner {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: min(100%, 360px);
+  padding: 0.55rem 1.5rem 0.65rem;
+  border: 3px double var(--ticket-green);
+  border-radius: 6px;
+  background: var(--ticket-paper);
+  text-align: center;
+}
+
+.banner-small {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ticket-green);
+}
+
+.banner-dest {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--color-navy);
+}
+
+/* Table styled like the ticket grid */
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--ticket-green);
+  background: var(--ticket-paper-dark);
+}
+
+.skills-table th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ticket-paper);
+  background: var(--ticket-green);
+  padding: 0.4rem 0.75rem;
+}
+
+.skills-table th.col-level {
+  text-align: right;
+}
+
+.skill-row {
+  border-bottom: 1px solid var(--ticket-green-light);
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+.skill-name {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  border-right: 1px solid var(--ticket-green-light);
+}
+
+.skill-level-cell {
+  padding: 0.45rem 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.skill-level {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.level-tres-bon,
+.level-maitrise,
+.level-very-good,
+.level-proficient {
+  color: var(--c-cream);
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.level-bon {
+  color: var(--color-navy);
+  background: rgb(var(--c-navy-rgb) / 0.1);
+}
+
+.level-moyen {
+  color: var(--color-coffee);
+  background: rgb(var(--c-bronze-rgb) / 0.1);
+}
+
+.level-novice {
+  color: var(--color-brick);
+  background: rgb(var(--c-brick-rgb) / 0.1);
+}
+
+@media (max-width: 720px) {
+  .train-ticket {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1.5rem;
+    transform: none !important;
+  }
+
+  .ticket-vignette {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .ticket-banner {
+    align-self: stretch;
+  }
+}
+</style>

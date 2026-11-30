@@ -1,0 +1,13 @@
+# Dependencies and build output (rebuilt by GitHub Actions)
+node_modules/
+dist/
+
+# Unused source files kept locally only (full-size originals, not used by the site)
+/src/assets/
+/svg/
+
+# System / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -3,7 +3,7 @@
 Source : document « Contenu du portfolio – Suzanne Deloffre », version du 28 novembre 2026.
 Ce fichier sert à générer `projects.json` (modèle : id, annee, titre, image, description, competences, technologies, dateDebut, dateFin, lien).
 Champs ajoutés par rapport au modèle : `titreCourt` (titre affiché sur la carte postale, le titre complet reste dans la fenêtre de détail), `groupe`, `statut`, `resume`, `contexte`, `objectifs`, `fonctionnalites`, `defis`, `role`, `evolutions`, `traces`.
-Une valeur vide (`""` ou `[]`) signifie « à compléter ». `lien` : dépôt GitHub du projet, à remplir seulement quand le dépôt contient le code (dépôts déjà créés : Suzdeloffre/PlazaTango-billetterie, Retrofutur, Farkle). Les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
+Une valeur vide (`""` ou `[]`) signifie « à compléter ». `lien` : dépôt GitHub du projet, à remplir seulement quand le dépôt contient le code (PlazaTango-billetterie : pas de lien tant que les données ne peuvent pas être publiées). Les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
 
 Règles de conversion :
 - Un bloc `## projet: ...` = un objet du tableau JSON, dans l'ordre du fichier.
@@ -250,7 +250,7 @@ Recommandations remises à l'association pour l'édition 2027, classées de la p
 - image: /images/projets/retrofutur.webp
 - dateDebut: ""
 - dateFin: En cours
-- lien: ""
+- lien: https://github.com/Suzdeloffre/Retrofutur
 - competences: ["Développement mobile", "Conception d'interface", "Utilisation d'API"]
 - technologies: ["Kotlin", "API de transports (SNCF)"]
 
@@ -310,7 +310,7 @@ Projet réalisé seule.
 - image: /images/projets/farkle.webp
 - dateDebut: ""
 - dateFin: En cours
-- lien: ""
+- lien: https://github.com/Suzdeloffre/Farkle
 - competences: ["Développement mobile", "Logique de jeu", "Conception d'une aide pédagogique"]
 - technologies: ["Kotlin", "Android"]
 
@@ -324,7 +324,7 @@ Jeu de dés inspiré de Kingdom Come: Deliverance II, développé en Kotlin pour
 
 ### contexte
 
-Projet personnel en cours. Date de début à compléter. Pas encore de dépôt public : il est à créer.
+Projet personnel en cours. Date de début à compléter. Code source publié sur GitHub.
 
 ### objectifs
 

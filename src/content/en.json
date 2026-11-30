@@ -505,7 +505,7 @@
         "shortTitle": "Retrofutur",
         "image": "/images/projets/retrofutur.webp",
         "dates": "Ongoing",
-        "lien": "",
+        "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
           "Mobile development",
           "Interface design",
@@ -556,7 +556,7 @@
         "shortTitle": "Farkle",
         "image": "/images/projets/farkle.webp",
         "dates": "Ongoing",
-        "lien": "",
+        "lien": "https://github.com/Suzdeloffre/Farkle",
         "competences": [
           "Mobile development",
           "Game logic",
@@ -570,7 +570,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II, developed in Kotlin for Android. Two players can take turns on the same device, and a tutorial feature explains the rules to those who do not know them.",
-          "contexte": "Ongoing personal project. Start date to be added. No public repository yet: it still needs to be created.",
+          "contexte": "Ongoing personal project. Start date to be added. Source code published on GitHub.",
           "objectifs": [],
           "fonctionnalites": [
             "Two-player games, locally, taking turns.",

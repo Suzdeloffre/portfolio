@@ -505,7 +505,7 @@
         "shortTitle": "Retrofutur",
         "image": "/images/projets/retrofutur.webp",
         "dates": "En cours",
-        "lien": "",
+        "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
           "Développement mobile",
           "Conception d'interface",
@@ -556,7 +556,7 @@
         "shortTitle": "Farkle",
         "image": "/images/projets/farkle.webp",
         "dates": "En cours",
-        "lien": "",
+        "lien": "https://github.com/Suzdeloffre/Farkle",
         "competences": [
           "Développement mobile",
           "Logique de jeu",
@@ -570,7 +570,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Jeu de dés inspiré de Kingdom Come: Deliverance II, développé en Kotlin pour Android. Deux joueurs peuvent jouer à tour de rôle sur le même appareil, et une fonction didactique explique les règles à ceux qui ne les connaissent pas.",
-          "contexte": "Projet personnel en cours. Date de début à compléter. Pas encore de dépôt public : il est à créer.",
+          "contexte": "Projet personnel en cours. Date de début à compléter. Code source publié sur GitHub.",
           "objectifs": [],
           "fonctionnalites": [
             "Parties à deux, en local, à tour de rôle.",

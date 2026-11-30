@@ -19,7 +19,7 @@
           <button
             type="button"
             class="stamp-nav-btn"
-            :aria-label="t('projects.prevAria')"
+            :aria-label="`${t('projects.prev')} – ${t('projects.prevAria')}`"
             @click="prevSlide"
           >
             <img :src="$asset('/svg/stamp.svg')" alt="" width="110" height="72" aria-hidden="true" class="stamp-bg" />
@@ -33,7 +33,7 @@
           <button
             type="button"
             class="stamp-nav-btn"
-            :aria-label="t('projects.nextAria')"
+            :aria-label="`${t('projects.next')} – ${t('projects.nextAria')}`"
             @click="nextSlide"
           >
             <img :src="$asset('/svg/stamp.svg')" alt="" width="110" height="72" aria-hidden="true" class="stamp-bg" />

@@ -8,7 +8,7 @@
       class="lang-btn"
       :class="{ active: locale === lang.code }"
       :aria-pressed="locale === lang.code"
-      :aria-label="t('a11y.switchTo', { lang: t(`a11y.langNames.${lang.code}`) })"
+      :aria-label="`${lang.code.toUpperCase()} – ${t('a11y.switchTo', { lang: t(`a11y.langNames.${lang.code}`) })}`"
       @click="switchLang(lang.code)"
     >
       <img
@@ -63,7 +63,8 @@ function switchLang(code) {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.2em 0.4em;
+  min-height: 28px;
+  padding: 0.25em 0.55em;
   background: none;
   border: none;
   border-bottom: 2px solid transparent;

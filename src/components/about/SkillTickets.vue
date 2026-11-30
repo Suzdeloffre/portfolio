@@ -162,7 +162,7 @@ function levelClass(level) {
   padding: 0.55rem 1.5rem 0.65rem;
   border: 3px double var(--ticket-green);
   border-radius: 6px;
-  background: var(--ticket-paper);
+  background: var(--c-cream); /* sage on cream = 5.1:1 */
   text-align: center;
 }
 
@@ -198,7 +198,7 @@ function levelClass(level) {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-align: left;
-  color: var(--ticket-paper);
+  color: var(--c-cream); /* cream on sage = 5.1:1 */
   background: var(--ticket-green);
   padding: 0.4rem 0.75rem;
 }
@@ -249,17 +249,17 @@ function levelClass(level) {
 
 .level-bon {
   color: var(--color-navy);
-  background: rgb(var(--c-navy-rgb) / 0.1);
+  background: var(--c-cream); /* 6.9:1 */
 }
 
 .level-moyen {
   color: var(--color-coffee);
-  background: rgb(var(--c-bronze-rgb) / 0.1);
+  background: var(--c-cream); /* 6.9:1 */
 }
 
 .level-novice {
   color: var(--color-brick);
-  background: rgb(var(--c-brick-rgb) / 0.1);
+  background: var(--c-cream); /* 4.6:1 */
 }
 
 @media (max-width: 720px) {

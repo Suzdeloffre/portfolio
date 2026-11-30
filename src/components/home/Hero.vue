@@ -9,6 +9,7 @@
         <article class="hero-portfolio-card">
           <img
             :src="$asset('/img/PostcardPortfolio.webp')"
+            fetchpriority="high"
             :alt="t('hero.title')"
             width="1080"
             height="654"

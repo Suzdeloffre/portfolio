@@ -441,7 +441,7 @@
         "shortTitle": "PlazaTango Tickets",
         "image": "/images/projets/plazatango.webp",
         "dates": "June 2026 – Oct. 2026",
-        "lien": "https://github.com/Suzdeloffre/PlazaTango-billetterie",
+        "lien": "",
         "competences": [
           "Data cleaning",
           "Statistical analysis",
@@ -505,7 +505,7 @@
         "shortTitle": "Retrofutur",
         "image": "/images/projets/retrofutur.webp",
         "dates": "Ongoing",
-        "lien": "https://github.com/Suzdeloffre/Retrofutur",
+        "lien": "",
         "competences": [
           "Mobile development",
           "Interface design",
@@ -556,7 +556,7 @@
         "shortTitle": "Farkle",
         "image": "/images/projets/farkle.webp",
         "dates": "Ongoing",
-        "lien": "https://github.com/Suzdeloffre/Farkle",
+        "lien": "",
         "competences": [
           "Mobile development",
           "Game logic",
@@ -585,35 +585,6 @@
               "alt": "Screenshot of the game. (To be added.)"
             }
           ]
-        }
-      },
-      {
-        "id": "lifequest",
-        "numId": 6,
-        "groupe": "personnel",
-        "statut": "in design",
-        "annee": "2025-2026",
-        "title": "LifeQuest: a personal ERP (in design)",
-        "shortTitle": "LifeQuest",
-        "image": "/images/projets/lifequest.webp",
-        "dates": "Ongoing",
-        "lien": "https://github.com/Suzdeloffre/LifeQuest-ERP",
-        "competences": [
-          "Requirements analysis",
-          "Software architecture"
-        ],
-        "tech": [],
-        "summary": "Project in design: an app that would bring together project management, inventory, budget, to-do list and calendar, with a game system for motivation.",
-        "stamp": "timbre2",
-        "details": {
-          "resume": "An app that would bring together project management, inventory, budget, to-do list and calendar, with a game system for motivation, to avoid juggling many apps. At this point, only the architecture and the requirements are being thought through.",
-          "contexte": "Personal project in design. No code written at this stage.",
-          "objectifs": [],
-          "fonctionnalites": [],
-          "defis": [],
-          "role": "Project carried out on my own.",
-          "evolutions": "Define the architecture and the requirements, then choose the technologies.",
-          "traces": []
         }
       }
     ],
@@ -657,7 +628,7 @@
     "consentNo": "No",
     "send": "Send",
     "successMsg": "Message sent successfully! I'll get back to you soon.",
-    "errorMsg": "An error occurred. Please try again or email me directly.",
+    "errorMsg": "The message could not be sent. Please try again or email me directly at sc.deloffre@gmail.com.",
     "cups": [
       {
         "id": "email",
@@ -689,12 +660,31 @@
     "cupsHint": "☕ Click a cup to see the contact detail",
     "open": "Open",
     "copy": "Copy",
-    "copied": "✓ Copied"
+    "copied": "✓ Copied",
+    "errors": {
+      "name": "Last name required",
+      "firstname": "First name required",
+      "email": "Invalid email",
+      "message": "Message required",
+      "consent": "Consent (Yes) is required."
+    },
+    "subject": "New message from the portfolio"
   },
   "footer": {
     "copy": "Portfolio Suzanne DELOFFRE — 2026",
     "legal": "Legal notice",
     "privacy": "Privacy policy",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "legalText": "Site publisher: Suzanne Deloffre — BUT 3 Computer Science portfolio (IUT Nord Franche-Comté). Hosting: GitHub Pages (GitHub, Inc.).",
+    "privacyText": "The data entered in the contact form (last name, first name, email, phone, message) is sent through the Formspree service, which forwards it to me by email. It is only used to reply to you and is kept for 1 year at most. In accordance with the GDPR, you can ask by email to access or delete your data."
+  },
+  "a11y": {
+    "menuToggle": "Open or close the menu",
+    "langGroup": "Language selection",
+    "switchTo": "Switch to {lang}",
+    "langNames": {
+      "fr": "French",
+      "en": "English"
+    }
   }
 }

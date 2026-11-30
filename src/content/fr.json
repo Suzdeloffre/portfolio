@@ -441,7 +441,7 @@
         "shortTitle": "Billetterie PlazaTango",
         "image": "/images/projets/plazatango.webp",
         "dates": "Juin 2026 – Oct. 2026",
-        "lien": "https://github.com/Suzdeloffre/PlazaTango-billetterie",
+        "lien": "",
         "competences": [
           "Nettoyage de données",
           "Analyse statistique",
@@ -505,7 +505,7 @@
         "shortTitle": "Retrofutur",
         "image": "/images/projets/retrofutur.webp",
         "dates": "En cours",
-        "lien": "https://github.com/Suzdeloffre/Retrofutur",
+        "lien": "",
         "competences": [
           "Développement mobile",
           "Conception d'interface",
@@ -556,7 +556,7 @@
         "shortTitle": "Farkle",
         "image": "/images/projets/farkle.webp",
         "dates": "En cours",
-        "lien": "https://github.com/Suzdeloffre/Farkle",
+        "lien": "",
         "competences": [
           "Développement mobile",
           "Logique de jeu",
@@ -585,35 +585,6 @@
               "alt": "Capture d'écran du jeu. (À ajouter.)"
             }
           ]
-        }
-      },
-      {
-        "id": "lifequest",
-        "numId": 6,
-        "groupe": "personnel",
-        "statut": "en conception",
-        "annee": "2025-2026",
-        "title": "LifeQuest : un ERP personnel (en conception)",
-        "shortTitle": "LifeQuest",
-        "image": "/images/projets/lifequest.webp",
-        "dates": "En cours",
-        "lien": "https://github.com/Suzdeloffre/LifeQuest-ERP",
-        "competences": [
-          "Analyse des besoins",
-          "Architecture logicielle"
-        ],
-        "tech": [],
-        "summary": "Projet en conception : une application qui regrouperait gestion de projets, inventaire, budget, liste de tâches et agenda, avec un système de jeu pour la motivation.",
-        "stamp": "timbre2",
-        "details": {
-          "resume": "Application qui regrouperait gestion de projets, inventaire, budget, liste de tâches et agenda, avec un système de jeu pour la motivation, afin d'éviter de multiplier les applications. Aujourd'hui, seuls l'architecture et le recueil des besoins sont en réflexion.",
-          "contexte": "Projet personnel en conception. Aucun code écrit à ce stade.",
-          "objectifs": [],
-          "fonctionnalites": [],
-          "defis": [],
-          "role": "Projet réalisé seule.",
-          "evolutions": "Définir l'architecture et les besoins, puis choisir les technologies.",
-          "traces": []
         }
       }
     ],
@@ -657,7 +628,7 @@
     "consentNo": "Non",
     "send": "Envoyer",
     "successMsg": "Message envoyé avec succès ! Je vous répondrai bientôt.",
-    "errorMsg": "Une erreur est survenue. Veuillez réessayer ou m'écrire directement.",
+    "errorMsg": "Le message n'a pas pu être envoyé. Réessayez ou écrivez-moi directement à sc.deloffre@gmail.com.",
     "cups": [
       {
         "id": "email",
@@ -689,12 +660,31 @@
     "cupsHint": "☕ Cliquez sur une tasse pour afficher la coordonnée",
     "open": "Ouvrir",
     "copy": "Copier",
-    "copied": "✓ Copié"
+    "copied": "✓ Copié",
+    "errors": {
+      "name": "Nom requis",
+      "firstname": "Prénom requis",
+      "email": "E-mail invalide",
+      "message": "Message requis",
+      "consent": "Le consentement (Oui) est obligatoire."
+    },
+    "subject": "Nouveau message depuis le portfolio"
   },
   "footer": {
     "copy": "Portfolio Suzanne DELOFFRE — 2026",
     "legal": "Mentions légales",
     "privacy": "Politique de confidentialité",
-    "backToTop": "Retour en haut"
+    "backToTop": "Retour en haut",
+    "legalText": "Éditrice du site : Suzanne Deloffre — portfolio de BUT 3 Informatique (IUT Nord Franche-Comté). Hébergement : GitHub Pages (GitHub, Inc.).",
+    "privacyText": "Les données saisies dans le formulaire de contact (nom, prénom, e-mail, téléphone, message) sont transmises par le service Formspree, qui me les envoie par e-mail. Elles servent uniquement à vous répondre et sont conservées 1 an maximum. Conformément au RGPD, vous pouvez demander l'accès à vos données ou leur suppression par e-mail."
+  },
+  "a11y": {
+    "menuToggle": "Ouvrir ou fermer le menu",
+    "langGroup": "Choix de la langue",
+    "switchTo": "Passer en {lang}",
+    "langNames": {
+      "fr": "français",
+      "en": "anglais"
+    }
   }
 }

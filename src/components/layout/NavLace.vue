@@ -12,7 +12,7 @@
       id="main-nav"
       ref="drawerEl"
       class="nav-drawer"
-      :aria-hidden="!isExpanded"
+      :inert="!isExpanded"
       @keydown.escape="closeMenu"
     >
       <a href="#home" class="nav-brand" @click="closeMenu">{{ t('hero.name') }}</a>
@@ -48,7 +48,7 @@
         class="medallion-btn"
         :aria-expanded="isExpanded"
         aria-controls="main-nav"
-        aria-label="Ouvrir ou fermer le menu"
+        :aria-label="t('a11y.menuToggle')"
         @click.stop="toggleMenu"
         @keydown.escape="closeMenu"
       >

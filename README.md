@@ -35,10 +35,5 @@ Les chemins des fichiers publics passent par `$asset()` (défini dans `src/main.
 
 ## Projets présentés
 
-Les projets personnels ont leur dépôt :
-[PlazaTango-billetterie](https://github.com/Suzdeloffre/PlazaTango-billetterie) ·
-[Retrofutur](https://github.com/Suzdeloffre/Retrofutur) ·
-[Farkle](https://github.com/Suzdeloffre/Farkle) ·
-[LifeQuest-ERP](https://github.com/Suzdeloffre/LifeQuest-ERP).
-
-Les projets réalisés en alternance à l'EFS (VerifEtiquette, module de stock DEDALE) sont du code interne : ils n'ont volontairement pas de dépôt public.
+VerifEtiquette et le module de stock DEDALE (alternance à l'EFS, code interne non publiable), l'analyse de la billetterie PlazaTango, Retrofutur et Farkle (projets personnels).
+Les dépôts des projets personnels seront reliés depuis le portfolio dès que leur code y sera publié.

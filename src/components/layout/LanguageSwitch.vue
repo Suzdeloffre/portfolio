@@ -1,6 +1,6 @@
 <template>
   <!-- Language switcher: FR / EN SVG flags -->
-  <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
+  <div class="lang-switch" role="group" :aria-label="t('a11y.langGroup')">
     <button
       v-for="lang in languages"
       :key="lang.code"
@@ -8,7 +8,7 @@
       class="lang-btn"
       :class="{ active: locale === lang.code }"
       :aria-pressed="locale === lang.code"
-      :aria-label="`Passer en ${lang.label}`"
+      :aria-label="t('a11y.switchTo', { lang: t(`a11y.langNames.${lang.code}`) })"
       @click="switchLang(lang.code)"
     >
       <img
@@ -27,11 +27,11 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const languages = [
-  { code: 'fr', label: 'français', flagSrc: '/svg/flag-fr.svg' },
-  { code: 'en', label: 'anglais',  flagSrc: '/svg/flag-en.svg' }
+  { code: 'fr', flagSrc: '/svg/flag-fr.svg' },
+  { code: 'en', flagSrc: '/svg/flag-en.svg' }
 ]
 
 function switchLang(code) {

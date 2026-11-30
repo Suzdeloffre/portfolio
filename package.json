@@ -10,7 +10,6 @@
     "sync-projects": "node scripts/sync-projects.js"
   },
   "dependencies": {
-    "gsap": "^3.12.5",
     "vue": "^3.4.21",
     "vue-i18n": "^9.13.1"
   },

@@ -3,7 +3,7 @@
 Source : document « Contenu du portfolio – Suzanne Deloffre », version du 28 novembre 2026.
 Ce fichier sert à générer `projects.json` (modèle : id, annee, titre, image, description, competences, technologies, dateDebut, dateFin, lien).
 Champs ajoutés par rapport au modèle : `titreCourt` (titre affiché sur la carte postale, le titre complet reste dans la fenêtre de détail), `groupe`, `statut`, `resume`, `contexte`, `objectifs`, `fonctionnalites`, `defis`, `role`, `evolutions`, `traces`.
-Une valeur vide (`""` ou `[]`) signifie « à compléter ». `lien` : dépôt GitHub du projet ; les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
+Une valeur vide (`""` ou `[]`) signifie « à compléter ». `lien` : dépôt GitHub du projet, à remplir seulement quand le dépôt contient le code (dépôts déjà créés : Suzdeloffre/PlazaTango-billetterie, Retrofutur, Farkle). Les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
 
 Règles de conversion :
 - Un bloc `## projet: ...` = un objet du tableau JSON, dans l'ordre du fichier.
@@ -186,7 +186,7 @@ Ce que je referais : prévoir dans le planning une marge pour les missions de su
 - image: /images/projets/plazatango.webp
 - dateDebut: Juin 2026
 - dateFin: Oct. 2026
-- lien: https://github.com/Suzdeloffre/PlazaTango-billetterie
+- lien: ""
 - competences: ["Nettoyage de données", "Analyse statistique", "Visualisation de données", "Rédaction d'un rapport pour un public non technique", "Esprit critique"]
 - technologies: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter"]
 
@@ -250,7 +250,7 @@ Recommandations remises à l'association pour l'édition 2027, classées de la p
 - image: /images/projets/retrofutur.webp
 - dateDebut: ""
 - dateFin: En cours
-- lien: https://github.com/Suzdeloffre/Retrofutur
+- lien: ""
 - competences: ["Développement mobile", "Conception d'interface", "Utilisation d'API"]
 - technologies: ["Kotlin", "API de transports (SNCF)"]
 
@@ -310,7 +310,7 @@ Projet réalisé seule.
 - image: /images/projets/farkle.webp
 - dateDebut: ""
 - dateFin: En cours
-- lien: https://github.com/Suzdeloffre/Farkle
+- lien: ""
 - competences: ["Développement mobile", "Logique de jeu", "Conception d'une aide pédagogique"]
 - technologies: ["Kotlin", "Android"]
 
@@ -351,56 +351,3 @@ Refonte multiplateforme envisagée, avec connexion, compte joueur, historique de
 
 - src: ""
   alt: Capture d'écran du jeu. (À ajouter.)
-
----
-
-## projet: lifequest
-
-- id: 6
-- groupe: personnel
-- statut: en conception
-- annee: 2025-2026
-- titre: LifeQuest : un ERP personnel (en conception)
-- titreCourt: LifeQuest
-- image: /images/projets/lifequest.webp
-- dateDebut: ""
-- dateFin: En cours
-- lien: https://github.com/Suzdeloffre/LifeQuest-ERP
-- competences: ["Analyse des besoins", "Architecture logicielle"]
-- technologies: []
-
-### description
-
-Projet en conception : une application qui regrouperait gestion de projets, inventaire, budget, liste de tâches et agenda, avec un système de jeu pour la motivation.
-
-### resume
-
-Application qui regrouperait gestion de projets, inventaire, budget, liste de tâches et agenda, avec un système de jeu pour la motivation, afin d'éviter de multiplier les applications. Aujourd'hui, seuls l'architecture et le recueil des besoins sont en réflexion.
-
-### contexte
-
-Projet personnel en conception. Aucun code écrit à ce stade.
-
-### objectifs
-
-Centraliser les données personnelles dans une seule application au lieu de plusieurs.
-
-### fonctionnalites
-
-[]
-
-### defis
-
-[]
-
-### role
-
-Projet réalisé seule.
-
-### evolutions
-
-Définir l'architecture et les besoins, puis choisir les technologies.
-
-### traces
-
-[]

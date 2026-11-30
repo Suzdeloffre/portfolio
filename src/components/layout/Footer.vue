@@ -23,11 +23,8 @@
           <h2 class="legal-title">
             {{ activeInfo === 'legal' ? t('footer.legal') : t('footer.privacy') }}
           </h2>
-          <p v-if="activeInfo === 'legal'" class="legal-text">
-            Éditrice du site : Suzanne Deloffre — Portfolio académique BUT 3 Informatique (IUT de Belfort-Montbéliard). Hébergement statique gratuit.
-          </p>
-          <p v-else class="legal-text">
-            Les données saisies dans le formulaire de contact (nom, prénom, e-mail, téléphone, message) sont uniquement utilisées pour vous répondre et conservées pendant 1 an maximum. Conformément au RGPD, vous pouvez demander l'accès ou la suppression de vos données par e-mail.
+          <p class="legal-text">
+            {{ activeInfo === 'legal' ? t('footer.legalText') : t('footer.privacyText') }}
           </p>
           <button type="button" class="btn btn-navy mt-4" @click="activeInfo = null">
             {{ t('projects.close') }}

@@ -199,23 +199,21 @@ const isSubmitting = ref(false)
 const statusMessage = ref('')
 const statusType = ref('')
 
+// Formspree form (messages are forwarded to my mailbox)
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvkajrwg'
+
 function validate() {
-  const isFr = locale.value === 'fr'
-  errors.name = form.name ? '' : (isFr ? 'Nom requis' : 'Last name required')
-  errors.firstname = form.firstname ? '' : (isFr ? 'Prénom requis' : 'First name required')
-  errors.email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
-    ? ''
-    : (isFr ? 'E-mail invalide' : 'Invalid email')
-  errors.message = form.message ? '' : (isFr ? 'Message requis' : 'Message required')
-  errors.consent =
-    form.consent === 'yes'
-      ? ''
-      : (isFr ? 'Le consentement (Oui) est obligatoire.' : 'Consent (Yes) is required.')
+  errors.name = form.name ? '' : t('contact.errors.name')
+  errors.firstname = form.firstname ? '' : t('contact.errors.firstname')
+  errors.email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) ? '' : t('contact.errors.email')
+  errors.message = form.message ? '' : t('contact.errors.message')
+  errors.consent = form.consent === 'yes' ? '' : t('contact.errors.consent')
 
   return !Object.values(errors).some(Boolean)
 }
 
 async function handleSubmit() {
+  // Honeypot filled in = bot: pretend nothing happened
   if (form.honeypot) return
 
   statusMessage.value = ''
@@ -223,16 +221,28 @@ async function handleSubmit() {
 
   isSubmitting.value = true
   try {
-    await new Promise((resolve) => setTimeout(resolve, 400))
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        nom: form.name,
+        prenom: form.firstname,
+        email: form.email, // Formspree uses this field as the reply-to address
+        telephone: form.phone || '-',
+        message: form.message,
+        consentement: 'oui',
+        langue: locale.value,
+        _subject: `${t('contact.subject')} — ${form.firstname} ${form.name}`
+      })
+    })
+
+    if (!response.ok) throw new Error(`Formspree ${response.status}`)
+
     statusType.value = 'success'
     statusMessage.value = t('contact.successMsg')
-    form.name = ''
-    form.firstname = ''
-    form.email = ''
-    form.phone = ''
-    form.message = ''
-    form.consent = ''
+    Object.assign(form, { name: '', firstname: '', email: '', phone: '', message: '', consent: '' })
   } catch {
+    // Network error or refusal by Formspree: the message was NOT sent, say so
     statusType.value = 'error'
     statusMessage.value = t('contact.errorMsg')
   } finally {

@@ -503,7 +503,7 @@
         "annee": "2025-2026",
         "title": "Retrofutur: a distraction-free phone home screen",
         "shortTitle": "Retrofutur",
-        "image": "/images/projets/retrofutur.webp",
+        "image": "/images/projets/retrofutur-v2.webp",
         "dates": "Ongoing",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
@@ -557,11 +557,15 @@
           "evolutions": "- Choose the bus stops from the app.",
           "traces": [
             {
-              "src": "/images/traces/retrofutur-accueil.webp",
+              "src": "/images/traces/retrofutur-accueil-v2.webp",
               "alt": "Home page: clock, settings and lock, quick apps, media and alerts."
             },
             {
-              "src": "/images/traces/retrofutur-transport.webp",
+              "src": "/images/traces/retrofutur-planning-v2.webp",
+              "alt": "Plan page: ToDoToday tasks and the calendar for the next 7 days (example with fictitious tasks and events)."
+            },
+            {
+              "src": "/images/traces/retrofutur-transport-v2.webp",
               "alt": "Transport page: next Besançon – Belfort trains in both directions and next Optymo buses by stop."
             }
           ]

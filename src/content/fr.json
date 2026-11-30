@@ -503,7 +503,7 @@
         "annee": "2025-2026",
         "title": "Retrofutur : un écran d'accueil de téléphone sans distraction",
         "shortTitle": "Retrofutur",
-        "image": "/images/projets/retrofutur.webp",
+        "image": "/images/projets/retrofutur-v2.webp",
         "dates": "En cours",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
@@ -557,11 +557,15 @@
           "evolutions": "- Choisir les arrêts de bus depuis l'application.",
           "traces": [
             {
-              "src": "/images/traces/retrofutur-accueil.webp",
+              "src": "/images/traces/retrofutur-accueil-v2.webp",
               "alt": "Page d'accueil : horloge, réglages et verrouillage, applications rapides, médias et alertes."
             },
             {
-              "src": "/images/traces/retrofutur-transport.webp",
+              "src": "/images/traces/retrofutur-planning-v2.webp",
+              "alt": "Page planning : tâches de ToDoToday et agenda des 7 prochains jours (exemple avec des tâches et événements fictifs)."
+            },
+            {
+              "src": "/images/traces/retrofutur-transport-v2.webp",
               "alt": "Page transports : prochains trains Besançon – Belfort dans les deux sens et prochains bus Optymo par arrêt."
             }
           ]

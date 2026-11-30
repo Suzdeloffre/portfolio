@@ -247,7 +247,7 @@ Recommandations remises à l'association pour l'édition 2027, classées de la p
 - annee: 2025-2026
 - titre: Retrofutur : un écran d'accueil de téléphone sans distraction
 - titreCourt: Retrofutur
-- image: /images/projets/retrofutur.webp
+- image: /images/projets/retrofutur-v2.webp
 - dateDebut: ""
 - dateFin: En cours
 - lien: https://github.com/Suzdeloffre/Retrofutur
@@ -300,9 +300,11 @@ Projet réalisé seule.
 
 ### traces
 
-- src: /images/traces/retrofutur-accueil.webp
+- src: /images/traces/retrofutur-accueil-v2.webp
   alt: Page d'accueil : horloge, réglages et verrouillage, applications rapides, médias et alertes.
-- src: /images/traces/retrofutur-transport.webp
+- src: /images/traces/retrofutur-planning-v2.webp
+  alt: Page planning : tâches de ToDoToday et agenda des 7 prochains jours (exemple avec des tâches et événements fictifs).
+- src: /images/traces/retrofutur-transport-v2.webp
   alt: Page transports : prochains trains Besançon – Belfort dans les deux sens et prochains bus Optymo par arrêt.
 
 ---

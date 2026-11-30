@@ -108,7 +108,7 @@ const watchSources = computed(() => tm('about.watchSources'))
 const aboutLanguages = computed(() => tm('about.languages'))
 const softSkills = computed(() => tm('about.softSkills'))
 const hobbies = computed(() => tm('about.hobbies'))
-const cvHref = computed(() => (locale.value === 'en' ? '/cv/cv-en.pdf' : '/cv/cv-fr.pdf'))
+const cvHref = computed(() => (locale.value === 'en' ? '/cv/CV_Suzanne_Deloffre_EN.pdf' : '/cv/CV_Suzanne_Deloffre_FR.pdf'))
 </script>
 
 <style scoped>

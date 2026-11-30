@@ -183,7 +183,7 @@ Ce que je referais : prévoir dans le planning une marge pour les missions de su
 - annee: 2025-2026
 - titre: Analyse de la billetterie du festival PlazaTango (2022-2026)
 - titreCourt: Billetterie PlazaTango
-- image: ""
+- image: /images/projets/plazatango.webp
 - dateDebut: Juin 2026
 - dateFin: Oct. 2026
 - lien: https://github.com/Suzdeloffre/PlazaTango-billetterie

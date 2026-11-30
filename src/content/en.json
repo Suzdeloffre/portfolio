@@ -14,7 +14,7 @@
   },
   "about": {
     "title": "About",
-    "intro": "I am a third-year Computer Science student at IUT de Belfort. From September 2025 to November 2026, I worked as an apprentice in the IT department of the Établissement français du sang (EFS) in Besançon, where I built two internal tools and provided IT support.\n\nMy background is non-linear: literature, hospitality, then computer science. It taught me to listen to non-technical users and explain technical issues clearly, which I practised with the laboratory teams at the Dijon biobank.\n\nI am looking for a 14-week internship starting in January, followed by further studies (Master's or engineering school). I have played the cello for ten years and dance Argentine tango; my interest in data from this community led to my ticketing analysis project.",
+    "intro": "Hello! I am a third-year Computer Science (BUT) student at the IUT of Belfort. I spent 14 months as a software development and IT support apprentice at the Établissement français du sang (EFS, the French blood service) in Besançon, where I developed two internal business tools.\n\nMy path has not been linear: literature, hospitality, then computer science. It taught me to listen to other people's needs and to meet them as well as I can, for example with the laboratory technicians at the Dijon biobank.\n\nI am looking for a 14-week internship starting in January, followed by a master's degree or an engineering school.\n\nOutside of computing, I enjoy creative activities: crochet, embroidery, cello and Argentine tango. They help me switch off and keep a balance that makes me enjoy computer science even more.",
     "watchTitle": "Tech Watch & Research",
     "watchSources": [
       "Cypress vs Playwright comparison (July 2026) — Playwright chosen for SSO support",
@@ -50,6 +50,16 @@
         "emoji": "💃",
         "label": "Argentine Tango",
         "detail": "Dance and cultural data analysis"
+      },
+      {
+        "emoji": "🧶",
+        "label": "Crochet",
+        "detail": "Crocheted creations"
+      },
+      {
+        "emoji": "🪡",
+        "label": "Embroidery",
+        "detail": "Embroidered creations"
       }
     ]
   },

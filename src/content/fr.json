@@ -14,7 +14,7 @@
   },
   "about": {
     "title": "À propos",
-    "intro": "Je suis étudiante en troisième année de BUT Informatique à l'IUT de Belfort. De septembre 2025 à novembre 2026, j'ai été alternante au service informatique de l'Établissement français du sang (EFS) à Besançon, où j'ai développé deux outils métiers et assuré du support informatique.\n\nMon parcours n'est pas linéaire : lettres modernes, hôtellerie, puis informatique. Il m'a appris à écouter des utilisateurs qui ne sont pas informaticiens et à rendre un problème technique compréhensible, ce que j'ai pratiqué avec les équipes de laboratoire de la biothèque de Dijon.\n\nJe cherche un stage de 14 semaines à partir de janvier, puis une poursuite d'études (master ou école d'ingénieur). Je joue du violoncelle depuis dix ans et je danse le tango argentin ; ce goût pour les données de ce milieu m'a menée à mon projet d'analyse de billetterie.",
+    "intro": "Bonjour ! Je suis étudiante en troisième année de BUT Informatique à l'IUT de Belfort. J'ai fait 14 mois d'alternance en développement et support informatique à l'Établissement français du sang (EFS) de Besançon, où j'ai développé deux outils métiers.\n\nMon parcours n'a pas été linéaire : lettres modernes, hôtellerie, puis informatique. Il m'a appris à écouter les besoins des autres et à y répondre le mieux possible, par exemple avec les techniciens de laboratoire de la biothèque de Dijon.\n\nJe cherche un stage de 14 semaines à partir de janvier, puis une poursuite d'études en master ou en école d'ingénieur.\n\nEn dehors de l'informatique, j'aime les activités créatives : crochet, broderie, violoncelle, tango argentin. Elles me permettent de me déconnecter et de garder un équilibre qui me fait aimer l'informatique encore davantage.",
     "watchTitle": "Veille & recherches techniques",
     "watchSources": [
       "Comparatif Cypress / Playwright (juillet 2026) — choix de Playwright pour la gestion du SSO",
@@ -50,6 +50,16 @@
         "emoji": "💃",
         "label": "Tango argentin",
         "detail": "Danse et analyse de données culturelles"
+      },
+      {
+        "emoji": "🧶",
+        "label": "Crochet",
+        "detail": "Créations au crochet"
+      },
+      {
+        "emoji": "🪡",
+        "label": "Broderie",
+        "detail": "Créations brodées"
       }
     ]
   },

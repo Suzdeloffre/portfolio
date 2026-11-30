@@ -322,15 +322,15 @@ Projet réalisé seule.
 - dateFin: En cours
 - lien: https://github.com/Suzdeloffre/Farkle
 - competences: ["Développement mobile", "Logique de jeu", "Conception d'une aide pédagogique"]
-- technologies: ["Kotlin", "Android"]
+- technologies: ["Kotlin", "Jetpack Compose", "Android"]
 
 ### description
 
-Jeu de dés pour Android, inspiré de Kingdom Come: Deliverance II, jouable à deux en local avec un mode didactique pour apprendre les règles.
+Jeu de dés pour Android, inspiré de Kingdom Come: Deliverance II, jouable à plusieurs en local avec un mode didactique pour apprendre les règles.
 
 ### resume
 
-Jeu de dés inspiré de Kingdom Come: Deliverance II, développé en Kotlin pour Android. Deux joueurs peuvent jouer à tour de rôle sur le même appareil, et une fonction didactique explique les règles à ceux qui ne les connaissent pas.
+Jeu de dés inspiré de Kingdom Come: Deliverance II, développé en Kotlin pour Android. Plusieurs joueurs (deux minimum) jouent à tour de rôle sur le même appareil, et une fonction didactique explique les règles à ceux qui ne les connaissent pas.
 
 ### contexte
 
@@ -342,8 +342,10 @@ Projet personnel en cours. Date de début à compléter. Code source publié sur
 
 ### fonctionnalites
 
-- Parties à deux, en local, à tour de rôle.
-- Fonction didactique pour apprendre les règles.
+- Parties à plusieurs joueurs (deux minimum), en local, à tour de rôle : le premier à 4 000 points gagne.
+- Combinaisons du lancer et points de la sélection calculés automatiquement, avant de garder et relancer ou de banquer.
+- Tableau des scores après chaque tour.
+- Fonction didactique pour apprendre les règles, consultables aussi pendant la partie.
 
 ### defis
 
@@ -359,5 +361,11 @@ Refonte multiplateforme envisagée, avec connexion, compte joueur, historique de
 
 ### traces
 
-- src: ""
-  alt: Capture d'écran du jeu. (À ajouter.)
+- src: /images/traces/farkle-configuration.webp
+  alt: Configuration de la partie : nombre de joueurs et noms (exemple avec deux joueurs fictifs).
+- src: /images/traces/farkle-partie.webp
+  alt: Tour de jeu : dés gardés (carré de 1) et points de la sélection avant de banquer.
+- src: /images/traces/farkle-regles.webp
+  alt: Règles du jeu consultables pendant la partie.
+- src: /images/traces/farkle-scores.webp
+  alt: Tableau des scores après le premier tour.

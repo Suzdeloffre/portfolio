@@ -589,27 +589,42 @@
         ],
         "tech": [
           "Kotlin",
+          "Jetpack Compose",
           "Android"
         ],
-        "summary": "Android dice game inspired by Kingdom Come: Deliverance II, playable by two people locally, with a tutorial mode to learn the rules.",
+        "summary": "Android dice game inspired by Kingdom Come: Deliverance II, playable by several people locally, with a tutorial mode to learn the rules.",
         "stamp": "timbre",
         "details": {
-          "resume": "Dice game inspired by Kingdom Come: Deliverance II, developed in Kotlin for Android. Two players can take turns on the same device, and a tutorial feature explains the rules to those who do not know them.",
+          "resume": "Dice game inspired by Kingdom Come: Deliverance II, developed in Kotlin for Android. Several players (at least two) take turns on the same device, and a tutorial feature explains the rules to those who do not know them.",
           "contexte": "Ongoing personal project. Start date to be added. Source code published on GitHub.",
           "objectifs": [
             "A dice game anyone can play, even without knowing the rules."
           ],
           "fonctionnalites": [
-            "Two-player games, locally, taking turns.",
-            "Tutorial feature to learn the rules."
+            "Games for several players (at least two), locally, taking turns: the first to reach 4,000 points wins.",
+            "Combinations of the roll and points of the selection calculated automatically, before keeping and re-rolling or banking.",
+            "Score table after each turn.",
+            "Tutorial feature to learn the rules, which can also be read during the game."
           ],
           "defis": [],
           "role": "Project carried out on my own.",
           "evolutions": "A cross-platform rewrite is being considered, with login, player account, game history and adding friends. For now, it is an idea, not development that has started.",
           "traces": [
             {
-              "src": "",
-              "alt": "Screenshot of the game. (To be added.)"
+              "src": "/images/traces/farkle-configuration.webp",
+              "alt": "Game setup: number of players and names (example with two fictitious players)."
+            },
+            {
+              "src": "/images/traces/farkle-partie.webp",
+              "alt": "A turn: dice kept (four 1s) and points of the selection before banking."
+            },
+            {
+              "src": "/images/traces/farkle-regles.webp",
+              "alt": "Game rules, available during the game."
+            },
+            {
+              "src": "/images/traces/farkle-scores.webp",
+              "alt": "Score table after the first turn."
             }
           ]
         }

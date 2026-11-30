@@ -170,7 +170,9 @@ watch(() => props.project, () => { imageBroken.value = false })
 .project-img-placeholder {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* contain: screenshots and diagrams are shown whole, never cropped */
+  object-fit: contain;
+  background: var(--c-cream);
   display: flex;
 }
 

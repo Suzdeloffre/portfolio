@@ -79,18 +79,14 @@ Une fenêtre unique à contenu dynamique plutôt que plusieurs fenêtres success
 
 ### traces
 
-- src: /images/traces/initialiserChemintraceVerifEtiquette.png
-  alt: Initialisation du chemin des traces : lecture du fichier .ini puis vérifications (lecteur réseau, dossier, droits d'écriture).
-- src: /images/traces/ficheInitiVerifEtiquette2.png
-  alt: Fiche de documentation du wiki national : fichier de configuration.
-- src: /images/traces/ficheInitiVerifEtiquette4.png
-  alt: Fiche de documentation du wiki national : dysfonctionnements possibles.
-- src: /images/traces/workFlowverifEtiquette.png
+- src: /images/traces/verifetiquette-workflow.webp
   alt: Workflow du processus de décantation, validé avec la biothèque.
-- src: /images/traces/scanVerifAutoverifetiquette.png
+- src: /images/traces/verifetiquette-scan.webp
   alt: Gestionnaire de scan : validation du format, comparaison au code de référence, erreur signalée sans fermer le formulaire.
-- src: /images/traces/rapportTestLivrable2Dedale.png
-  alt: Rapport de tests de recette de VerifEtiquette. (Nom de fichier à vérifier : il contient « Dedale ».)
+- src: /images/traces/verifetiquette-recette.webp
+  alt: Extrait du cahier de recette : un visa non autorisé est refusé avec un message d'erreur.
+- src: /images/traces/verifetiquette-wiki-depannage.webp
+  alt: Fiche du wiki national : dysfonctionnements possibles et vérifications à effectuer.
 
 ---
 
@@ -168,20 +164,14 @@ Ce que je referais : prévoir dans le planning une marge pour les missions de su
 
 ### traces
 
-- src: /images/traces/soumettreBuffer.png
-  alt: Fonction de soumission du buffer de scan en JavaScript.
-- src: /images/traces/onsessionExpired.png
-  alt: Fonction d'expiration de la session de scan.
-- src: /images/traces/MLDdedale.png
+- src: /images/traces/dedale-formulaire-scan.webp
+  alt: Formulaire de mouvement de stock : scan de l'action et du produit, session de scan avec compte à rebours.
+- src: /images/traces/dedale-mld.webp
   alt: Modèle logique de données : tables existantes (rose) et nouvelles tables du module (bleu).
-- src: /images/traces/cdcDedaleHistorique.png
-  alt: Dictionnaire de données de la table d'historique.
-- src: /images/traces/ganntDedaleprevi.png
-  alt: Diagramme de Gantt prévisionnel du projet en six livrables.
-- src: /images/traces/rapportTestLivrable2Dedale1.png
-  alt: Rapport de tests du livrable 2.
-- src: /images/traces/critereRecetteCadreProjetDedale.png
-  alt: Cahier des charges : critères de recette et historique des versions.
+- src: /images/traces/dedale-buffer.webp
+  alt: Fonction de soumission du buffer de scan en JavaScript.
+- src: /images/traces/dedale-criteres-recette.webp
+  alt: Cahier des charges : critères de recette du module.
 
 ---
 
@@ -193,7 +183,7 @@ Ce que je referais : prévoir dans le planning une marge pour les missions de su
 - annee: 2025-2026
 - titre: Analyse de la billetterie du festival PlazaTango (2022-2026)
 - titreCourt: Billetterie PlazaTango
-- image: /images/projets/plazatango.webp
+- image: ""
 - dateDebut: Juin 2026
 - dateFin: Oct. 2026
 - lien: https://github.com/Suzdeloffre/PlazaTango-billetterie
@@ -210,7 +200,7 @@ L'association PlazaTango organise un festival de tango à Belfort. À partir de 
 
 ### contexte
 
-Projet personnel, de juin à octobre 2026, réalisé seule pour l'association PlazaTango. Données : 805 billets, 601 commandes, 247 acheteurs identifiés par un code anonymisé, éditions 2022 à 2026. Livrables : un notebook Jupyter et un rapport de 18 pages écrit pour un lecteur technique comme non technique. L'association a jugé le rapport très complet.
+Projet personnel, de juin à octobre 2026, réalisé seule pour l'association PlazaTango. Données : cinq éditions de ventes de billets (2022 à 2026), acheteurs identifiés par un code anonymisé. Livrables : un notebook Jupyter et un rapport de 18 pages écrit pour un lecteur technique comme non technique, remis à l'association, qui l'a jugé très complet. Les chiffres et le rapport ne sont pas publiés ici : ils appartiennent à l'association.
 
 ### objectifs
 
@@ -220,9 +210,9 @@ Projet personnel, de juin à octobre 2026, réalisé seule pour l'association Pl
 
 ### fonctionnalites
 
-- Nettoyage : 12 libellés harmonisés entre la billetterie et le programme, prix recalculés pour les éditions vendues sur une autre plateforme, 163 totaux manquants reconstitués, 30 billets mal étiquetés reclassés, 44 billets non aboutis exclus.
+- Nettoyage : libellés harmonisés entre la billetterie et le programme, prix recalculés pour les éditions vendues sur une autre plateforme, totaux manquants reconstitués, billets mal étiquetés reclassés, billets non aboutis exclus.
 - Analyse : chiffre d'affaires par produit, profils d'achat, taux de retour par cohorte d'acheteurs, délais d'achat.
-- Résultats : le chiffre d'affaires passe de 6 730 € (2024) à 7 925 € (2026), avec un creux à 6 175 € en 2025 (+17,8 % entre 2024 et 2026) ; le Pass représente 30 % du chiffre d'affaires en 2024 et 52 % en 2026 ; le samedi concentre 63 % des billets de masterclass et 56 % des billets de milonga vendus à l'unité ; les billets de masterclass payants passent de 62 à 46 alors que l'offre passe de 6 à 8 cours ; seuls 13 % à 26 % des acheteurs reviennent d'une édition à la suivante, et un revenant ne dépense pas plus par édition (79 € contre 76 €) : sa valeur tient à sa présence répétée.
+- Restitution : graphiques et tableaux commentés, constats distingués des hypothèses, points à confirmer listés avec leur impact potentiel.
 
 ### defis
 
@@ -230,7 +220,7 @@ Projet personnel, de juin à octobre 2026, réalisé seule pour l'association Pl
   solution: Règles de nettoyage et de reconstitution documentées dans le notebook et signalées dans le rapport.
 - probleme: Les données mesurent des ventes, pas la présence réelle, et les Pass ne sont pas rattachés à une activité.
   solution: Les conclusions sont limitées aux ventes, et les hypothèses sont distinguées des constats dans le rapport.
-- probleme: Les prix facturés des Pass 2025 diffèrent de ceux du programme (écart possible de 460 € sur le chiffre d'affaires).
+- probleme: Les prix facturés de certains Pass diffèrent de ceux du programme.
   solution: Montants facturés retenus et écart signalé comme point à confirmer.
 - probleme: Les éditions 2022 et 2023 ont un autre format de festival.
   solution: Comparaisons centrées sur 2024-2026.
@@ -241,18 +231,11 @@ Seule : collecte des exports, nettoyage, analyse, visualisations, rédaction du 
 
 ### evolutions
 
-Recommandations remises pour 2027, de la plus solide aux simples tests : fidéliser (prévente réservée aux anciens acheteurs, questionnaire aux non-revenants) ; clarifier la politique de Pass ; réduire le nombre de masterclasses payantes ; tester à petite échelle trois formules (Vendredi + Samedi, Pass Samedi « Stage + Bal », tarif d'anticipation) ; fiabiliser la collecte de données (présence réelle, prix payé).
+Recommandations remises à l'association pour l'édition 2027, classées de la plus solide aux simples tests, autour de quatre axes : fidéliser le public, clarifier l'offre, tester de nouvelles formules à petite échelle et fiabiliser la collecte de données.
 
 ### traces
 
-- src: /images/traces/plazatango-rapport.pdf
-  alt: Rapport d'analyse de la billetterie PlazaTango 2022-2026.
-- src: ""
-  alt: Chiffre d'affaires par édition. (Graphique à exporter depuis le notebook.)
-- src: ""
-  alt: Part des Pass dans le chiffre d'affaires. (Graphique à exporter depuis le notebook.)
-- src: ""
-  alt: Taux de retour des acheteurs par cohorte. (Graphique à exporter depuis le notebook.)
+[]
 
 ---
 
@@ -309,8 +292,10 @@ Projet réalisé seule.
 
 ### traces
 
-- src: ""
-  alt: Capture d'écran de l'application. (À ajouter.)
+- src: /images/traces/retrofutur-accueil.webp
+  alt: Écran d'accueil : horloge, notifications, applications rapides, média et transports.
+- src: /images/traces/retrofutur-transport.webp
+  alt: Encadré transports : horaires Belfort – Besançon issus des données ouvertes, et emplacement prévu pour l'agenda.
 
 ---
 

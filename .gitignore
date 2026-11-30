@@ -11,3 +11,7 @@ dist/
 *.log
 .vscode/
 .idea/
+
+# Safety: no PDF is published except the CVs (reports, private documents)
+/public/**/*.pdf
+!/public/cv/*.pdf

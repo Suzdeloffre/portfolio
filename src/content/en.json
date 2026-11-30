@@ -309,28 +309,20 @@
           "evolutions": "A single window with dynamic content rather than several successive windows: it would make the code lighter and easier to maintain. I have already factored the repeated elements (Cancel button, titles) into utility functions.",
           "traces": [
             {
-              "src": "/images/traces/initialiserChemintraceVerifEtiquette.png",
-              "alt": "Log path initialisation: reading the .ini file, then checks (network drive, folder, write permissions)."
-            },
-            {
-              "src": "/images/traces/ficheInitiVerifEtiquette2.png",
-              "alt": "National wiki documentation sheet: configuration file."
-            },
-            {
-              "src": "/images/traces/ficheInitiVerifEtiquette4.png",
-              "alt": "National wiki documentation sheet: possible malfunctions."
-            },
-            {
-              "src": "/images/traces/workFlowverifEtiquette.png",
+              "src": "/images/traces/verifetiquette-workflow.webp",
               "alt": "Workflow of the decanting process, validated with the biobank."
             },
             {
-              "src": "/images/traces/scanVerifAutoverifetiquette.png",
+              "src": "/images/traces/verifetiquette-scan.webp",
               "alt": "Scan handler: format validation, comparison with the reference code, error reported without closing the form."
             },
             {
-              "src": "/images/traces/rapportTestLivrable2Dedale.png",
-              "alt": "VerifEtiquette acceptance test report. (File name to check: it contains \"Dedale\".)"
+              "src": "/images/traces/verifetiquette-recette.webp",
+              "alt": "Excerpt from the acceptance test book: an unauthorised sign-off is refused with an error message."
+            },
+            {
+              "src": "/images/traces/verifetiquette-wiki-depannage.webp",
+              "alt": "National wiki sheet: possible malfunctions and checks to carry out."
             }
           ]
         }
@@ -411,32 +403,20 @@
           "evolutions": "Still to do (deliverable 4):\n- Email alerts: started and tested in the development environment.\n- Printing EAN labels in ZPL: internal codes are generated, printing is not finished.\n- Mobile scanning terminal: comparison of two models (Zebra TC22 and Honeywell EDA52), quote requested; the initial idea was a Raspberry Pi.\n- User roles and a neutral account for the terminal.\n- Version control: the code is archived by hand as a ZIP; the next step is a Git repository.\n\nWhat I would do differently next time: plan a margin in the schedule for support tasks and debugging.",
           "traces": [
             {
-              "src": "/images/traces/soumettreBuffer.png",
-              "alt": "JavaScript function submitting the scan buffer."
+              "src": "/images/traces/dedale-formulaire-scan.webp",
+              "alt": "Stock movement form: scanning the action and the product, scan session with a countdown."
             },
             {
-              "src": "/images/traces/onsessionExpired.png",
-              "alt": "Scan session expiry function."
-            },
-            {
-              "src": "/images/traces/MLDdedale.png",
+              "src": "/images/traces/dedale-mld.webp",
               "alt": "Logical data model: existing tables (pink) and the module's new tables (blue)."
             },
             {
-              "src": "/images/traces/cdcDedaleHistorique.png",
-              "alt": "Data dictionary of the history table."
+              "src": "/images/traces/dedale-buffer.webp",
+              "alt": "JavaScript function submitting the scan buffer."
             },
             {
-              "src": "/images/traces/ganntDedaleprevi.png",
-              "alt": "Planned Gantt chart of the project in six deliverables."
-            },
-            {
-              "src": "/images/traces/rapportTestLivrable2Dedale1.png",
-              "alt": "Deliverable 2 test report."
-            },
-            {
-              "src": "/images/traces/critereRecetteCadreProjetDedale.png",
-              "alt": "Specifications: acceptance criteria and version history."
+              "src": "/images/traces/dedale-criteres-recette.webp",
+              "alt": "Specifications: acceptance criteria of the module."
             }
           ]
         }
@@ -449,7 +429,7 @@
         "annee": "2025-2026",
         "title": "Ticket sales analysis of the PlazaTango festival (2022-2026)",
         "shortTitle": "PlazaTango Tickets",
-        "image": "/images/projets/plazatango.webp",
+        "image": "",
         "dates": "June 2026 – Oct. 2026",
         "lien": "https://github.com/Suzdeloffre/PlazaTango-billetterie",
         "competences": [
@@ -471,16 +451,16 @@
         "stamp": "timbre3",
         "details": {
           "resume": "The PlazaTango association organises a tango festival in Belfort. Using five years of anonymised ticket sales, I set out to understand who comes, how the audience returns from one year to the next, and which offers could make them want to come more often.",
-          "contexte": "Personal project, from June to October 2026, carried out on my own for the PlazaTango association. Data: 805 tickets, 601 orders, 247 buyers identified by an anonymised code, 2022 to 2026 editions. Deliverables: a Jupyter notebook and an 18-page report written for both technical and non-technical readers. The association found the report very thorough.",
+          "contexte": "Personal project, from June to October 2026, carried out on my own for the PlazaTango association. Data: five editions of ticket sales (2022 to 2026), buyers identified by an anonymised code. Deliverables: a Jupyter notebook and an 18-page report written for both technical and non-technical readers, handed to the association, which found it very thorough. The figures and the report are not published here: they belong to the association.",
           "objectifs": [
             "Understand the audience's behaviour.",
             "Find out how to build their loyalty.",
             "Come up with offers that encourage people to take part more or to come back every year."
           ],
           "fonctionnalites": [
-            "Cleaning: 12 labels harmonised between the ticketing platform and the programme, prices recalculated for the editions sold on another platform, 163 missing totals rebuilt, 30 mislabelled tickets reclassified, 44 incomplete tickets excluded.",
+            "Cleaning: labels harmonised between the ticketing platform and the programme, prices recalculated for the editions sold on another platform, missing totals rebuilt, mislabelled tickets reclassified, incomplete tickets excluded.",
             "Analysis: revenue by product, buying profiles, return rate by buyer cohort, purchase lead times.",
-            "Results: revenue goes from €6,730 (2024) to €7,925 (2026), with a dip to €6,175 in 2025 (+17.8% between 2024 and 2026); the Pass accounts for 30% of revenue in 2024 and 52% in 2026; Saturday accounts for 63% of masterclass tickets and 56% of milonga tickets sold individually; paid masterclass tickets drop from 62 to 46 while the offer grows from 6 to 8 classes; only 13% to 26% of buyers come back from one edition to the next, and a returning buyer does not spend more per edition (€79 vs €76): their value lies in their repeated attendance."
+            "Reporting: commented charts and tables, findings kept separate from hypotheses, points to confirm listed with their potential impact."
           ],
           "defis": [
             {
@@ -492,7 +472,7 @@
               "solution": "Conclusions are limited to sales, and hypotheses are kept separate from findings in the report."
             },
             {
-              "probleme": "The invoiced prices of the 2025 Passes differ from those in the programme (a possible €460 gap in revenue).",
+              "probleme": "The invoiced prices of some Passes differ from those in the programme.",
               "solution": "Invoiced amounts used and the gap flagged as a point to confirm."
             },
             {
@@ -501,25 +481,8 @@
             }
           ],
           "role": "On my own: collecting the exports, cleaning, analysis, visualisations, writing the report and the recommendations.",
-          "evolutions": "Recommendations submitted for 2027, from the most solid to simple tests: build loyalty (presale reserved for past buyers, survey for those who did not return); clarify the Pass policy; reduce the number of paid masterclasses; test three packages on a small scale (Friday + Saturday, Saturday Pass \"Workshop + Ball\", early-bird price); make data collection more reliable (actual attendance, price paid).",
-          "traces": [
-            {
-              "src": "/images/traces/plazatango-rapport.pdf",
-              "alt": "PlazaTango 2022-2026 ticket sales analysis report."
-            },
-            {
-              "src": "",
-              "alt": "Revenue by edition. (Chart to export from the notebook.)"
-            },
-            {
-              "src": "",
-              "alt": "Share of Passes in revenue. (Chart to export from the notebook.)"
-            },
-            {
-              "src": "",
-              "alt": "Buyer return rate by cohort. (Chart to export from the notebook.)"
-            }
-          ]
+          "evolutions": "Recommendations handed to the association for the 2027 edition, ranked from the most solid to simple tests, around four themes: building audience loyalty, clarifying the offer, testing new packages on a small scale and making data collection more reliable.",
+          "traces": []
         }
       },
       {
@@ -563,8 +526,12 @@
           "evolutions": "- Calendar and to-do list on the home screen.\n- Stabilise the public transport display.",
           "traces": [
             {
-              "src": "",
-              "alt": "Screenshot of the app. (To be added.)"
+              "src": "/images/traces/retrofutur-accueil.webp",
+              "alt": "Home screen: clock, notifications, quick apps, media and transport."
+            },
+            {
+              "src": "/images/traces/retrofutur-transport.webp",
+              "alt": "Transport box: Belfort – Besançon timetables from open data, and the space planned for the calendar."
             }
           ]
         }
@@ -661,7 +628,8 @@
     "solutionLabel": "Solution",
     "cardLeft": "Correspondence",
     "cardRight": "Address",
-    "repoLink": "View the GitHub repository"
+    "repoLink": "View the GitHub repository",
+    "zoom": "Enlarge"
   },
   "contact": {
     "title": "Contact",

@@ -5,7 +5,7 @@
       v-if="isOpen && project"
       class="modal-backdrop"
       @click.self="handleClose"
-      @keydown.escape="handleClose"
+      @keydown.escape="handleEscape"
       @keydown="trapFocus"
     >
       <div
@@ -85,14 +85,22 @@
             <h3 class="block-label">{{ t('projects.sections.traces') }}</h3>
             <div class="traces-gallery">
               <figure v-for="(trace, i) in traces" :key="i" class="trace-card">
-                <img
+                <!-- Click to see the image full size (code and diagrams are unreadable as thumbnails) -->
+                <button
                   v-if="trace.src && trace.src !== 'placeholder' && !brokenTraces.has(i)"
-                  :src="$asset(trace.src)"
-                  :alt="trace.alt"
-                  loading="lazy"
-                  class="trace-img"
-                  @error="markBroken(i)"
-                />
+                  type="button"
+                  class="trace-zoom-btn"
+                  :aria-label="`${t('projects.zoom')} : ${trace.alt}`"
+                  @click="openZoom(trace, $event.currentTarget)"
+                >
+                  <img
+                    :src="$asset(trace.src)"
+                    :alt="trace.alt"
+                    loading="lazy"
+                    class="trace-img"
+                    @error="markBroken(i)"
+                  />
+                </button>
                 <div v-else class="img-placeholder trace-placeholder" aria-hidden="true"></div>
                 <figcaption class="trace-caption">{{ trace.label || trace.alt }}</figcaption>
               </figure>
@@ -100,12 +108,36 @@
           </div>
         </div>
       </div>
+
+      <!-- Enlarged trace -->
+      <div
+        v-if="zoomed"
+        class="zoom-overlay"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="zoomed.alt"
+        @click="closeZoom"
+      >
+        <figure class="zoom-figure" @click.stop>
+          <img :src="$asset(zoomed.src)" :alt="zoomed.alt" class="zoom-img" />
+          <figcaption class="zoom-caption">{{ zoomed.alt }}</figcaption>
+        </figure>
+        <button
+          ref="zoomCloseBtn"
+          type="button"
+          class="close-btn zoom-close"
+          :aria-label="t('projects.close')"
+          @click.stop="closeZoom"
+        >
+          ✕
+        </button>
+      </div>
     </div>
   </Teleport>
 </template>
 
 <script setup>
-import { computed, reactive, watch, onUnmounted } from 'vue'
+import { computed, reactive, ref, watch, nextTick, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
@@ -159,6 +191,29 @@ function markBroken(i) {
   brokenTraces.add(i)
 }
 watch(() => props.project, () => brokenTraces.clear())
+
+// Enlarged trace (null when closed); focus returns to the thumbnail on close
+const zoomed = ref(null)
+const zoomCloseBtn = ref(null)
+let zoomTrigger = null
+
+async function openZoom(trace, trigger) {
+  zoomTrigger = trigger
+  zoomed.value = trace
+  await nextTick()
+  zoomCloseBtn.value?.focus()
+}
+
+function closeZoom() {
+  zoomed.value = null
+  nextTick(() => zoomTrigger?.focus())
+}
+
+// Escape closes the zoom first, then the project window
+function handleEscape() {
+  if (zoomed.value) closeZoom()
+  else handleClose()
+}
 
 function handleClose() {
   emit('close')
@@ -343,16 +398,75 @@ onUnmounted(() => {
   gap: 0.4rem;
 }
 
-.trace-img {
+.trace-zoom-btn {
+  display: block;
   width: 100%;
-  height: 130px;
-  object-fit: cover;
+  padding: 0;
   border: 1px solid rgb(var(--c-bronze-rgb) / 0.3);
   border-radius: 3px;
+  background: var(--c-cream);
+  cursor: zoom-in;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.trace-zoom-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* contain: diagrams and code are shown whole, not cropped */
+.trace-img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgb(var(--c-ink-rgb) / 0.88);
+  cursor: zoom-out;
+}
+
+.zoom-figure {
+  max-width: min(1200px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  cursor: default;
+}
+
+.zoom-img {
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
+  background: var(--c-cream);
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgb(var(--c-ink-rgb) / 0.5);
+}
+
+.zoom-caption {
+  color: var(--c-cream);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.zoom-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
 }
 
 .trace-placeholder {
-  height: 130px;
+  height: 150px;
 }
 
 .trace-caption {

@@ -301,7 +301,9 @@ function closeMenu() {
     --med-w: 130px;
   }
 
+  /* Above the medallion: its chain no longer covers the language buttons */
   .nav-drawer {
+    z-index: 4;
     min-height: 108px;
     padding: 0.75rem 1rem;
   }

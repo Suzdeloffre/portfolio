@@ -251,35 +251,44 @@ Recommandations remises à l'association pour l'édition 2027, classées de la p
 - dateDebut: ""
 - dateFin: En cours
 - lien: https://github.com/Suzdeloffre/Retrofutur
-- competences: ["Développement mobile", "Conception d'interface", "Utilisation d'API"]
-- technologies: ["Kotlin", "API de transports (SNCF)"]
+- competences: ["Développement mobile", "Conception d'interface", "Traitement de données ouvertes", "Débogage", "Tests unitaires"]
+- technologies: ["Kotlin", "Jetpack Compose", "GTFS (SNCF, Optymo)", "Agenda Android (CalendarContract)"]
 
 ### description
 
-Application mobile qui remplace l'écran d'accueil du téléphone par un affichage épuré : notifications, raccourcis vers l'essentiel et horaires de transports.
+Application Android qui remplace l'écran d'accueil du téléphone par trois pages épurées : l'essentiel, le planning (tâches et agenda) et les prochains trains et bus.
 
 ### resume
 
-Application mobile écrite en Kotlin qui remplace l'écran d'accueil du téléphone par quelques éléments seulement, pour limiter la distraction.
+Application Android écrite en Kotlin qui remplace l'écran d'accueil du téléphone par trois pages sans défilement, pour limiter la distraction : l'essentiel (horloge, quelques applications, alertes), le planning du jour et les prochains transports.
 
 ### contexte
 
-Projet personnel en cours. Date de début à compléter.
+Projet personnel en cours, que j'utilise comme écran d'accueil de mon téléphone. Date de début à compléter.
 
 ### objectifs
 
-Limiter les distractions en ne gardant sur l'écran d'accueil que l'essentiel.
+- Limiter les distractions en ne gardant sur l'écran d'accueil que l'essentiel.
+- Voir en un coup d'œil mes tâches, mon agenda et mes prochains trains et bus.
 
 ### fonctionnalites
 
-- Notifications affichées dans un encadré.
-- Icônes d'accès aux messages, aux appels, à WhatsApp et à d'autres applications.
-- Affichage des horaires de bus et de train à partir des API de transports : fonctionne par moments, encore instable.
+- Trois pages sans défilement, que l'on fait glisser : accueil (horloge, applications, alertes), planning, transports.
+- Tâches du jour de mon application ToDoToday, à cocher ou à ajouter depuis l'écran d'accueil.
+- Agenda des 7 prochains jours, lu en lecture seule depuis l'agenda du téléphone (Samsung Calendar, Google Agenda).
+- Prochains trains entre Besançon Viotte et Belfort-Ville dans les deux sens, et prochains bus Optymo à quatre arrêts, à partir des données ouvertes GTFS.
+- Verrouillage de l'écran et réglages accessibles à côté de l'horloge ; notifications affichées dans un encadré.
 
 ### defis
 
-- probleme: Affichage des horaires de bus et de train parfois défaillant.
-  solution: En cours de correction.
+- probleme: Aucun train ne s'affichait : dans l'archive SNCF, le fichier des horaires (90 Mo) est placé avant celui des trajets, et la lecture en flux les perdait tous.
+  solution: Archive mise en cache une fois par jour puis lue dans l'ordre nécessaire ; seuls les trajets du jour et les arrêts affichés restent en mémoire.
+- probleme: Les bus ne s'affichaient plus : l'adresse du fichier Optymo avait changé.
+  solution: Utilisation du lien permanent de data.gouv.fr, qui pointe toujours vers la dernière version.
+- probleme: Le bouton de verrouillage ne faisait rien : l'écran d'autorisation d'Android refusait de s'ouvrir depuis l'application.
+  solution: Mode de lancement de l'activité corrigé (singleTask au lieu de singleInstance, comme le lanceur d'Android).
+- probleme: Les événements « journée entière » de l'agenda risquaient de glisser au jour précédent selon le fuseau horaire.
+  solution: Dates lues en UTC, comportement vérifié par des tests unitaires.
 
 ### role
 
@@ -287,15 +296,14 @@ Projet réalisé seule.
 
 ### evolutions
 
-- Agenda et liste de tâches sur l'écran d'accueil.
-- Stabiliser l'affichage des transports en commun.
+- Choisir les arrêts de bus depuis l'application.
 
 ### traces
 
 - src: /images/traces/retrofutur-accueil.webp
-  alt: Écran d'accueil : horloge, notifications, applications rapides, média et transports.
+  alt: Page d'accueil : horloge, réglages et verrouillage, applications rapides, médias et alertes.
 - src: /images/traces/retrofutur-transport.webp
-  alt: Encadré transports : horaires Belfort – Besançon issus des données ouvertes, et emplacement prévu pour l'agenda.
+  alt: Page transports : prochains trains Besançon – Belfort dans les deux sens et prochains bus Optymo par arrêt.
 
 ---
 
@@ -328,7 +336,7 @@ Projet personnel en cours. Date de début à compléter. Code source publié sur
 
 ### objectifs
 
-Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.
+- Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.
 
 ### fonctionnalites
 

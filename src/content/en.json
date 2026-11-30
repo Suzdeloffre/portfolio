@@ -509,39 +509,60 @@
         "competences": [
           "Mobile development",
           "Interface design",
-          "Using APIs"
+          "Open data processing",
+          "Debugging",
+          "Unit testing"
         ],
         "tech": [
           "Kotlin",
-          "Transit APIs (SNCF)"
+          "Jetpack Compose",
+          "GTFS (SNCF, Optymo)",
+          "Android calendar (CalendarContract)"
         ],
-        "summary": "Mobile app that replaces the phone's home screen with a minimal display: notifications, shortcuts to the essentials and transit timetables.",
+        "summary": "Android app that replaces the phone's home screen with three minimal pages: the essentials, the day's plan (tasks and calendar) and the next trains and buses.",
         "stamp": "timbre4",
         "details": {
-          "resume": "Mobile app written in Kotlin that replaces the phone's home screen with just a few elements, to limit distraction.",
-          "contexte": "Ongoing personal project. Start date to be added.",
-          "objectifs": [],
+          "resume": "Android app written in Kotlin that replaces the phone's home screen with three pages and no scrolling, to limit distraction: the essentials (clock, a few apps, alerts), the day's plan and the next trains and buses.",
+          "contexte": "Ongoing personal project, which I use as my phone's home screen. Start date to be added.",
+          "objectifs": [
+            "Limit distractions by keeping only the essentials on the home screen.",
+            "See my tasks, my calendar and my next trains and buses at a glance."
+          ],
           "fonctionnalites": [
-            "Notifications shown in a box.",
-            "Icons giving access to messages, calls, WhatsApp and other apps.",
-            "Bus and train timetables displayed from transit APIs: works at times, still unstable."
+            "Three pages with no scrolling, swiped sideways: home (clock, apps, alerts), plan, transport.",
+            "Today's tasks from my ToDoToday app, to tick or add from the home screen.",
+            "Calendar for the next 7 days, read-only from the phone's calendar (Samsung Calendar, Google Calendar).",
+            "Next trains between Besançon Viotte and Belfort-Ville in both directions, and next Optymo buses at four stops, from GTFS open data.",
+            "Screen lock and settings next to the clock; notifications shown in a box."
           ],
           "defis": [
             {
-              "probleme": "Bus and train timetable display sometimes fails.",
-              "solution": "Being fixed."
+              "probleme": "No train was shown: in the SNCF archive, the timetable file (90 MB) comes before the trips file, and reading it as a stream lost every train.",
+              "solution": "The archive is cached once a day and read in the required order; only today's trips and the stops shown are kept in memory."
+            },
+            {
+              "probleme": "Buses were no longer shown: the address of the Optymo file had changed.",
+              "solution": "Use of the permanent data.gouv.fr link, which always points to the latest version."
+            },
+            {
+              "probleme": "The lock button did nothing: Android's permission screen refused to open from the app.",
+              "solution": "Activity launch mode fixed (singleTask instead of singleInstance, like Android's own launcher)."
+            },
+            {
+              "probleme": "All-day calendar events could slip to the previous day depending on the time zone.",
+              "solution": "Dates read in UTC, behaviour checked by unit tests."
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "- Calendar and to-do list on the home screen.\n- Stabilise the public transport display.",
+          "evolutions": "- Choose the bus stops from the app.",
           "traces": [
             {
               "src": "/images/traces/retrofutur-accueil.webp",
-              "alt": "Home screen: clock, notifications, quick apps, media and transport."
+              "alt": "Home page: clock, settings and lock, quick apps, media and alerts."
             },
             {
               "src": "/images/traces/retrofutur-transport.webp",
-              "alt": "Transport box: Belfort – Besançon timetables from open data, and the space planned for the calendar."
+              "alt": "Transport page: next Besançon – Belfort trains in both directions and next Optymo buses by stop."
             }
           ]
         }
@@ -571,7 +592,9 @@
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II, developed in Kotlin for Android. Two players can take turns on the same device, and a tutorial feature explains the rules to those who do not know them.",
           "contexte": "Ongoing personal project. Start date to be added. Source code published on GitHub.",
-          "objectifs": [],
+          "objectifs": [
+            "A dice game anyone can play, even without knowing the rules."
+          ],
           "fonctionnalites": [
             "Two-player games, locally, taking turns.",
             "Tutorial feature to learn the rules."

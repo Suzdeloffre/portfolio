@@ -326,24 +326,26 @@ Projet réalisé seule.
 - dateDebut: ""
 - dateFin: En cours
 - lien: https://github.com/Suzdeloffre/Farkle
-- competences: ["Développement mobile", "Logique de jeu", "Conception d'une aide pédagogique"]
-- technologies: ["Kotlin", "Jetpack Compose", "Android"]
+- competences: ["Développement mobile et multiplateforme", "Logique de jeu", "Tests unitaires", "Conception d'une aide pédagogique"]
+- technologies: ["Flutter", "Dart", "Kotlin", "Jetpack Compose", "Android"]
 
 ### description
 
-Jeu de dés pour Android, inspiré de Kingdom Come: Deliverance II, jouable à plusieurs en local avec un mode didactique pour apprendre les règles.
+Jeu de dés inspiré de Kingdom Come: Deliverance II. Une première version Android, jouable à plusieurs en local avec un mode didactique, est en cours de refonte en Flutter pour Android, iOS et le web.
 
 ### resume
 
-Jeu de dés inspiré de Kingdom Come: Deliverance II, développé en Kotlin pour Android. Plusieurs joueurs (deux minimum) jouent à tour de rôle sur le même appareil, et une fonction didactique explique les règles à ceux qui ne les connaissent pas.
+Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en Kotlin pour Android, permet à plusieurs joueurs (deux minimum) de jouer à tour de rôle sur le même appareil, avec une fonction didactique qui explique les règles. Je la refonds en Flutter pour viser Android, iOS et le web avec une seule base de code, puis ajouter le jeu en ligne.
 
 ### contexte
 
-Projet personnel en cours. Date de début à compléter. Code source publié sur GitHub.
+Projet personnel en cours. Date de début à compléter. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.
 
 ### objectifs
 
 - Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.
+- Jouer en ligne entre amis sur Android, iOS et le web, avec une seule base de code.
+- Empêcher la triche : en ligne, c'est le serveur qui tirera les dés et validera chaque coup.
 
 ### fonctionnalites
 
@@ -351,10 +353,14 @@ Projet personnel en cours. Date de début à compléter. Code source publié sur
 - Combinaisons du lancer et points de la sélection calculés automatiquement, avant de garder et relancer ou de banquer.
 - Tableau des scores après chaque tour.
 - Fonction didactique pour apprendre les règles, consultables aussi pendant la partie.
+- Version Flutter : règles du jeu réécrites en Dart et couvertes par des tests (calcul des scores, sélections interdites refusées, déroulement d'un tour).
 
 ### defis
 
-[]
+- probleme: Choisir une techno multiplateforme pour le jeu en ligne, sans serveur à héberger et maintenir.
+  solution: Comparaison de Kotlin Multiplatform et de Flutter : choix de Flutter avec Firebase (comptes, base de données, notifications, fonctions serveur), mieux intégrés en Flutter.
+- probleme: Proposer un mode sans aide sans laisser passer de coup interdit.
+  solution: Des règles qui refusent toute sélection où un dé ne rapporte rien, et une interface qui ne dit pas pourquoi en mode strict.
 
 ### role
 
@@ -362,7 +368,7 @@ Projet réalisé seule.
 
 ### evolutions
 
-Refonte multiplateforme envisagée, avec connexion, compte joueur, historique des parties et ajout d'amis. Pour l'instant, c'est une piste, pas un développement commencé.
+Refonte en Flutter commencée : les règles sont portées et testées, les écrans restent à porter. Ensuite : comptes joueurs avec Firebase, demandes d'amis, invitations à jouer envoyées par notification, historique des parties (victoire ou défaite et points), et un mode strict sans aide où les coups interdits restent impossibles. Le mode didactique pourra être choisi au lancement de la partie, et sera alors affiché à l'adversaire.
 
 ### traces
 

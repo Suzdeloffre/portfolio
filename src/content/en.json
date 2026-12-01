@@ -590,32 +590,47 @@
         "dates": "Ongoing",
         "lien": "https://github.com/Suzdeloffre/Farkle",
         "competences": [
-          "Mobile development",
+          "Mobile and cross-platform development",
           "Game logic",
+          "Unit testing",
           "Designing a teaching aid"
         ],
         "tech": [
+          "Flutter",
+          "Dart",
           "Kotlin",
           "Jetpack Compose",
           "Android"
         ],
-        "summary": "Android dice game inspired by Kingdom Come: Deliverance II, playable by several people locally, with a tutorial mode to learn the rules.",
+        "summary": "Dice game inspired by Kingdom Come: Deliverance II. A first Android version, playable by several people locally with a tutorial mode, is being rewritten in Flutter for Android, iOS and the web.",
         "stamp": "timbre",
         "details": {
-          "resume": "Dice game inspired by Kingdom Come: Deliverance II, developed in Kotlin for Android. Several players (at least two) take turns on the same device, and a tutorial feature explains the rules to those who do not know them.",
-          "contexte": "Ongoing personal project. Start date to be added. Source code published on GitHub.",
+          "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I am rewriting it in Flutter to target Android, iOS and the web with a single codebase, and then add online play.",
+          "contexte": "Ongoing personal project. Start date to be added. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
           "objectifs": [
-            "A dice game anyone can play, even without knowing the rules."
+            "A dice game anyone can play, even without knowing the rules.",
+            "Play online with friends on Android, iOS and the web, with a single codebase.",
+            "Prevent cheating: online, the server will roll the dice and validate every move."
           ],
           "fonctionnalites": [
             "Games for several players (at least two), locally, taking turns: the first to reach 4,000 points wins.",
             "Combinations of the roll and points of the selection calculated automatically, before keeping and re-rolling or banking.",
             "Score table after each turn.",
-            "Tutorial feature to learn the rules, which can also be read during the game."
+            "Tutorial feature to learn the rules, which can also be read during the game.",
+            "Flutter version: game rules rewritten in Dart and covered by tests (score calculation, forbidden selections rejected, turn flow)."
           ],
-          "defis": [],
+          "defis": [
+            {
+              "probleme": "Choosing a cross-platform technology for online play, without a server to host and maintain.",
+              "solution": "Comparison of Kotlin Multiplatform and Flutter: Flutter chosen with Firebase (accounts, database, notifications, server functions), which are better integrated in Flutter."
+            },
+            {
+              "probleme": "Offering a mode without help, without letting any forbidden move through.",
+              "solution": "Rules that reject any selection containing a die that scores nothing, and an interface that does not say why in strict mode."
+            }
+          ],
           "role": "Project carried out on my own.",
-          "evolutions": "A cross-platform rewrite is being considered, with login, player account, game history and adding friends. For now, it is an idea, not development that has started.",
+          "evolutions": "Flutter rewrite under way: the rules are ported and tested, the screens are still to be ported. Next: player accounts with Firebase, friend requests, game invitations sent by notification, game history (win or loss and points), and a strict mode without help where forbidden moves remain impossible. The tutorial mode can be chosen when the game starts, and is then shown to the opponent.",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

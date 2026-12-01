@@ -367,6 +367,18 @@ Projet personnel commencé en mars 2026, jouable et toujours en amélioration. J
   solution: Comparaison de Kotlin Multiplatform et de Flutter : choix de Flutter avec Firebase (comptes, base de données, notifications, fonctions serveur), mieux intégrés en Flutter.
 - probleme: Proposer un mode sans aide sans laisser passer de coup interdit.
   solution: Des règles qui refusent toute sélection où un dé ne rapporte rien, et une interface qui ne dit pas pourquoi en mode strict.
+- probleme: Empêcher la triche en ligne, alors que n'importe quelle appli peut être modifiée.
+  solution: Le serveur fait foi : une Cloud Function tire les dés et valide chaque coup ; la base refuse toute écriture directe dans une partie (règles de sécurité testées, puis vérifiées sur le vrai projet).
+- probleme: Les règles du jeu existent en double : en Dart dans l'appli, en TypeScript sur le serveur.
+  solution: Un même fichier de cas de test vérifié des deux côtés : l'appli et le serveur ne peuvent pas diverger sans qu'un test échoue.
+- probleme: Le mode strict ne peut pas être imposé techniquement : les dés sont visibles, une appli modifiée pourrait calculer l'aide.
+  solution: Miser sur la transparence : le mode de chaque joueur est affiché à l'adversaire et noté dans l'historique.
+- probleme: Chez l'ami qui acceptait un défi : « Impossible de charger la partie ».
+  solution: L'appli lisait la partie une seconde avant que le serveur la crée, et la règle de lecture la refusait. Lecture d'une partie absente permise (rien à révéler), test ajouté et bouton « Réessayer ».
+- probleme: La base de données a été créée aux États-Unis au lieu de Paris lors d'un déploiement.
+  solution: Base vide supprimée puis recréée à Paris ; depuis, je vérifie ce qu'une commande crée automatiquement avant de la lancer.
+- probleme: GitHub a signalé les clés d'API Firebase comme des secrets exposés.
+  solution: Ce sont des identifiants publics, présents dans toute appli publiée. La vraie protection : règles de sécurité, clés restreintes au site et App Check (vérification que les requêtes viennent de l'appli).
 
 ### role
 

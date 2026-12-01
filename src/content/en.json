@@ -634,6 +634,30 @@
             {
               "probleme": "Offering a mode without help, without letting any forbidden move through.",
               "solution": "Rules that reject any selection containing a die that scores nothing, and an interface that does not say why in strict mode."
+            },
+            {
+              "probleme": "Preventing cheating online, when any app can be modified.",
+              "solution": "The server is the authority: a Cloud Function rolls the dice and validates every move; the database rejects any direct write to a game (security rules tested, then checked on the real project)."
+            },
+            {
+              "probleme": "The game rules exist twice: in Dart in the app, in TypeScript on the server.",
+              "solution": "A single test-case file checked on both sides: the app and the server cannot diverge without a test failing."
+            },
+            {
+              "probleme": "Strict mode cannot be enforced technically: the dice are visible, and a modified app could compute the help.",
+              "solution": "Relying on transparency: each player's mode is shown to the opponent and recorded in the history."
+            },
+            {
+              "probleme": "For the friend accepting a challenge: “Unable to load the game”.",
+              "solution": "The app read the game one second before the server created it, and the read rule rejected it. Reading a missing game is now allowed (nothing to reveal), with a new test and a “Retry” button."
+            },
+            {
+              "probleme": "The database was created in the United States instead of Paris during a deployment.",
+              "solution": "Empty database deleted and recreated in Paris; since then, I check what a command creates automatically before running it."
+            },
+            {
+              "probleme": "GitHub flagged the Firebase API keys as exposed secrets.",
+              "solution": "They are public identifiers, present in any published app. The real protection: security rules, keys restricted to the site, and App Check (checking that requests come from the app)."
             }
           ],
           "role": "Project carried out on my own.",

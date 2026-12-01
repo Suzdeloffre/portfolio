@@ -25,7 +25,7 @@
             :class="{ active: activeSection === item.id }"
             @click="closeMenu"
           >
-            {{ t(`nav.${item.key}`) }}
+            <span class="label-ink">{{ t(`nav.${item.key}`) }}</span>
           </a>
         </li>
         <!-- Languages sit in the same row, shaped like the other labels -->

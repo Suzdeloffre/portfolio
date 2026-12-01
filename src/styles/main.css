@@ -93,6 +93,9 @@
 
 /* ---- CSS custom properties (design tokens) ------------------- */
 :root {
+  /* Light only, see the color-scheme meta in index.html */
+  color-scheme: only light;
+
   /* Palette — 10 colours, taken from the labels (etiquette.webp)
      and the Portfolio postcard. Do not add other colours:
      use these with an alpha instead, e.g. rgb(var(--c-ink-rgb) / 0.2) */
@@ -271,4 +274,15 @@ a:hover {
 .btn-navy {
   background: var(--color-navy);
   color: var(--c-cream);
+}
+
+/* Text written on a label image (etiquette.webp).
+   A soft paper-coloured patch sits behind the text: it melts into the label
+   in normal display, and when a browser forces a dark mode (it lightens the
+   text but leaves the image light) the patch is darkened too, so the
+   text stays readable. */
+.label-ink {
+  background-color: rgb(var(--c-linen-rgb) / 0.85);
+  box-shadow: 0 0 8px 5px rgb(var(--c-linen-rgb) / 0.85);
+  border-radius: 999px;
 }

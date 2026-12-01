@@ -10,26 +10,14 @@
           :key="cat.id"
           class="train-ticket"
         >
-          <!-- Left: train vignette cropped from ticket-train.svg -->
-          <div class="ticket-vignette">
-            <img
-              :src="$asset('/svg/train-vignette.svg')"
-              alt=""
-              width="187"
-              height="172"
-              loading="lazy"
-              aria-hidden="true"
-              class="vignette-img"
-            />
-          </div>
+          <!-- Left: category name in the green double frame (where the train used to be) -->
+          <h3 class="ticket-vignette">
+            <span class="banner-small">{{ t('skills.voyage') }}</span>
+            <span class="banner-dest">{{ cat.label }}</span>
+          </h3>
 
-          <!-- Right: "Voyage vers..." banner + skills table -->
+          <!-- Right: skills table, with the train drawn faintly underneath -->
           <div class="ticket-board">
-            <h3 class="ticket-banner">
-              <span class="banner-small">{{ t('skills.voyage') }}</span>
-              <span class="banner-dest">{{ cat.label }}</span>
-            </h3>
-
             <table class="skills-table">
               <thead>
                 <tr>
@@ -100,7 +88,6 @@ function levelClass(level) {
 /* Colours picked from ticket-train.svg */
 .train-ticket {
   --ticket-paper: var(--c-linen);
-  --ticket-paper-dark: var(--c-sand);
   --ticket-green: var(--c-sage);
   --ticket-green-light: var(--c-kraft);
   --notch: 18px;
@@ -131,37 +118,18 @@ function levelClass(level) {
   transform: rotate(-0.6deg);
 }
 
-/* Train image in a double green frame */
+/* Category name in a double green frame, like the train vignette it replaces */
 .ticket-vignette {
+  align-self: center;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* the vignette already carries its own green frame */
-  align-self: center;
-}
-
-.vignette-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.ticket-board {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-/* Top-right banner: "Voyage vers <category>" */
-.ticket-banner {
-  align-self: flex-end;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: min(100%, 360px);
-  padding: 0.55rem 1.5rem 0.65rem;
-  border: 3px double var(--ticket-green);
-  border-radius: 6px;
+  gap: 0.5rem;
+  min-height: 150px;
+  padding: 1.25rem 1rem;
+  border: 5px double var(--ticket-green);
+  border-radius: 8px;
   background: var(--c-cream); /* sage on cream = 5.1:1 */
   text-align: center;
 }
@@ -183,12 +151,30 @@ function levelClass(level) {
   color: var(--color-navy);
 }
 
+/* The train image sits under the table, faded */
+.ticket-board {
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+}
+
+.ticket-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/svg/train-vignette.svg') center / cover no-repeat;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
 /* Table styled like the ticket grid */
 .skills-table {
   width: 100%;
   border-collapse: collapse;
   border: 2px solid var(--ticket-green);
-  background: var(--ticket-paper-dark);
+  /* light veil so the faded train shows through while text stays readable */
+  background: rgb(var(--c-linen-rgb) / 0.55);
 }
 
 .skills-table th {
@@ -270,12 +256,7 @@ function levelClass(level) {
   }
 
   .ticket-vignette {
-    max-width: 220px;
-    margin: 0 auto;
-  }
-
-  .ticket-banner {
-    align-self: stretch;
+    min-height: auto;
   }
 }
 </style>

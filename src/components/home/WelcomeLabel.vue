@@ -1,7 +1,7 @@
 <template>
   <!-- Welcome luggage tag using etiquette.webp -->
   <div class="welcome-tag" role="note">
-    <p class="welcome-text">{{ t('hero.welcome') }}</p>
+    <p class="welcome-text label-ink">{{ t('hero.welcome') }}</p>
   </div>
 </template>
 

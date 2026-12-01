@@ -5,7 +5,7 @@
       v-for="lang in languages"
       :key="lang.code"
       type="button"
-      class="lang-btn"
+      class="lang-btn label-ink"
       :class="{ active: locale === lang.code }"
       :aria-pressed="locale === lang.code"
       :aria-label="`${lang.code.toUpperCase()} – ${t('a11y.switchTo', { lang: t(`a11y.langNames.${lang.code}`) })}`"
@@ -65,9 +65,9 @@ function switchLang(code) {
   font-weight: 600;
   min-height: 28px;
   padding: 0.25em 0.55em;
-  background: none;
   border: none;
   border-bottom: 2px solid transparent;
+  border-radius: 4px; /* keeps the active underline straight (label-ink is rounded) */
   cursor: pointer;
   color: var(--c-ink);
   transition: color 0.2s, border-color 0.2s;

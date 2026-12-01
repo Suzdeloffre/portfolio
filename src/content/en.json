@@ -607,7 +607,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I am rewriting it in Flutter to target Android, iOS and the web with a single codebase, and then add online play.",
-          "contexte": "Personal project started in March 2026, playable and still being improved. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
+          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
           "objectifs": [
             "A dice game anyone can play, even without knowing the rules.",
             "Play online with friends on Android, iOS and the web, with a single codebase.",
@@ -622,7 +622,9 @@
             "Flutter version: each player chooses the tutorial help or a strict mode without help, and this choice is shown to everyone during the game.",
             "Player accounts (Firebase): sign-in by email or Google, unique username visible to others, private email, account deletion. Data hosted in Paris, protected by automatically tested security rules.",
             "Friends and game invitations: add by username, challenge a friend, each player announces their mode (tutorial or strict), push notifications through Cloud Functions.",
-            "Online games between friends: the server rolls the dice and validates every move, with the same rules as the app (checked by shared test cases). Game history: result and points."
+            "Online games between friends: the server rolls the dice and validates every move, with the same rules as the app (checked by shared test cases). Game history: result and points.",
+            "24-hour limit per turn (reminder, then forfeit) and automatic database cleanup by a scheduled task.",
+            "Web version installable on a phone (progressive web app), without going through an app store."
           ],
           "defis": [
             {
@@ -635,7 +637,7 @@
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "Flutter rewrite: local game, accounts, friends, invitations, secure online games and history are in place. Next: maximum time per turn, automatic cleanup of old games, release on Google Play.",
+          "evolutions": "Flutter rewrite: local game, accounts, friends, invitations, secure online games, history and installable web version are in place. Next: App Check (verifying that requests really come from the app) and feedback from the first players.",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

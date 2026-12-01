@@ -607,7 +607,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en Kotlin pour Android, permet à plusieurs joueurs (deux minimum) de jouer à tour de rôle sur le même appareil, avec une fonction didactique qui explique les règles. Je la refonds en Flutter pour viser Android, iOS et le web avec une seule base de code, puis ajouter le jeu en ligne.",
-          "contexte": "Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.",
+          "contexte": "Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.",
           "objectifs": [
             "Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.",
             "Jouer en ligne entre amis sur Android, iOS et le web, avec une seule base de code.",
@@ -622,7 +622,9 @@
             "Version Flutter : chaque joueur choisit l'aide didactique ou un mode strict sans aide, et ce choix est affiché à tous pendant la partie.",
             "Comptes joueurs (Firebase) : connexion par email ou Google, pseudo unique visible des autres, email privé, suppression du compte. Données hébergées à Paris, protégées par des règles de sécurité testées automatiquement.",
             "Amis et invitations à jouer : ajout par pseudo, défi lancé à un ami, chacun annonce son mode (aide didactique ou strict), notifications push via des Cloud Functions.",
-            "Parties en ligne entre amis : le serveur tire les dés et valide chaque coup, avec les mêmes règles que l'appli (vérifiées par des cas de test communs). Historique des parties : résultat et points."
+            "Parties en ligne entre amis : le serveur tire les dés et valide chaque coup, avec les mêmes règles que l'appli (vérifiées par des cas de test communs). Historique des parties : résultat et points.",
+            "Délai de 24 h par tour (rappel, puis forfait) et nettoyage automatique de la base par une tâche planifiée.",
+            "Version web installable sur téléphone (appli web progressive), sans passer par un store."
           ],
           "defis": [
             {
@@ -635,7 +637,7 @@
             }
           ],
           "role": "Projet réalisé seule.",
-          "evolutions": "Refonte en Flutter : jeu local, comptes, amis, invitations, parties en ligne sécurisées et historique sont en place. Ensuite : délai maximal par tour, nettoyage automatique des anciennes parties, publication sur Google Play.",
+          "evolutions": "Refonte en Flutter : jeu local, comptes, amis, invitations, parties en ligne sécurisées, historique et version web installable sont en place. Ensuite : App Check (vérifier que les requêtes viennent bien de l'appli) et retours des premiers joueurs.",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

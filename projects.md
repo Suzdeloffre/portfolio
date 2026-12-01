@@ -339,7 +339,7 @@ Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en K
 
 ### contexte
 
-Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.
+Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.
 
 ### objectifs
 
@@ -358,6 +358,8 @@ Projet personnel commencé en mars 2026, jouable et toujours en amélioration. C
 - Comptes joueurs (Firebase) : connexion par email ou Google, pseudo unique visible des autres, email privé, suppression du compte. Données hébergées à Paris, protégées par des règles de sécurité testées automatiquement.
 - Amis et invitations à jouer : ajout par pseudo, défi lancé à un ami, chacun annonce son mode (aide didactique ou strict), notifications push via des Cloud Functions.
 - Parties en ligne entre amis : le serveur tire les dés et valide chaque coup, avec les mêmes règles que l'appli (vérifiées par des cas de test communs). Historique des parties : résultat et points.
+- Délai de 24 h par tour (rappel, puis forfait) et nettoyage automatique de la base par une tâche planifiée.
+- Version web installable sur téléphone (appli web progressive), sans passer par un store.
 
 ### defis
 
@@ -372,7 +374,7 @@ Projet réalisé seule.
 
 ### evolutions
 
-Refonte en Flutter : jeu local, comptes, amis, invitations, parties en ligne sécurisées et historique sont en place. Ensuite : délai maximal par tour, nettoyage automatique des anciennes parties, publication sur Google Play.
+Refonte en Flutter : jeu local, comptes, amis, invitations, parties en ligne sécurisées, historique et version web installable sont en place. Ensuite : App Check (vérifier que les requêtes viennent bien de l'appli) et retours des premiers joueurs.
 
 ### traces
 

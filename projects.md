@@ -3,7 +3,7 @@
 Source : document « Contenu du portfolio – Suzanne Deloffre », version du 28 novembre 2026.
 Ce fichier sert à générer `projects.json` (modèle : id, annee, titre, image, description, competences, technologies, dateDebut, dateFin, lien).
 Champs ajoutés par rapport au modèle : `titreCourt` (titre affiché sur la carte postale, le titre complet reste dans la fenêtre de détail), `groupe`, `statut`, `resume`, `contexte`, `objectifs`, `fonctionnalites`, `defis`, `role`, `evolutions`, `traces`.
-Une valeur vide (`""` ou `[]`) signifie « à compléter ». `lien` : dépôt GitHub du projet, à remplir seulement quand le dépôt contient le code (PlazaTango-billetterie : pas de lien tant que les données ne peuvent pas être publiées). Les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
+Une valeur vide (`""` ou `[]`) signifie que l'élément n'existe pas et n'est pas affiché (ex. pas de captures pour PlazaTango). `lien` : dépôt GitHub du projet, à remplir seulement quand le dépôt contient le code (PlazaTango-billetterie : pas de lien tant que les données ne peuvent pas être publiées). Les projets de l'EFS n'en ont volontairement pas (code interne non publiable). Langue de ce fichier : français ; la version anglaise se fait ensuite à partir de celui-ci.
 
 Règles de conversion :
 - Un bloc `## projet: ...` = un objet du tableau JSON, dans l'ordre du fichier.
@@ -243,13 +243,13 @@ Recommandations remises à l'association pour l'édition 2027, classées de la p
 
 - id: 4
 - groupe: personnel
-- statut: en cours
+- statut: utilisable, toujours en amélioration
 - annee: 2025-2026
 - titre: Retrofutur : un écran d'accueil de téléphone sans distraction
 - titreCourt: Retrofutur
 - image: /images/projets/retrofutur-v3.webp
-- dateDebut: ""
-- dateFin: En cours
+- dateDebut: Mai 2026
+- dateFin: aujourd'hui
 - lien: https://github.com/Suzdeloffre/Retrofutur
 - competences: ["Développement mobile", "Conception d'interface", "Traitement de données ouvertes", "Débogage", "Tests unitaires"]
 - technologies: ["Kotlin", "Jetpack Compose", "GTFS et GTFS-RT (SNCF, Optymo, Ginko)", "Agenda Android (CalendarContract)", "NotificationListenerService"]
@@ -264,7 +264,7 @@ Application Android écrite en Kotlin qui remplace l'écran d'accueil du télép
 
 ### contexte
 
-Projet personnel en cours, que j'utilise comme écran d'accueil de mon téléphone. Date de début à compléter.
+Projet personnel commencé en mai 2026, que j'utilise comme écran d'accueil de mon téléphone. Il est utilisable et toujours en amélioration.
 
 ### objectifs
 
@@ -318,13 +318,13 @@ Projet réalisé seule.
 
 - id: 5
 - groupe: personnel
-- statut: en cours
+- statut: jouable, toujours en amélioration
 - annee: 2025-2026
 - titre: Farkle : jeu de dés mobile
 - titreCourt: Farkle
 - image: /images/projets/farkle.webp
-- dateDebut: ""
-- dateFin: En cours
+- dateDebut: Mars 2026
+- dateFin: aujourd'hui
 - lien: https://github.com/Suzdeloffre/Farkle
 - competences: ["Développement mobile et multiplateforme", "Logique de jeu", "Tests unitaires", "Conception d'une aide pédagogique"]
 - technologies: ["Flutter", "Dart", "Firebase", "Kotlin", "Jetpack Compose", "Android"]
@@ -339,7 +339,7 @@ Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en K
 
 ### contexte
 
-Projet personnel en cours. Date de début à compléter. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.
+Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.
 
 ### objectifs
 

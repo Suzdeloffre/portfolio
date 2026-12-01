@@ -12,8 +12,10 @@
         >
           <!-- Left: category name in the green double frame (where the train used to be) -->
           <h3 class="ticket-vignette">
-            <span class="banner-small">{{ t('skills.voyage') }}</span>
-            <span class="banner-dest">{{ cat.label }}</span>
+            <span class="vignette-inner">
+              <span class="banner-small">{{ t('skills.voyage') }}</span>
+              <span class="banner-dest">{{ cat.label }}</span>
+            </span>
           </h3>
 
           <!-- Right: skills table, with the train drawn faintly underneath -->
@@ -118,20 +120,71 @@ function levelClass(level) {
   transform: rotate(-0.6deg);
 }
 
-/* Category name in a double green frame, like the train vignette it replaces */
+/* Category name in the same frame as the train image it replaces:
+   dark green line, pale green line, dark green line, with scooped corners.
+   Each layer is cut by the same corner circles (--o = its inset), so the
+   lines follow the curve of the corners. */
 .ticket-vignette {
+  --r: 16px; /* corner scoop radius */
+  --o: 0px;
+  --frame-pale: color-mix(in srgb, var(--ticket-green) 40%, var(--c-cream));
+
+  position: relative;
+  isolation: isolate;
   align-self: center;
+  padding: 9px;
+  background: var(--ticket-green);
+}
+
+.ticket-vignette::before,
+.ticket-vignette::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+
+.ticket-vignette::before {
+  --o: 3px;
+  inset: 3px;
+  background: var(--frame-pale);
+}
+
+.ticket-vignette::after {
+  --o: 7px;
+  inset: 7px;
+  background: var(--ticket-green);
+}
+
+.vignette-inner {
+  --o: 9px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 150px;
-  padding: 1.25rem 1rem;
-  border: 5px double var(--ticket-green);
-  border-radius: 8px;
+  min-height: 132px;
+  padding: 1.25rem 1.25rem;
   background: var(--c-cream); /* sage on cream = 5.1:1 */
   text-align: center;
+}
+
+.ticket-vignette,
+.ticket-vignette::before,
+.ticket-vignette::after,
+.vignette-inner {
+  --c: calc(var(--r) + var(--o));
+  --n: calc(-1 * var(--o));
+  --p: calc(100% + var(--o));
+  -webkit-mask:
+    radial-gradient(circle at var(--n) var(--n), #0000 var(--c), #000 calc(var(--c) + 0.5px)) top left / 51% 51% no-repeat,
+    radial-gradient(circle at var(--p) var(--n), #0000 var(--c), #000 calc(var(--c) + 0.5px)) top right / 51% 51% no-repeat,
+    radial-gradient(circle at var(--n) var(--p), #0000 var(--c), #000 calc(var(--c) + 0.5px)) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at var(--p) var(--p), #0000 var(--c), #000 calc(var(--c) + 0.5px)) bottom right / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle at var(--n) var(--n), #0000 var(--c), #000 calc(var(--c) + 0.5px)) top left / 51% 51% no-repeat,
+    radial-gradient(circle at var(--p) var(--n), #0000 var(--c), #000 calc(var(--c) + 0.5px)) top right / 51% 51% no-repeat,
+    radial-gradient(circle at var(--n) var(--p), #0000 var(--c), #000 calc(var(--c) + 0.5px)) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at var(--p) var(--p), #0000 var(--c), #000 calc(var(--c) + 0.5px)) bottom right / 51% 51% no-repeat;
 }
 
 .banner-small {
@@ -164,7 +217,7 @@ function levelClass(level) {
   inset: 0;
   z-index: -1;
   background: url('/svg/train-vignette.svg') center / cover no-repeat;
-  opacity: 0.3;
+  opacity: 0.5;
   pointer-events: none;
 }
 
@@ -174,7 +227,7 @@ function levelClass(level) {
   border-collapse: collapse;
   border: 2px solid var(--ticket-green);
   /* light veil so the faded train shows through while text stays readable */
-  background: rgb(var(--c-linen-rgb) / 0.55);
+  background: rgb(var(--c-linen-rgb) / 0.45);
 }
 
 .skills-table th {
@@ -255,7 +308,7 @@ function levelClass(level) {
     transform: none !important;
   }
 
-  .ticket-vignette {
+  .vignette-inner {
     min-height: auto;
   }
 }

@@ -103,7 +103,7 @@
         "year": "2021 – 2022",
         "title": "1st Year Bachelor's in Modern Literature",
         "company": "UFR SLHS, Besançon",
-        "description": "",
+        "description": "Study of modern French and international literature, critical analysis.",
         "photo": "exp-lettres"
       }
     ]
@@ -499,12 +499,12 @@
         "id": "retrofutur",
         "numId": 4,
         "groupe": "personnel",
-        "statut": "in progress",
+        "statut": "usable, still being improved",
         "annee": "2025-2026",
         "title": "Retrofutur: a distraction-free phone home screen",
         "shortTitle": "Retrofutur",
         "image": "/images/projets/retrofutur-v3.webp",
-        "dates": "Ongoing",
+        "dates": "May 2026 – present",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
           "Mobile development",
@@ -524,7 +524,7 @@
         "stamp": "timbre4",
         "details": {
           "resume": "Android app written in Kotlin that replaces the phone's home screen with three pages and no scrolling, to limit distraction: the essentials (clock, a few apps, alerts), the day's plan and the next trains and buses.",
-          "contexte": "Ongoing personal project, which I use as my phone's home screen. Start date to be added.",
+          "contexte": "Personal project started in May 2026, which I use as my phone's home screen. It is usable and still being improved.",
           "objectifs": [
             "Limit distractions by keeping only the essentials on the home screen.",
             "See my tasks, my calendar and my next trains and buses at a glance."
@@ -582,12 +582,12 @@
         "id": "farkle",
         "numId": 5,
         "groupe": "personnel",
-        "statut": "in progress",
+        "statut": "playable, still being improved",
         "annee": "2025-2026",
         "title": "Farkle: a mobile dice game",
         "shortTitle": "Farkle",
         "image": "/images/projets/farkle.webp",
-        "dates": "Ongoing",
+        "dates": "March 2026 – present",
         "lien": "https://github.com/Suzdeloffre/Farkle",
         "competences": [
           "Mobile and cross-platform development",
@@ -607,7 +607,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I am rewriting it in Flutter to target Android, iOS and the web with a single codebase, and then add online play.",
-          "contexte": "Ongoing personal project. Start date to be added. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
+          "contexte": "Personal project started in March 2026, playable and still being improved. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
           "objectifs": [
             "A dice game anyone can play, even without knowing the rules.",
             "Play online with friends on Android, iOS and the web, with a single codebase.",

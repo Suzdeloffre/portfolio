@@ -33,7 +33,7 @@
               <span class="exp-year">{{ item.year }}</span>
               <h3 class="exp-title">{{ item.title }}</h3>
               <p class="exp-company">{{ item.company }}</p>
-              <p class="exp-desc">{{ item.description }}</p>
+              <p v-if="item.description" class="exp-desc">{{ item.description }}</p>
             </div>
           </article>
         </div>

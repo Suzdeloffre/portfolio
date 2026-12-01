@@ -103,7 +103,7 @@
         "year": "2021 – 2022",
         "title": "1re année Licence de Lettres Modernes",
         "company": "UFR SLHS, Besançon",
-        "description": "",
+        "description": "Études de la littérature française et internationale moderne, analyse critique.",
         "photo": "exp-lettres"
       }
     ]
@@ -499,12 +499,12 @@
         "id": "retrofutur",
         "numId": 4,
         "groupe": "personnel",
-        "statut": "en cours",
+        "statut": "utilisable, toujours en amélioration",
         "annee": "2025-2026",
         "title": "Retrofutur : un écran d'accueil de téléphone sans distraction",
         "shortTitle": "Retrofutur",
         "image": "/images/projets/retrofutur-v3.webp",
-        "dates": "En cours",
+        "dates": "Mai 2026 – aujourd'hui",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
           "Développement mobile",
@@ -524,7 +524,7 @@
         "stamp": "timbre4",
         "details": {
           "resume": "Application Android écrite en Kotlin qui remplace l'écran d'accueil du téléphone par trois pages sans défilement, pour limiter la distraction : l'essentiel (horloge, quelques applications, alertes), le planning du jour et les prochains transports.",
-          "contexte": "Projet personnel en cours, que j'utilise comme écran d'accueil de mon téléphone. Date de début à compléter.",
+          "contexte": "Projet personnel commencé en mai 2026, que j'utilise comme écran d'accueil de mon téléphone. Il est utilisable et toujours en amélioration.",
           "objectifs": [
             "Limiter les distractions en ne gardant sur l'écran d'accueil que l'essentiel.",
             "Voir en un coup d'œil mes tâches, mon agenda et mes prochains trains et bus."
@@ -582,12 +582,12 @@
         "id": "farkle",
         "numId": 5,
         "groupe": "personnel",
-        "statut": "en cours",
+        "statut": "jouable, toujours en amélioration",
         "annee": "2025-2026",
         "title": "Farkle : jeu de dés mobile",
         "shortTitle": "Farkle",
         "image": "/images/projets/farkle.webp",
-        "dates": "En cours",
+        "dates": "Mars 2026 – aujourd'hui",
         "lien": "https://github.com/Suzdeloffre/Farkle",
         "competences": [
           "Développement mobile et multiplateforme",
@@ -607,7 +607,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en Kotlin pour Android, permet à plusieurs joueurs (deux minimum) de jouer à tour de rôle sur le même appareil, avec une fonction didactique qui explique les règles. Je la refonds en Flutter pour viser Android, iOS et le web avec une seule base de code, puis ajouter le jeu en ligne.",
-          "contexte": "Projet personnel en cours. Date de début à compléter. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.",
+          "contexte": "Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.",
           "objectifs": [
             "Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.",
             "Jouer en ligne entre amis sur Android, iOS et le web, avec une seule base de code.",

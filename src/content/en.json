@@ -503,7 +503,7 @@
         "annee": "2025-2026",
         "title": "Retrofutur: a distraction-free phone home screen",
         "shortTitle": "Retrofutur",
-        "image": "/images/projets/retrofutur-v2.webp",
+        "image": "/images/projets/retrofutur-v3.webp",
         "dates": "Ongoing",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "competences": [
@@ -516,8 +516,9 @@
         "tech": [
           "Kotlin",
           "Jetpack Compose",
-          "GTFS (SNCF, Optymo)",
-          "Android calendar (CalendarContract)"
+          "GTFS and GTFS-RT (SNCF, Optymo, Ginko)",
+          "Android calendar (CalendarContract)",
+          "NotificationListenerService"
         ],
         "summary": "Android app that replaces the phone's home screen with three minimal pages: the essentials, the day's plan (tasks and calendar) and the next trains and buses.",
         "stamp": "timbre4",
@@ -530,10 +531,12 @@
           ],
           "fonctionnalites": [
             "Three pages with no scrolling, swiped sideways: home (clock, apps, alerts), plan, transport.",
-            "Today's tasks from my ToDoToday app, to tick or add from the home screen.",
-            "Calendar for the next 7 days, read-only from the phone's calendar (Samsung Calendar, Google Calendar).",
-            "Next trains between Besançon Viotte and Belfort-Ville in both directions, and next Optymo buses at four stops, from GTFS open data.",
-            "Screen lock and settings next to the clock; notifications shown in a box."
+            "Today's tasks from my ToDoToday app, to tick or add, updated live.",
+            "Calendar for the next 7 days (Samsung Calendar, Google Calendar) with each calendar's colour, a countdown and ToDoToday deadlines.",
+            "Besançon – Belfort trains with a countdown, the next train highlighted, a colour per departure station and real-time delays (SNCF).",
+            "Belfort buses (Optymo) and Besançon buses and trams (Ginko): filter buttons, stops chosen in the app, one line per departure \"stop - time - in X min - line → destination\".",
+            "Notifications readable in full on the home screen, tap to open the app and reply, Do Not Disturb mode respected.",
+            "Shortcuts to the clock, the calendar and Spotify; screen lock."
           ],
           "defis": [
             {
@@ -549,24 +552,28 @@
               "solution": "Activity launch mode fixed (singleTask instead of singleInstance, like Android's own launcher)."
             },
             {
+              "probleme": "Re-reading up to 90 MB of timetables every day drained the battery and slowed down start-up.",
+              "solution": "Results of the day cached (a few KB), and computations done only when the transport page is visible and the screen is on."
+            },
+            {
               "probleme": "All-day calendar events could slip to the previous day depending on the time zone.",
               "solution": "Dates read in UTC, behaviour checked by unit tests."
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "- Choose the bus stops from the app.",
+          "evolutions": "- Real-time buses: not published by Optymo, available from Ginko with an API key to request.\n- Choose the SNCF stations from the app.",
           "traces": [
             {
-              "src": "/images/traces/retrofutur-accueil-v2.webp",
+              "src": "/images/traces/retrofutur-accueil-v3.webp",
               "alt": "Home page: clock, settings and lock, quick apps, media and alerts."
             },
             {
-              "src": "/images/traces/retrofutur-planning-v2.webp",
-              "alt": "Plan page: ToDoToday tasks and the calendar for the next 7 days (example with fictitious tasks and events)."
+              "src": "/images/traces/retrofutur-planning-v3.webp",
+              "alt": "Plan page: ToDoToday tasks and calendar with colours, countdown and deadlines (example with fictitious data)."
             },
             {
-              "src": "/images/traces/retrofutur-transport-v2.webp",
-              "alt": "Transport page: next Besançon – Belfort trains in both directions and next Optymo buses by stop."
+              "src": "/images/traces/retrofutur-transport-v3.webp",
+              "alt": "Transport page: filters, real-time Besançon – Belfort trains, Belfort buses and Besançon buses and trams."
             }
           ]
         }

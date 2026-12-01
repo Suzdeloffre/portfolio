@@ -247,12 +247,12 @@ Recommandations remises à l'association pour l'édition 2027, classées de la p
 - annee: 2025-2026
 - titre: Retrofutur : un écran d'accueil de téléphone sans distraction
 - titreCourt: Retrofutur
-- image: /images/projets/retrofutur-v2.webp
+- image: /images/projets/retrofutur-v3.webp
 - dateDebut: ""
 - dateFin: En cours
 - lien: https://github.com/Suzdeloffre/Retrofutur
 - competences: ["Développement mobile", "Conception d'interface", "Traitement de données ouvertes", "Débogage", "Tests unitaires"]
-- technologies: ["Kotlin", "Jetpack Compose", "GTFS (SNCF, Optymo)", "Agenda Android (CalendarContract)"]
+- technologies: ["Kotlin", "Jetpack Compose", "GTFS et GTFS-RT (SNCF, Optymo, Ginko)", "Agenda Android (CalendarContract)", "NotificationListenerService"]
 
 ### description
 
@@ -274,10 +274,12 @@ Projet personnel en cours, que j'utilise comme écran d'accueil de mon télépho
 ### fonctionnalites
 
 - Trois pages sans défilement, que l'on fait glisser : accueil (horloge, applications, alertes), planning, transports.
-- Tâches du jour de mon application ToDoToday, à cocher ou à ajouter depuis l'écran d'accueil.
-- Agenda des 7 prochains jours, lu en lecture seule depuis l'agenda du téléphone (Samsung Calendar, Google Agenda).
-- Prochains trains entre Besançon Viotte et Belfort-Ville dans les deux sens, et prochains bus Optymo à quatre arrêts, à partir des données ouvertes GTFS.
-- Verrouillage de l'écran et réglages accessibles à côté de l'horloge ; notifications affichées dans un encadré.
+- Tâches du jour de mon application ToDoToday, à cocher ou à ajouter, mises à jour en direct.
+- Agenda des 7 prochains jours (Samsung Calendar, Google Agenda) avec la couleur de chaque agenda, un compte à rebours et les échéances de ToDoToday.
+- Trains Besançon – Belfort avec compte à rebours, prochain train mis en évidence, couleur selon la gare de départ et retards en temps réel (SNCF).
+- Bus de Belfort (Optymo) et bus et tram de Besançon (Ginko) : filtres par boutons, arrêts choisis dans l'application, une ligne par départ « arrêt - heure - dans X min - ligne → destination ».
+- Notifications lisibles en entier sur l'accueil, appui pour ouvrir l'application et répondre, mode « Ne pas déranger » respecté.
+- Raccourcis vers l'horloge, l'agenda et Spotify ; verrouillage de l'écran.
 
 ### defis
 
@@ -287,6 +289,8 @@ Projet personnel en cours, que j'utilise comme écran d'accueil de mon télépho
   solution: Utilisation du lien permanent de data.gouv.fr, qui pointe toujours vers la dernière version.
 - probleme: Le bouton de verrouillage ne faisait rien : l'écran d'autorisation d'Android refusait de s'ouvrir depuis l'application.
   solution: Mode de lancement de l'activité corrigé (singleTask au lieu de singleInstance, comme le lanceur d'Android).
+- probleme: Relire chaque jour jusqu'à 90 Mo d'horaires vidait la batterie et ralentissait le démarrage.
+  solution: Résultats du jour mis en cache (quelques Ko) et calculs faits seulement quand la page transports est visible et l'écran allumé.
 - probleme: Les événements « journée entière » de l'agenda risquaient de glisser au jour précédent selon le fuseau horaire.
   solution: Dates lues en UTC, comportement vérifié par des tests unitaires.
 
@@ -296,16 +300,17 @@ Projet réalisé seule.
 
 ### evolutions
 
-- Choisir les arrêts de bus depuis l'application.
+- Temps réel des bus : non publié par Optymo, disponible chez Ginko avec une clé d'API à demander.
+- Choisir les gares SNCF depuis l'application.
 
 ### traces
 
-- src: /images/traces/retrofutur-accueil-v2.webp
+- src: /images/traces/retrofutur-accueil-v3.webp
   alt: Page d'accueil : horloge, réglages et verrouillage, applications rapides, médias et alertes.
-- src: /images/traces/retrofutur-planning-v2.webp
-  alt: Page planning : tâches de ToDoToday et agenda des 7 prochains jours (exemple avec des tâches et événements fictifs).
-- src: /images/traces/retrofutur-transport-v2.webp
-  alt: Page transports : prochains trains Besançon – Belfort dans les deux sens et prochains bus Optymo par arrêt.
+- src: /images/traces/retrofutur-planning-v3.webp
+  alt: Page planning : tâches ToDoToday et agenda avec couleurs, compte à rebours et échéances (exemple avec des données fictives).
+- src: /images/traces/retrofutur-transport-v3.webp
+  alt: Page transports : filtres, trains Besançon – Belfort en temps réel, bus de Belfort et bus et tram de Besançon.
 
 ---
 

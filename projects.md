@@ -327,7 +327,7 @@ Projet réalisé seule.
 - dateFin: En cours
 - lien: https://github.com/Suzdeloffre/Farkle
 - competences: ["Développement mobile et multiplateforme", "Logique de jeu", "Tests unitaires", "Conception d'une aide pédagogique"]
-- technologies: ["Flutter", "Dart", "Kotlin", "Jetpack Compose", "Android"]
+- technologies: ["Flutter", "Dart", "Firebase", "Kotlin", "Jetpack Compose", "Android"]
 
 ### description
 
@@ -355,6 +355,7 @@ Projet personnel en cours. Date de début à compléter. Code source publié sur
 - Fonction didactique pour apprendre les règles, consultables aussi pendant la partie.
 - Version Flutter : jeu local complet, avec des règles réécrites en Dart et couvertes par des tests (calcul des scores, sélections interdites refusées, déroulement d'un tour et d'une partie).
 - Version Flutter : chaque joueur choisit l'aide didactique ou un mode strict sans aide, et ce choix est affiché à tous pendant la partie.
+- Comptes joueurs (Firebase) : connexion par email ou Google, pseudo unique visible des autres, email privé, suppression du compte. Données hébergées à Paris, protégées par des règles de sécurité testées automatiquement.
 
 ### defis
 
@@ -369,7 +370,7 @@ Projet réalisé seule.
 
 ### evolutions
 
-Refonte en Flutter bien avancée : le jeu local est porté, avec le choix du mode didactique ou strict pour chaque joueur. Ensuite : comptes joueurs avec Firebase, demandes d'amis, invitations à jouer envoyées par notification, historique des parties (victoire ou défaite et points), et le choix du mode au lancement d'une partie en ligne, affiché à l'adversaire.
+Refonte en Flutter bien avancée : le jeu local est porté, avec le choix du mode didactique ou strict pour chaque joueur, et les comptes joueurs sont en place. Ensuite : demandes d'amis, invitations à jouer envoyées par notification, historique des parties (victoire ou défaite et points), et le choix du mode au lancement d'une partie en ligne, affiché à l'adversaire.
 
 ### traces
 

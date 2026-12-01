@@ -620,7 +620,8 @@
             "Tutorial feature to learn the rules, which can also be read during the game.",
             "Flutter version: complete local game, with rules rewritten in Dart and covered by tests (score calculation, forbidden selections rejected, turn and game flow).",
             "Flutter version: each player chooses the tutorial help or a strict mode without help, and this choice is shown to everyone during the game.",
-            "Player accounts (Firebase): sign-in by email or Google, unique username visible to others, private email, account deletion. Data hosted in Paris, protected by automatically tested security rules."
+            "Player accounts (Firebase): sign-in by email or Google, unique username visible to others, private email, account deletion. Data hosted in Paris, protected by automatically tested security rules.",
+            "Friends and game invitations: add by username, challenge a friend, each player announces their mode (tutorial or strict), push notifications through Cloud Functions."
           ],
           "defis": [
             {
@@ -633,7 +634,7 @@
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "Flutter rewrite well advanced: the local game is ported, with the choice of tutorial or strict mode for each player, and player accounts are in place. Next: friend requests, game invitations sent by notification, game history (win or loss and points), and the choice of mode when starting an online game, shown to the opponent.",
+          "evolutions": "Flutter rewrite well advanced: local game ported (with the choice of tutorial or strict mode for each player), player accounts, friends and invitations in place. Next: online games (the server rolls the dice and validates every move) and game history (win or loss and points).",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

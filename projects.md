@@ -356,6 +356,7 @@ Projet personnel commencé en mars 2026, jouable et toujours en amélioration. C
 - Version Flutter : jeu local complet, avec des règles réécrites en Dart et couvertes par des tests (calcul des scores, sélections interdites refusées, déroulement d'un tour et d'une partie).
 - Version Flutter : chaque joueur choisit l'aide didactique ou un mode strict sans aide, et ce choix est affiché à tous pendant la partie.
 - Comptes joueurs (Firebase) : connexion par email ou Google, pseudo unique visible des autres, email privé, suppression du compte. Données hébergées à Paris, protégées par des règles de sécurité testées automatiquement.
+- Amis et invitations à jouer : ajout par pseudo, défi lancé à un ami, chacun annonce son mode (aide didactique ou strict), notifications push via des Cloud Functions.
 
 ### defis
 
@@ -370,7 +371,7 @@ Projet réalisé seule.
 
 ### evolutions
 
-Refonte en Flutter bien avancée : le jeu local est porté, avec le choix du mode didactique ou strict pour chaque joueur, et les comptes joueurs sont en place. Ensuite : demandes d'amis, invitations à jouer envoyées par notification, historique des parties (victoire ou défaite et points), et le choix du mode au lancement d'une partie en ligne, affiché à l'adversaire.
+Refonte en Flutter bien avancée : jeu local porté (avec le choix du mode didactique ou strict pour chaque joueur), comptes joueurs, amis et invitations en place. Ensuite : parties en ligne (le serveur tire les dés et valide chaque coup) et historique des parties (victoire ou défaite et points).
 
 ### traces
 

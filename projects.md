@@ -353,7 +353,8 @@ Projet personnel en cours. Date de début à compléter. Code source publié sur
 - Combinaisons du lancer et points de la sélection calculés automatiquement, avant de garder et relancer ou de banquer.
 - Tableau des scores après chaque tour.
 - Fonction didactique pour apprendre les règles, consultables aussi pendant la partie.
-- Version Flutter : règles du jeu réécrites en Dart et couvertes par des tests (calcul des scores, sélections interdites refusées, déroulement d'un tour).
+- Version Flutter : jeu local complet, avec des règles réécrites en Dart et couvertes par des tests (calcul des scores, sélections interdites refusées, déroulement d'un tour et d'une partie).
+- Version Flutter : chaque joueur choisit l'aide didactique ou un mode strict sans aide, et ce choix est affiché à tous pendant la partie.
 
 ### defis
 
@@ -368,7 +369,7 @@ Projet réalisé seule.
 
 ### evolutions
 
-Refonte en Flutter commencée : les règles sont portées et testées, les écrans restent à porter. Ensuite : comptes joueurs avec Firebase, demandes d'amis, invitations à jouer envoyées par notification, historique des parties (victoire ou défaite et points), et un mode strict sans aide où les coups interdits restent impossibles. Le mode didactique pourra être choisi au lancement de la partie, et sera alors affiché à l'adversaire.
+Refonte en Flutter bien avancée : le jeu local est porté, avec le choix du mode didactique ou strict pour chaque joueur. Ensuite : comptes joueurs avec Firebase, demandes d'amis, invitations à jouer envoyées par notification, historique des parties (victoire ou défaite et points), et le choix du mode au lancement d'une partie en ligne, affiché à l'adversaire.
 
 ### traces
 

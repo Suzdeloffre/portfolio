@@ -324,6 +324,7 @@ Projet réalisé seule.
 - titre: Farkle : jeu de dés mobile
 - titreCourt: Farkle
 - image: /images/projets/farkle.webp
+- timbre: timbre6
 - dateDebut: Mars 2026
 - dateFin: aujourd'hui
 - lien: https://github.com/Suzdeloffre/Farkle

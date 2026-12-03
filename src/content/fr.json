@@ -604,7 +604,7 @@
           "Android"
         ],
         "summary": "Jeu de dés inspiré de Kingdom Come: Deliverance II. Une première version Android, jouable à plusieurs en local avec un mode didactique, est en cours de refonte en Flutter pour Android, iOS et le web.",
-        "stamp": "timbre",
+        "stamp": "timbre6",
         "details": {
           "resume": "Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en Kotlin pour Android, permet à plusieurs joueurs (deux minimum) de jouer à tour de rôle sur le même appareil, avec une fonction didactique qui explique les règles. Je la refonds en Flutter pour viser Android, iOS et le web avec une seule base de code, puis ajouter le jeu en ligne.",
           "contexte": "Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.",

@@ -604,7 +604,7 @@
           "Android"
         ],
         "summary": "Dice game inspired by Kingdom Come: Deliverance II. A first Android version, playable by several people locally with a tutorial mode, is being rewritten in Flutter for Android, iOS and the web.",
-        "stamp": "timbre",
+        "stamp": "timbre6",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I am rewriting it in Flutter to target Android, iOS and the web with a single codebase, and then add online play.",
           "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",

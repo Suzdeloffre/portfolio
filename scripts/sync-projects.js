@@ -97,7 +97,8 @@ const parsedProjects = blocks.map((block, idx) => {
     competences: parseJsonArr(meta.competences),
     tech: parseJsonArr(meta.technologies),
     summary: sections.description || '',
-    stamp: stamps[idx % stamps.length],
+    // Optional `- timbre: timbreN` in projects.md; otherwise the stamps rotate.
+    stamp: meta.timbre || stamps[idx % stamps.length],
     details: {
       resume: sections.resume || '',
       contexte: sections.contexte || '',

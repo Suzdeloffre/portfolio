@@ -8,7 +8,7 @@ const frPath = path.resolve('src/content/fr.json')
 const md = fs.readFileSync(mdPath, 'utf8')
 const fr = JSON.parse(fs.readFileSync(frPath, 'utf8'))
 
-const stamps = ['timbre', 'timbre2', 'timbre3', 'timbre4']
+const stamps = ['timbre', 'timbre2', 'timbre3', 'timbre4', 'timbre5', 'timbre6']
 const blocks = md.split(/^## projet:\s*/m).slice(1)
 
 function parseList(text) {
@@ -97,7 +97,8 @@ const parsedProjects = blocks.map((block, idx) => {
     competences: parseJsonArr(meta.competences),
     tech: parseJsonArr(meta.technologies),
     summary: sections.description || '',
-    stamp: stamps[idx % stamps.length],
+    // Optional `- timbre: timbreN` in projects.md; otherwise the stamps rotate.
+    stamp: meta.timbre || stamps[idx % stamps.length],
     details: {
       resume: sections.resume || '',
       contexte: sections.contexte || '',

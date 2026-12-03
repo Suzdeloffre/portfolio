@@ -604,7 +604,7 @@
           "Android"
         ],
         "summary": "Dice game inspired by Kingdom Come: Deliverance II. A first Android version, playable by several people locally with a tutorial mode, is being rewritten in Flutter for Android, iOS and the web.",
-        "stamp": "timbre",
+        "stamp": "timbre6",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I am rewriting it in Flutter to target Android, iOS and the web with a single codebase, and then add online play.",
           "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
@@ -680,6 +680,88 @@
               "alt": "Score table after the first turn."
             }
           ]
+        }
+      },
+      {
+        "id": "the-suzette-time",
+        "numId": 6,
+        "groupe": "personnel",
+        "statut": "in development",
+        "annee": "2026",
+        "title": "The Suzette Time: a personal morning newspaper, from front page to radio",
+        "shortTitle": "The Suzette Time",
+        "image": "/images/projets/the-suzette-time.webp",
+        "dates": "Dec. 2026 – present",
+        "lien": "https://github.com/Suzdeloffre/TheSuzetteTime",
+        "competences": [
+          "Mobile development",
+          "Interface design",
+          "API development",
+          "Open data processing",
+          "Acceptance testing"
+        ],
+        "tech": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Media3 / ExoPlayer",
+          "WorkManager",
+          "AlarmManager",
+          "ContentProvider",
+          "Robolectric",
+          "Python",
+          "FastAPI",
+          "feedparser",
+          "trafilatura",
+          "fastembed",
+          "Gemini Flash (free tier)",
+          "Piper TTS",
+          "Google Cloud Run",
+          "Cloud Storage",
+          "Secret Manager",
+          "Cloud Scheduler"
+        ],
+        "summary": "Steampunk-style Android app: an envelope arrives at the chosen time and opens on a front page of 6 articles and a 1950s-style radio show (weather, news, calendar, tasks, horoscope).",
+        "stamp": "timbre5",
+        "details": {
+          "resume": "Personal morning newspaper for Android. At the chosen time an envelope arrives, like an alarm clock. It opens on a front page of 6 articles chosen from 72 RSS feeds (Bourgogne-Franche-Comté region, France, Courrier international, Nature, F1, motorbikes, travel…) and on a 1950s-style radio show: weather, news summarised by an AI from the text of the articles, calendar, three ToDoToday tasks and a horoscope calculated from the stars (for entertainment).",
+          "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight.",
+          "objectifs": [
+            "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
+            "Avoid always showing the same sources: articles rotate according to how new the information is.",
+            "Keep the project free to use."
+          ],
+          "fonctionnalites": [
+            "Envelope triggered at the chosen time by an alarm (wake-up mode), which opens on the front page.",
+            "Front page of 6 articles chosen from 72 RSS feeds, with a rotation weighted by how new the information is (score computed with multilingual embeddings).",
+            "1950s-style radio show, played in the app: weather, news summarised by the AI from the text of the articles, calendar, 3 ToDoToday tasks, horoscope calculated from the stars (entertainment).",
+            "Steampunk world: envelope, paper front page and period radio voice.",
+            "Overnight generation on Google Cloud: an API and a scheduled job, both scaling down to zero when not in use."
+          ],
+          "defis": [
+            {
+              "probleme": "Staying free: AI calls and servers quickly cost money.",
+              "solution": "At most 3 AI calls per edition (Gemini Flash free tier) and Cloud Run scaling down to zero, with a scheduled overnight job."
+            },
+            {
+              "probleme": "A radio show faithful to the sources, without copying the newspaper.",
+              "solution": "Summaries are made by the AI from the text of the articles, then read out like a show, without rewriting the front page."
+            },
+            {
+              "probleme": "Avoid coding blindly an app that depends on time, the network and other apps.",
+              "solution": "Acceptance tests written before the code (scenarios A-01 to A-55), automated on the JVM with Robolectric whenever possible."
+            },
+            {
+              "probleme": "The overnight job exceeded the planned memory (peak of 2.3 GB).",
+              "solution": "Peak memory measured locally, then the job raised to 4 GB; it stays within Cloud Run's free tier."
+            },
+            {
+              "probleme": "Gemini is sometimes overloaded and refuses the request.",
+              "solution": "Automatic retries so that the edition is still ready at wake-up time."
+            }
+          ],
+          "role": "Project carried out on my own.",
+          "evolutions": "The project has just started: next is developing the app and the server, scenario after scenario.",
+          "traces": []
         }
       }
     ],

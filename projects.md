@@ -10,6 +10,7 @@ Règles de conversion :
 - `competences` et `technologies` sont des listes de textes courts.
 - `defis` est une liste d'objets `{ "probleme": ..., "solution": ... }`.
 - `traces` est une liste d'objets `{ "src": ..., "alt": ... }`. Les chemins d'image sont à adapter à ton dossier.
+- `timbre` (facultatif) : nom d'un fichier de `public/img/` sans extension (ex. `timbre5`). Sans ce champ, les timbres sont attribués à tour de rôle.
 - Les textes sont à garder tels quels (sans ajouter de chiffre ni de fait).
 
 À vérifier avant publication : accord de l'EFS pour les traces des projets d'alternance (workflow, wiki, schéma de base, dictionnaire de données) et accord de l'association PlazaTango pour publier ses chiffres.
@@ -323,6 +324,7 @@ Projet réalisé seule.
 - titre: Farkle : jeu de dés mobile
 - titreCourt: Farkle
 - image: /images/projets/farkle.webp
+- timbre: timbre6
 - dateDebut: Mars 2026
 - dateFin: aujourd'hui
 - lien: https://github.com/Suzdeloffre/Farkle
@@ -398,3 +400,72 @@ Refonte en Flutter : jeu local, comptes, amis, invitations, parties en ligne sé
   alt: Règles du jeu consultables pendant la partie.
 - src: /images/traces/farkle-scores.webp
   alt: Tableau des scores après le premier tour.
+
+---
+
+## projet: the-suzette-time
+
+- id: 6
+- groupe: personnel
+- statut: en cours de développement
+- annee: 2026
+- titre: The Suzette Time : un journal personnel du matin, de la une à la radio
+- titreCourt: The Suzette Time
+- image: /images/projets/the-suzette-time.webp
+- timbre: timbre5
+- dateDebut: Déc. 2026
+- dateFin: aujourd'hui
+- lien: https://github.com/Suzdeloffre/TheSuzetteTime
+- competences: ["Développement mobile", "Conception d'interface", "Développement d'API", "Traitement de données ouvertes", "Tests d'acceptation"]
+- technologies: ["Kotlin", "Jetpack Compose", "Media3 / ExoPlayer", "WorkManager", "AlarmManager", "ContentProvider", "Robolectric", "Python", "FastAPI", "feedparser", "trafilatura", "fastembed", "Gemini Flash (offre gratuite)", "Piper TTS", "Google Cloud Run", "Cloud Storage", "Secret Manager", "Cloud Scheduler"]
+
+### description
+
+Application Android au style steampunk : une enveloppe arrive à l'heure choisie et s'ouvre sur une une de 6 articles et sur une émission de radio façon années 50 (météo, actualités, agenda, tâches, horoscope).
+
+### resume
+
+Journal personnel du matin pour Android. À l'heure choisie, une enveloppe arrive, comme un réveil. Elle s'ouvre sur une une de 6 articles choisis parmi 72 flux RSS (région Bourgogne-Franche-Comté, France, Courrier international, Nature, F1, moto, voyage…) et sur une émission de radio au ton des années 50 : météo, actualités résumées par une IA à partir du texte des articles, agenda, trois tâches de ToDoToday et horoscope calculé d'après les astres (pour le divertissement).
+
+### contexte
+
+Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit.
+
+### objectifs
+
+- Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.
+- Ne pas montrer toujours les mêmes sources : les articles tournent selon la nouveauté de l'information.
+- Que le projet reste gratuit à l'usage.
+
+### fonctionnalites
+
+- Enveloppe déclenchée à l'heure choisie par une alarme (mode réveil), qui s'ouvre sur la une.
+- Une de 6 articles choisis parmi 72 flux RSS, avec une rotation pondérée par la nouveauté de l'information (score calculé avec des embeddings multilingues).
+- Émission de radio façon années 50, lue dans l'application : météo, actualités résumées par l'IA à partir du texte des articles, agenda, 3 tâches de ToDoToday, horoscope calculé d'après les astres (divertissement).
+- Univers steampunk : enveloppe, une « papier » et voix de radio d'époque.
+- Génération nocturne sur Google Cloud : une API et un job planifié, qui descendent à zéro quand ils ne servent pas.
+
+### defis
+
+- probleme: Rester gratuit : les appels à l'IA et les serveurs coûtent vite de l'argent.
+  solution: Au plus 3 appels à l'IA par édition (offre gratuite de Gemini Flash) et Cloud Run qui descend à zéro, avec un job nocturne planifié.
+- probleme: Une radio fidèle aux sources, sans recopier le journal.
+  solution: Les résumés sont faits par l'IA à partir du texte des articles, puis lus à la façon d'une émission, sans réécrire la une.
+- probleme: Éviter de coder à l'aveugle une application qui dépend de l'heure, du réseau et d'autres applications.
+  solution: Tests d'acceptation écrits avant le code (scénarios A-01 à A-55), automatisés sur la JVM avec Robolectric quand c'est possible.
+- probleme: Le job nocturne dépassait la mémoire prévue (pic à 2,3 Go).
+  solution: Pic de mémoire mesuré en local, puis job passé à 4 Go ; il reste dans l'offre gratuite de Cloud Run.
+- probleme: Gemini est parfois surchargé et refuse la demande.
+  solution: Nouveaux essais automatiques pour que l'édition soit quand même prête au réveil.
+
+### role
+
+Projet réalisé seule.
+
+### evolutions
+
+Le projet vient de commencer : la suite est le développement de l'application et du serveur, scénario après scénario.
+
+### traces
+
+[]

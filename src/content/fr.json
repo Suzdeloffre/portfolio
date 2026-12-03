@@ -592,26 +592,31 @@
         "competences": [
           "Développement mobile et multiplateforme",
           "Logique de jeu",
+          "Conception d'un bot de jeu",
           "Tests unitaires",
-          "Conception d'une aide pédagogique"
+          "Optimisation des échanges avec le serveur",
+          "Conception d'une aide pédagogique",
+          "Écoute des retours utilisateurs"
         ],
         "tech": [
           "Flutter",
           "Dart",
-          "Firebase",
+          "Firebase (Firestore, Cloud Functions, App Check)",
+          "TypeScript",
           "Kotlin",
           "Jetpack Compose",
           "Android"
         ],
-        "summary": "Jeu de dés inspiré de Kingdom Come: Deliverance II. Une première version Android, jouable à plusieurs en local avec un mode didactique, est en cours de refonte en Flutter pour Android, iOS et le web.",
+        "summary": "Jeu de dés inspiré de Kingdom Come: Deliverance II. Refait en Flutter pour Android, iOS et le web : parties en local, contre un bot ou en ligne entre amis, jusqu'à 6 joueurs.",
         "stamp": "timbre6",
         "details": {
-          "resume": "Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en Kotlin pour Android, permet à plusieurs joueurs (deux minimum) de jouer à tour de rôle sur le même appareil, avec une fonction didactique qui explique les règles. Je la refonds en Flutter pour viser Android, iOS et le web avec une seule base de code, puis ajouter le jeu en ligne.",
-          "contexte": "Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin.",
+          "resume": "Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en Kotlin pour Android, permet à plusieurs joueurs (deux minimum) de jouer à tour de rôle sur le même appareil, avec une fonction didactique qui explique les règles. Je l'ai refaite en Flutter pour Android, iOS et le web avec une seule base de code, avec le jeu en ligne entre amis. À la demande des joueurs, j'ai ensuite ajouté un bot, Henris le fou du roi, pour jouer seul, et des parties en ligne jusqu'à 6 joueurs.",
+          "contexte": "Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin. Les nouveautés de décembre 2026 (bot Henris, parties en groupe, nouvel affichage des dés et du bust, jeu en ligne plus fluide) m'ont été demandées par les utilisateurs du jeu.",
           "objectifs": [
             "Un jeu de dés accessible, même pour ceux qui ne connaissent pas les règles.",
             "Jouer en ligne entre amis sur Android, iOS et le web, avec une seule base de code.",
-            "Empêcher la triche : en ligne, c'est le serveur qui tirera les dés et validera chaque coup."
+            "Empêcher la triche : en ligne, c'est le serveur qui tire les dés et valide chaque coup.",
+            "Répondre aux demandes des joueurs : jouer seul, jouer à plusieurs amis, mieux voir les dés et un jeu en ligne plus fluide."
           ],
           "fonctionnalites": [
             "Parties à plusieurs joueurs (deux minimum), en local, à tour de rôle : le premier à 4 000 points gagne.",
@@ -624,7 +629,11 @@
             "Amis et invitations à jouer : ajout par pseudo, défi lancé à un ami, chacun annonce son mode (aide didactique ou strict), notifications push via des Cloud Functions.",
             "Parties en ligne entre amis : le serveur tire les dés et valide chaque coup, avec les mêmes règles que l'appli (vérifiées par des cas de test communs). Historique des parties : résultat et points.",
             "Délai de 24 h par tour (rappel, puis forfait) et nettoyage automatique de la base par une tâche planifiée.",
-            "Version web installable sur téléphone (appli web progressive), sans passer par un store."
+            "Version web installable sur téléphone (appli web progressive), sans passer par un store.",
+            "Henris le fou du roi : un bot pour jouer seul, avec des règles de décision que j'ai définies (suites, brelans, seuils de relance selon les dés restants) et une « folie » : de temps en temps, il prend un risque et lance une phrase de bouffon.",
+            "Parties en groupe jusqu'à 6 joueurs : j'invite mes amis, même s'ils ne se connaissent pas, et je deviens l'hôte du salon. Tour de 3 minutes au plus, puis l'hôte choisit de retirer ou non le joueur absent. Quand un joueur atteint 4 000 points, le tour de table se termine et le meilleur score gagne ; un joueur retiré reste au classement, grisé.",
+            "Les dés gardés se rangent à gauche, seuls les dés relancés restent au centre ; au bust, les dés passent en rouge avant le message.",
+            "En ligne, les autres joueurs voient en direct les dés que le joueur sélectionne."
           ],
           "defis": [
             {
@@ -656,12 +665,28 @@
               "solution": "Base vide supprimée puis recréée à Paris ; depuis, je vérifie ce qu'une commande crée automatiquement avant de la lancer."
             },
             {
+              "probleme": "Donner au bot une personnalité de « fou du roi » sans le rendre absurde : il devait prendre des risques environ une fois par partie.",
+              "solution": "Simulation de milliers de parties : une partie ne dure qu'environ 6 tours pour lui, et il a environ 4 occasions de prendre un risque. Une chance sur 4 à chaque occasion donne une folie par partie en moyenne, vérifiée par un test."
+            },
+            {
+              "probleme": "Gérer un joueur qui ne joue plus dans une partie à plusieurs, sans bloquer les autres ni l'exclure trop vite.",
+              "solution": "Tour limité à 3 minutes : le tour vaut 0 et l'hôte décide de retirer le joueur ou de le garder. Le délai est constaté par le serveur, qui vérifie l'heure lui-même."
+            },
+            {
+              "probleme": "Les règles de sécurité de la base ne savent pas parcourir une liste : impossible d'y vérifier que chaque invité est bien un ami de l'hôte.",
+              "solution": "Les salons sont créés par des fonctions serveur, qui vérifient chaque amitié ; l'appli ne peut rien y écrire directement."
+            },
+            {
+              "probleme": "Rendre le jeu en ligne plus fluide sans payer de serveur allumé en permanence.",
+              "solution": "Un audit des échanges avec le serveur, puis plusieurs correctifs : la notification de fin de tour ne retarde plus la réponse au joueur, le serveur est réveillé dès l'ouverture d'une partie, un coup n'écrit que ce qui change, les dés roulent à l'écran pendant l'attente. La sélection en direct passe par un petit document à part, validé par les règles de sécurité, plutôt que par un appel au serveur à chaque clic."
+            },
+            {
               "probleme": "GitHub a signalé les clés d'API Firebase comme des secrets exposés.",
               "solution": "Ce sont des identifiants publics, présents dans toute appli publiée. La vraie protection : règles de sécurité, clés restreintes au site et App Check (vérification que les requêtes viennent de l'appli)."
             }
           ],
           "role": "Projet réalisé seule.",
-          "evolutions": "Refonte en Flutter : jeu local, comptes, amis, invitations, parties en ligne sécurisées, historique et version web installable sont en place. Ensuite : App Check (vérifier que les requêtes viennent bien de l'appli) et retours des premiers joueurs.",
+          "evolutions": "Refonte en Flutter terminée et en ligne, avec App Check. Les parties en groupe restent à éprouver avec de vrais joueurs.\n\nPistes d'optimisation encore ouvertes :\n- Mesurer la latence réelle d'un coup sur téléphone avant d'aller plus loin.\n- Garder une instance du serveur toujours allumée (environ 2 à 6 € par mois) si le réveil à l'ouverture ne suffit pas.\n- Passer la présence des joueurs sur Realtime Database, qui détecte seul une déconnexion, au lieu d'un signal toutes les 30 secondes.\n- Ouvrir directement le salon ou la partie quand on touche une notification.",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

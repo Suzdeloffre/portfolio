@@ -592,26 +592,31 @@
         "competences": [
           "Mobile and cross-platform development",
           "Game logic",
+          "Designing a game bot",
           "Unit testing",
-          "Designing a teaching aid"
+          "Optimising client–server exchanges",
+          "Designing a teaching aid",
+          "Listening to user feedback"
         ],
         "tech": [
           "Flutter",
           "Dart",
-          "Firebase",
+          "Firebase (Firestore, Cloud Functions, App Check)",
+          "TypeScript",
           "Kotlin",
           "Jetpack Compose",
           "Android"
         ],
-        "summary": "Dice game inspired by Kingdom Come: Deliverance II. A first Android version, playable by several people locally with a tutorial mode, is being rewritten in Flutter for Android, iOS and the web.",
+        "summary": "Dice game inspired by Kingdom Come: Deliverance II. Rebuilt in Flutter for Android, iOS and the web: local games, games against a bot, or online games between friends, with up to 6 players.",
         "stamp": "timbre6",
         "details": {
-          "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I am rewriting it in Flutter to target Android, iOS and the web with a single codebase, and then add online play.",
-          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version.",
+          "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I rebuilt it in Flutter for Android, iOS and the web with a single codebase, with online play between friends. At the players' request, I then added a bot, Henris the King's Fool, to play alone, and online games for up to 6 players.",
+          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version. The December 2026 additions (the Henris bot, group games, the new dice and bust display, and smoother online play) were requested by the game's users.",
           "objectifs": [
             "A dice game anyone can play, even without knowing the rules.",
             "Play online with friends on Android, iOS and the web, with a single codebase.",
-            "Prevent cheating: online, the server will roll the dice and validate every move."
+            "Prevent cheating: online, the server rolls the dice and validates every move.",
+            "Respond to players' requests: playing alone, playing with several friends, seeing the dice better, and smoother online play."
           ],
           "fonctionnalites": [
             "Games for several players (at least two), locally, taking turns: the first to reach 4,000 points wins.",
@@ -624,7 +629,11 @@
             "Friends and game invitations: add by username, challenge a friend, each player announces their mode (tutorial or strict), push notifications through Cloud Functions.",
             "Online games between friends: the server rolls the dice and validates every move, with the same rules as the app (checked by shared test cases). Game history: result and points.",
             "24-hour limit per turn (reminder, then forfeit) and automatic database cleanup by a scheduled task.",
-            "Web version installable on a phone (progressive web app), without going through an app store."
+            "Web version installable on a phone (progressive web app), without going through an app store.",
+            "Henris the King's Fool: a bot to play alone, with decision rules I defined (straights, three of a kind, re-roll thresholds depending on the dice left) and a “folly”: now and then he takes a risk and says a jester's line.",
+            "Group games for up to 6 players: I invite my friends, even if they do not know each other, and I become the host of the lobby. Turns last 3 minutes at most, then the host decides whether to remove the absent player. When a player reaches 4,000 points, the round is finished and the best score wins; a removed player stays in the ranking, greyed out.",
+            "Kept dice move to the left, and only the re-rolled dice stay in the centre; on a bust, the dice turn red before the message.",
+            "Online, the other players see live which dice the current player selects."
           ],
           "defis": [
             {
@@ -656,12 +665,28 @@
               "solution": "Empty database deleted and recreated in Paris; since then, I check what a command creates automatically before running it."
             },
             {
+              "probleme": "Giving the bot a “king's fool” personality without making it absurd: it had to take a risk about once per game.",
+              "solution": "Simulation of thousands of games: a game lasts only about 6 turns for him, with about 4 chances to take a risk. A one-in-four chance at each opportunity gives one folly per game on average, checked by a test."
+            },
+            {
+              "probleme": "Handling a player who stops playing in a group game, without blocking the others or removing them too quickly.",
+              "solution": "Turns are limited to 3 minutes: the turn scores 0 and the host decides whether to remove or keep the player. The time limit is checked by the server, which reads the time itself."
+            },
+            {
+              "probleme": "The database security rules cannot loop over a list: they cannot check that every invitee is a friend of the host.",
+              "solution": "Lobbies are created by server functions, which check every friendship; the app cannot write to them directly."
+            },
+            {
+              "probleme": "Making online play smoother without paying for an always-on server.",
+              "solution": "An audit of the exchanges with the server, then several fixes: the end-of-turn notification no longer delays the reply to the player, the server is woken up as soon as a game is opened, a move only writes what changes, and the dice roll on screen while waiting. The live selection goes through a small separate document, validated by the security rules, instead of a server call on every tap."
+            },
+            {
               "probleme": "GitHub flagged the Firebase API keys as exposed secrets.",
               "solution": "They are public identifiers, present in any published app. The real protection: security rules, keys restricted to the site, and App Check (checking that requests come from the app)."
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "Flutter rewrite: local game, accounts, friends, invitations, secure online games, history and installable web version are in place. Next: App Check (verifying that requests really come from the app) and feedback from the first players.",
+          "evolutions": "Flutter rewrite finished and online, with App Check. Group games still need to be tried with real players.\n\nOptimisation ideas still open:\n- Measure the real latency of a move on a phone before going further.\n- Keep one server instance always on (about €2 to €6 per month) if waking it up when a game opens is not enough.\n- Move player presence to Realtime Database, which detects a disconnection on its own, instead of a signal every 30 seconds.\n- Open the lobby or the game directly when a notification is tapped.",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

@@ -740,6 +740,8 @@
           "fastembed",
           "Gemini Flash (offre gratuite)",
           "Piper TTS",
+          "espeak-ng",
+          "sherpa-onnx",
           "Google Cloud Run",
           "Cloud Storage",
           "Secret Manager",
@@ -748,7 +750,7 @@
         "summary": "Application Android au style steampunk : une enveloppe arrive à l'heure choisie et s'ouvre sur une une de 6 articles et sur une émission de radio façon années 50 (météo, actualités, agenda, tâches, horoscope).",
         "stamp": "timbre5",
         "details": {
-          "resume": "Journal personnel du matin pour Android. À l'heure choisie, une enveloppe arrive, comme un réveil. Elle s'ouvre sur une une de 6 articles choisis parmi 72 flux RSS (région Bourgogne-Franche-Comté, France, Courrier international, Nature, F1, moto, voyage…) et sur une émission de radio au ton des années 50 : météo, actualités résumées par une IA à partir du texte des articles, agenda, trois tâches de ToDoToday et horoscope calculé d'après les astres (pour le divertissement).",
+          "resume": "Journal personnel du matin pour Android. À l'heure choisie, une enveloppe arrive, comme un réveil. Elle s'ouvre sur une une de 6 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, danse, musique, architecture, voyage…) et sur une émission de radio au ton des années 50 : météo, actualités résumées par une IA à partir du texte des articles, agenda, trois tâches de ToDoToday et horoscope calculé d'après les astres (pour le divertissement). Une seule voix, la même sur le serveur et sur le téléphone, lit toute l'émission.",
           "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit.",
           "objectifs": [
             "Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.",
@@ -757,9 +759,10 @@
           ],
           "fonctionnalites": [
             "Enveloppe déclenchée à l'heure choisie par une alarme (mode réveil), qui s'ouvre sur la une.",
-            "Une de 6 articles choisis parmi 72 flux RSS, avec une rotation pondérée par la nouveauté de l'information (score calculé avec des embeddings multilingues).",
+            "Une de 6 articles choisis parmi 188 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).",
+            "Articles payants résumés par l'IA d'après des sources gratuites qui traitent du même sujet, avec ces sources citées.",
             "Émission de radio façon années 50, lue dans l'application : météo, actualités résumées par l'IA à partir du texte des articles, agenda, 3 tâches de ToDoToday, horoscope calculé d'après les astres (divertissement).",
-            "Univers steampunk : enveloppe, une « papier » et voix de radio d'époque.",
+            "Univers steampunk : enveloppe, une « papier » et voix de radio d'époque, la même pour le journal, l'agenda et les tâches (synthèse vocale hors ligne sur le téléphone).",
             "Génération nocturne sur Google Cloud : une API et un job planifié, qui descendent à zéro quand ils ne servent pas."
           ],
           "defis": [
@@ -773,7 +776,7 @@
             },
             {
               "probleme": "Éviter de coder à l'aveugle une application qui dépend de l'heure, du réseau et d'autres applications.",
-              "solution": "Tests d'acceptation écrits avant le code (scénarios A-01 à A-55), automatisés sur la JVM avec Robolectric quand c'est possible."
+              "solution": "Tests d'acceptation écrits avant le code (scénarios A-01 à A-84), automatisés sur la JVM avec Robolectric quand c'est possible."
             },
             {
               "probleme": "Le job nocturne dépassait la mémoire prévue (pic à 2,3 Go).",
@@ -782,10 +785,26 @@
             {
               "probleme": "Gemini est parfois surchargé et refuse la demande.",
               "solution": "Nouveaux essais automatiques pour que l'édition soit quand même prête au réveil."
+            },
+            {
+              "probleme": "Une voix difficile à comprendre : la voix anglaise des mots étrangers coupait la phrase, les pauses tombaient au mauvais endroit et des syllabes étaient avalées (le « wear » de streetwear, « Formula One » incompréhensible, « a the Guardian »).",
+              "solution": "Extraits comparés à l'écoute en changeant un seul réglage à la fois (filtre, vitesse, pauses, articulation). Une seule voix française, plus lente, avec une pause à chaque virgule ; les mots anglais sont convertis en sons français proches et chaque syllabe est prononcée ; un petit dictionnaire de prononciation modifiable ; et des consignes à l'IA (noms français quand ils existent, jamais « The » devant un nom)."
+            },
+            {
+              "probleme": "La voix de l'agenda et des tâches, celle du téléphone, n'était pas celle de la radio.",
+              "solution": "La même voix tourne hors ligne sur le téléphone (sherpa-onnx). Elle était d'abord muette : téléphone en 32 bits, puis une version de la bibliothèque qui ne prononçait plus ces voix ; les journaux du téléphone ont montré la cause, et un test empêche le retour de ces deux erreurs."
+            },
+            {
+              "probleme": "Passer de 72 à 188 sources : collecte et détection des doublons beaucoup plus longues (2 962 articles, 104 s pour les seuls doublons).",
+              "solution": "Titres identiques regroupés avant le calcul, calcul limité au début de chaque article, résultats gardés d'une nuit sur l'autre ; chaque étape est chronométrée dans le rapport de l'édition."
+            },
+            {
+              "probleme": "Avec autant de sources, choisir les bons articles : éviter les redites et ne pas noyer les sujets de fond sous l'actualité.",
+              "solution": "Fiabilité notée par source, poids graduels (fraîcheur décroissante sur 5 jours pour l'actualité, 15 jours pour les intérêts), importance qui croît avec le nombre de titres similaires, et articles déjà diffusés écartés. Pour chaque sujet, l'article retenu est celui de la source gratuite la plus fiable."
             }
           ],
           "role": "Projet réalisé seule.",
-          "evolutions": "Le projet vient de commencer : la suite est le développement de l'application et du serveur, scénario après scénario.",
+          "evolutions": "L'application et le serveur fonctionnent chaque jour depuis décembre 2026. La suite : vérifier la fidélité des résumés d'articles payants et la longueur de la radio quand l'IA passe à son modèle de secours, puis continuer scénario après scénario.",
           "traces": []
         }
       }

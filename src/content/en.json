@@ -740,6 +740,8 @@
           "fastembed",
           "Gemini Flash (free tier)",
           "Piper TTS",
+          "espeak-ng",
+          "sherpa-onnx",
           "Google Cloud Run",
           "Cloud Storage",
           "Secret Manager",
@@ -748,7 +750,7 @@
         "summary": "Steampunk-style Android app: an envelope arrives at the chosen time and opens on a front page of 6 articles and a 1950s-style radio show (weather, news, calendar, tasks, horoscope).",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal morning newspaper for Android. At the chosen time an envelope arrives, like an alarm clock. It opens on a front page of 6 articles chosen from 72 RSS feeds (Bourgogne-Franche-Comté region, France, Courrier international, Nature, F1, motorbikes, travel…) and on a 1950s-style radio show: weather, news summarised by an AI from the text of the articles, calendar, three ToDoToday tasks and a horoscope calculated from the stars (for entertainment).",
+          "resume": "Personal morning newspaper for Android. At the chosen time an envelope arrives, like an alarm clock. It opens on a front page of 6 articles chosen from 188 RSS feeds across 23 themes (Bourgogne-Franche-Comté region, France, international, science, dance, music, architecture, travel…) and on a 1950s-style radio show: weather, news summarised by an AI from the text of the articles, calendar, three ToDoToday tasks and a horoscope calculated from the stars (for entertainment). A single voice, the same on the server and on the phone, reads the whole show.",
           "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight.",
           "objectifs": [
             "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
@@ -757,9 +759,10 @@
           ],
           "fonctionnalites": [
             "Envelope triggered at the chosen time by an alarm (wake-up mode), which opens on the front page.",
-            "Front page of 6 articles chosen from 72 RSS feeds, with a rotation weighted by how new the information is (score computed with multilingual embeddings).",
+            "Front page of 6 articles chosen from 188 RSS feeds, scored on interest, novelty, importance (number of similar headlines), freshness and source reliability (multilingual embeddings).",
+            "Paywalled articles summarised by the AI from free sources covering the same story, with those sources credited.",
             "1950s-style radio show, played in the app: weather, news summarised by the AI from the text of the articles, calendar, 3 ToDoToday tasks, horoscope calculated from the stars (entertainment).",
-            "Steampunk world: envelope, paper front page and period radio voice.",
+            "Steampunk world: envelope, paper front page and period radio voice, the same for the news, the calendar and the tasks (offline speech synthesis on the phone).",
             "Overnight generation on Google Cloud: an API and a scheduled job, both scaling down to zero when not in use."
           ],
           "defis": [
@@ -773,7 +776,7 @@
             },
             {
               "probleme": "Avoid coding blindly an app that depends on time, the network and other apps.",
-              "solution": "Acceptance tests written before the code (scenarios A-01 to A-55), automated on the JVM with Robolectric whenever possible."
+              "solution": "Acceptance tests written before the code (scenarios A-01 to A-84), automated on the JVM with Robolectric whenever possible."
             },
             {
               "probleme": "The overnight job exceeded the planned memory (peak of 2.3 GB).",
@@ -782,10 +785,26 @@
             {
               "probleme": "Gemini is sometimes overloaded and refuses the request.",
               "solution": "Automatic retries so that the edition is still ready at wake-up time."
+            },
+            {
+              "probleme": "A voice that was hard to understand: the English voice used for foreign words broke up the sentence, pauses fell in the wrong place and syllables were swallowed (the “wear” in streetwear, an unintelligible “Formula One”, “a the Guardian”).",
+              "solution": "Samples compared by ear, changing a single setting at a time (filter, speed, pauses, articulation). A single French voice, slower, with a pause at every comma; English words are converted into close French sounds and every syllable is pronounced; a small editable pronunciation dictionary; and instructions to the AI (French names when they exist, never “The” before a name)."
+            },
+            {
+              "probleme": "The calendar and tasks were read by the phone's voice, not the radio's.",
+              "solution": "The same voice runs offline on the phone (sherpa-onnx). It was silent at first: a 32-bit phone, then a library version that no longer pronounced these voices; the phone logs showed the cause, and a test prevents both errors from coming back."
+            },
+            {
+              "probleme": "Going from 72 to 188 sources: much longer collection and duplicate detection (2,962 articles, 104 s for duplicates alone).",
+              "solution": "Identical headlines grouped before computing, computation limited to the start of each article, results kept from one night to the next; every stage is timed in the edition report."
+            },
+            {
+              "probleme": "With so many sources, picking the right articles: avoiding repeats without burying background topics under the news.",
+              "solution": "A reliability score per source, gradual weights (freshness fading over 5 days for news, 15 days for interests), importance growing with the number of similar headlines, and articles already broadcast left out. For each story, the article kept is the one from the most reliable free source."
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "The project has just started: next is developing the app and the server, scenario after scenario.",
+          "evolutions": "The app and the server have been running every day since December 2026. Next: checking how faithful the summaries of paywalled articles are and how long the radio show is when the AI switches to its fallback model, then carrying on scenario after scenario.",
           "traces": []
         }
       }

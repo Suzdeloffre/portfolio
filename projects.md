@@ -328,7 +328,7 @@ Projet réalisé seule.
 - dateDebut: Mars 2026
 - dateFin: aujourd'hui
 - lien: https://github.com/Suzdeloffre/Farkle
-- competences: ["Développement mobile et multiplateforme", "Logique de jeu", "Conception d'un bot de jeu", "Tests unitaires", "Optimisation des échanges avec le serveur", "Conception d'une aide pédagogique", "Écoute des retours utilisateurs"]
+- competences: ["Développement mobile et multiplateforme", "Logique de jeu", "Conception d'un bot de jeu", "Tests unitaires", "Optimisation des échanges avec le serveur", "Conception d'une aide pédagogique", "Écoute des retours utilisateurs", "Chiffrement de bout en bout", "Tests de sécurité et de charge"]
 - technologies: ["Flutter", "Dart", "Firebase (Firestore, Cloud Functions, App Check)", "TypeScript", "Kotlin", "Jetpack Compose", "Android"]
 
 ### description
@@ -341,7 +341,7 @@ Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en K
 
 ### contexte
 
-Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin. Les nouveautés de décembre 2026 (bot Henris, parties en groupe, nouvel affichage des dés et du bust, jeu en ligne plus fluide) m'ont été demandées par les utilisateurs du jeu.
+Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin. Les nouveautés de décembre 2026 (bot Henris, parties en groupe, nouvel affichage des dés et du bust, jeu en ligne plus fluide, chat chiffré, notifications fiables sur téléphone) m'ont été demandées par les utilisateurs du jeu.
 
 ### objectifs
 
@@ -367,6 +367,10 @@ Projet personnel commencé en mars 2026, jouable et toujours en amélioration. J
 - Parties en groupe jusqu'à 6 joueurs : j'invite mes amis, même s'ils ne se connaissent pas, et je deviens l'hôte du salon. Tour de 3 minutes au plus, puis l'hôte choisit de retirer ou non le joueur absent. Quand un joueur atteint 4 000 points, le tour de table se termine et le meilleur score gagne ; un joueur retiré reste au classement, grisé.
 - Les dés gardés se rangent à gauche, seuls les dés relancés restent au centre ; au bust, les dés passent en rouge avant le message.
 - En ligne, les autres joueurs voient en direct les dés que le joueur sélectionne.
+- Chat dans les parties en ligne, chiffré de bout en bout : seuls les joueurs peuvent le lire, pas même le serveur. Accusés de lecture (✓ / ✓✓), pop-up des nouveaux messages, effacement quelques minutes après la fin de la partie.
+- Notifications (demande d'ami, invitation, « À vous de jouer ») : notification du téléphone appli fermée, bannière dans l'appli ouverte, rien sur la partie déjà affichée ; la toucher ouvre le bon écran.
+- Avant de jouer contre Henris, on choisit le mode (strict ou didactique) ; Henris joue plus vite et le bust est plus court.
+- Écran d'attente animé (« Vous entrez dans une taverne… ») et fenêtre des nouveautés à chaque version.
 
 ### defis
 
@@ -392,6 +396,12 @@ Projet personnel commencé en mars 2026, jouable et toujours en amélioration. J
   solution: Les salons sont créés par des fonctions serveur, qui vérifient chaque amitié ; l'appli ne peut rien y écrire directement.
 - probleme: Rendre le jeu en ligne plus fluide sans payer de serveur allumé en permanence.
   solution: Un audit des échanges avec le serveur, puis plusieurs correctifs : la notification de fin de tour ne retarde plus la réponse au joueur, le serveur est réveillé dès l'ouverture d'une partie, un coup n'écrit que ce qui change, les dés roulent à l'écran pendant l'attente. La sélection en direct passe par un petit document à part, validé par les règles de sécurité, plutôt que par un appel au serveur à chaque clic.
+- probleme: Les notifications arrivaient sur l'ordinateur mais plus sur le téléphone.
+  solution: Diagnostic sur le téléphone, en inspectant l'appli web à distance : le service des notifications du navigateur renouvelait seul l'identifiant de l'appareil, sans prévenir l'appli, et l'ancien était supprimé par le serveur. L'appli réenregistre maintenant l'identifiant à chaque retour au premier plan ; une notification arrive en 1,5 s.
+- probleme: Un chat « chiffré » alors que les messages sont stockés chez Firebase.
+  solution: Chiffrement de bout en bout : chaque appareil a sa clé, chaque message est chiffré pour les appareils des joueurs ; Firebase ne stocke que du texte illisible. Compatibilité vérifiée entre l'appli et un second programme écrit indépendamment.
+- probleme: Vérifier que le jeu tient la charge et résiste à la triche, sans risquer la vraie base.
+  solution: Des simulations de parties complètes à 2, 3 et 5 joueurs : 50 parties simultanées sans erreur, 420 tentatives de triche toutes refusées, et des mesures réelles en production (environ 0,1 s par coup). La mise en cache réduit d'environ 30 % les lectures d'une partie à 5 joueurs.
 - probleme: GitHub a signalé les clés d'API Firebase comme des secrets exposés.
   solution: Ce sont des identifiants publics, présents dans toute appli publiée. La vraie protection : règles de sécurité, clés restreintes au site et App Check (vérification que les requêtes viennent de l'appli).
 
@@ -404,10 +414,9 @@ Projet réalisé seule.
 Refonte en Flutter terminée et en ligne, avec App Check. Les parties en groupe restent à éprouver avec de vrais joueurs.
 
 Pistes d'optimisation encore ouvertes :
-- Mesurer la latence réelle d'un coup sur téléphone avant d'aller plus loin.
-- Garder une instance du serveur toujours allumée (environ 2 à 6 € par mois) si le réveil à l'ouverture ne suffit pas.
-- Passer la présence des joueurs sur Realtime Database, qui détecte seul une déconnexion, au lieu d'un signal toutes les 30 secondes.
-- Ouvrir directement le salon ou la partie quand on touche une notification.
+- Garder une instance du serveur toujours allumée (environ 2 à 6 € par mois) : le premier appel après une pause prend environ 3 s.
+- Alléger la présence des joueurs (près de la moitié des lectures à 5 joueurs) : Realtime Database, qui détecte seul une déconnexion, ou un signal moins fréquent.
+- Essayer le chat sur deux téléphones avec de vrais joueurs.
 
 ### traces
 

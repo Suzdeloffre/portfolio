@@ -596,7 +596,9 @@
           "Unit testing",
           "Optimising client–server exchanges",
           "Designing a teaching aid",
-          "Listening to user feedback"
+          "Listening to user feedback",
+          "End-to-end encryption",
+          "Security and load testing"
         ],
         "tech": [
           "Flutter",
@@ -611,7 +613,7 @@
         "stamp": "timbre6",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I rebuilt it in Flutter for Android, iOS and the web with a single codebase, with online play between friends. At the players' request, I then added a bot, Henris the King's Fool, to play alone, and online games for up to 6 players.",
-          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version. The December 2026 additions (the Henris bot, group games, the new dice and bust display, and smoother online play) were requested by the game's users.",
+          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version. The December 2026 additions (the Henris bot, group games, the new dice and bust display, smoother online play, encrypted chat, reliable phone notifications) were requested by the game's users.",
           "objectifs": [
             "A dice game anyone can play, even without knowing the rules.",
             "Play online with friends on Android, iOS and the web, with a single codebase.",
@@ -633,7 +635,11 @@
             "Henris the King's Fool: a bot to play alone, with decision rules I defined (straights, three of a kind, re-roll thresholds depending on the dice left) and a “folly”: now and then he takes a risk and says a jester's line.",
             "Group games for up to 6 players: I invite my friends, even if they do not know each other, and I become the host of the lobby. Turns last 3 minutes at most, then the host decides whether to remove the absent player. When a player reaches 4,000 points, the round is finished and the best score wins; a removed player stays in the ranking, greyed out.",
             "Kept dice move to the left, and only the re-rolled dice stay in the centre; on a bust, the dice turn red before the message.",
-            "Online, the other players see live which dice the current player selects."
+            "Online, the other players see live which dice the current player selects.",
+            "Chat in online games, end-to-end encrypted: only the players can read it, not even the server. Read receipts (✓ / ✓✓), a pop-up for new messages, and deletion a few minutes after the game ends.",
+            "Notifications (friend request, invitation, “Your turn”): a phone notification when the app is closed, a banner when it is open, nothing on the game already displayed; tapping it opens the right screen.",
+            "Before playing against Henris, you choose the mode (strict or tutorial); Henris plays faster and the bust is shorter.",
+            "Animated waiting screen (“You enter a tavern…”) and a what's-new window for each version."
           ],
           "defis": [
             {
@@ -681,12 +687,24 @@
               "solution": "An audit of the exchanges with the server, then several fixes: the end-of-turn notification no longer delays the reply to the player, the server is woken up as soon as a game is opened, a move only writes what changes, and the dice roll on screen while waiting. The live selection goes through a small separate document, validated by the security rules, instead of a server call on every tap."
             },
             {
+              "probleme": "Notifications reached the computer but no longer the phone.",
+              "solution": "Diagnosis on the phone itself, by inspecting the web app remotely: the browser's notification service renewed the device identifier on its own, without telling the app, and the server then deleted the old one. The app now registers the identifier again every time it comes back to the foreground; a notification arrives in 1.5 s."
+            },
+            {
+              "probleme": "An “encrypted” chat even though the messages are stored by Firebase.",
+              "solution": "End-to-end encryption: each device has its own key and each message is encrypted for the players' devices; Firebase only stores unreadable text. Compatibility checked between the app and a second, independently written program."
+            },
+            {
+              "probleme": "Checking that the game handles the load and resists cheating, without risking the real database.",
+              "solution": "Simulations of complete games with 2, 3 and 5 players: 50 simultaneous games without errors, 420 cheating attempts all refused, and real measurements in production (about 0.1 s per move). Caching cuts the reads of a 5-player game by about 30%."
+            },
+            {
               "probleme": "GitHub flagged the Firebase API keys as exposed secrets.",
               "solution": "They are public identifiers, present in any published app. The real protection: security rules, keys restricted to the site, and App Check (checking that requests come from the app)."
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "Flutter rewrite finished and online, with App Check. Group games still need to be tried with real players.\n\nOptimisation ideas still open:\n- Measure the real latency of a move on a phone before going further.\n- Keep one server instance always on (about €2 to €6 per month) if waking it up when a game opens is not enough.\n- Move player presence to Realtime Database, which detects a disconnection on its own, instead of a signal every 30 seconds.\n- Open the lobby or the game directly when a notification is tapped.",
+          "evolutions": "Flutter rewrite finished and online, with App Check. Group games still need to be tried with real players.\n\nOptimisation ideas still open:\n- Keep one server instance always on (about €2 to €6 per month): the first call after a pause takes about 3 s.\n- Lighten player presence (almost half of the reads with 5 players): Realtime Database, which detects a disconnection on its own, or a less frequent signal.\n- Try the chat on two phones with real players.",
           "traces": [
             {
               "src": "/images/traces/farkle-configuration.webp",

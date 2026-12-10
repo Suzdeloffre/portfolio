@@ -757,6 +757,7 @@
           "trafilatura",
           "fastembed",
           "Gemini Flash (free tier)",
+          "Nemotron (NVIDIA, as backup)",
           "Piper TTS",
           "espeak-ng",
           "sherpa-onnx",
@@ -765,28 +766,31 @@
           "Secret Manager",
           "Cloud Scheduler"
         ],
-        "summary": "Steampunk-style Android app: an envelope arrives at the chosen time and opens on a front page of 6 articles and a 1950s-style radio show (weather, news, calendar, tasks, horoscope).",
+        "summary": "Steampunk-style Android app with two daily appointments: a spoken wake-up (weather, calendar, tasks, horoscope), then at 10 a.m. a letter that opens on a 10-article newspaper and a period radio show of about ten minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal morning newspaper for Android. At the chosen time an envelope arrives, like an alarm clock. It opens on a front page of 6 articles chosen from 188 RSS feeds across 23 themes (Bourgogne-Franche-Comté region, France, international, science, dance, music, architecture, travel…) and on a 1950s-style radio show: weather, news summarised by an AI from the text of the articles, calendar, three ToDoToday tasks and a horoscope calculated from the stars (for entertainment). A single voice, the same on the server and on the phone, reads the whole show.",
-          "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight.",
+          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three ToDoToday tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a front page of 10 articles chosen from 188 RSS feeds across 23 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
+          "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
           "objectifs": [
             "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
             "Avoid always showing the same sources: articles rotate according to how new the information is.",
             "Keep the project free to use."
           ],
           "fonctionnalites": [
-            "Envelope triggered at the chosen time by an alarm (wake-up mode), which opens on the front page.",
-            "Front page of 6 articles chosen from 188 RSS feeds, scored on interest, novelty, importance (number of similar headlines), freshness and source reliability (multilingual embeddings).",
-            "Paywalled articles summarised by the AI from free sources covering the same story, with those sources credited.",
-            "1950s-style radio show, played in the app: weather, news summarised by the AI from the text of the articles, calendar, 3 ToDoToday tasks, horoscope calculated from the stars (entertainment).",
-            "Steampunk world: envelope, paper front page and period radio voice, the same for the news, the calendar and the tasks (offline speech synthesis on the phone).",
-            "Overnight generation on Google Cloud: an API and a scheduled job, both scaling down to zero when not in use."
+            "Spoken wake-up at the chosen time (adjustable music, then weather, calendar, tasks and horoscope), without news.",
+            "10 a.m. newspaper announced by a “letter” notification: front page of 10 articles, a long version of each article and 3 reports cross-checked across several free sources, with the author and their expertise when known.",
+            "Articles chosen from 188 RSS feeds, scored on interest, novelty, importance (number of similar headlines), freshness and source reliability (multilingual embeddings).",
+            "Theme decided by the article's content, not by its source (a national article about Besançon is filed under “region”).",
+            "Weekly theme balance in percentages, adjusted by 👍 / 👎 votes in the app.",
+            "One-month memory: repeats are discarded and “As we told you” links point to a past edition.",
+            "9:30 a.m. update: a clearly more important article replaces the least relevant one.",
+            "Steampunk world: envelope, letter, paper front page and period radio voice, the same for the news, the calendar and the tasks (offline speech synthesis on the phone).",
+            "Generation on Google Cloud: an API and a scheduled job, both scaling down to zero when not in use."
           ],
           "defis": [
             {
               "probleme": "Staying free: AI calls and servers quickly cost money.",
-              "solution": "At most 3 AI calls per edition (Gemini Flash free tier) and Cloud Run scaling down to zero, with a scheduled overnight job."
+              "solution": "At most 10 AI calls a day, 6 of them on the best model (Gemini free tier), and Cloud Run scaling down to zero, with scheduled jobs."
             },
             {
               "probleme": "A radio show faithful to the sources, without copying the newspaper.",
@@ -794,15 +798,19 @@
             },
             {
               "probleme": "Avoid coding blindly an app that depends on time, the network and other apps.",
-              "solution": "Acceptance tests written before the code (scenarios A-01 to A-84), automated on the JVM with Robolectric whenever possible."
+              "solution": "Acceptance tests written before the code (scenarios A-01 to A-152), automated on the JVM with Robolectric whenever possible."
             },
             {
               "probleme": "The overnight job exceeded the planned memory (peak of 2.3 GB).",
               "solution": "Peak memory measured locally, then the job raised to 4 GB; it stays within Cloud Run's free tier."
             },
             {
-              "probleme": "Gemini is sometimes overloaded and refuses the request.",
-              "solution": "Automatic retries so that the edition is still ready at wake-up time."
+              "probleme": "Gemini is often overloaded at night: in the first week its weaker backup model wrote 6 editions out of 7, and a quota failure left one edition without AI.",
+              "solution": "Comparison with Nemotron (NVIDIA, free, no daily quota) on a real edition: less faithful to the instructions than Gemini Flash, but better than its backup. Nemotron therefore became Gemini's backup. End-to-end trials set its settings: no reasoning (otherwise the newspaper timed out two times out of three), streamed answers, at most 10 minutes a night, and every handover flagged in the report."
+            },
+            {
+              "probleme": "Misfiled articles (an attack in Yemen filed under “motorcycles”, a national paper filed under “region”).",
+              "solution": "Theme decided by the content, compared with a description of each theme, with a geographic filter of the region's towns; a theme suggested by the AI is only accepted if the content makes it plausible."
             },
             {
               "probleme": "A voice that was hard to understand: the English voice used for foreign words broke up the sentence, pauses fell in the wrong place and syllables were swallowed (the “wear” in streetwear, an unintelligible “Formula One”, “a the Guardian”).",
@@ -822,7 +830,7 @@
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "The app and the server have been running every day since December 2026. Next: checking how faithful the summaries of paywalled articles are and how long the radio show is when the AI switches to its fallback model, then carrying on scenario after scenario.",
+          "evolutions": "The app and the server have been running every day since December 2026. Next: check over several nights the quality of the radio show when Nemotron takes over, analyse a full month of editions to tune the theme balance, then keep going scenario by scenario.",
           "traces": []
         }
       }

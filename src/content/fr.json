@@ -757,6 +757,7 @@
           "trafilatura",
           "fastembed",
           "Gemini Flash (offre gratuite)",
+          "Nemotron (NVIDIA, en secours)",
           "Piper TTS",
           "espeak-ng",
           "sherpa-onnx",
@@ -765,28 +766,31 @@
           "Secret Manager",
           "Cloud Scheduler"
         ],
-        "summary": "Application Android au style steampunk : une enveloppe arrive à l'heure choisie et s'ouvre sur une une de 6 articles et sur une émission de radio façon années 50 (météo, actualités, agenda, tâches, horoscope).",
+        "summary": "Application Android au style steampunk, en deux rendez-vous : un réveil parlé (météo, agenda, tâches, horoscope) puis, à 10 h, une lettre qui s'ouvre sur un journal de 10 articles et une radio d'époque d'une dizaine de minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Journal personnel du matin pour Android. À l'heure choisie, une enveloppe arrive, comme un réveil. Elle s'ouvre sur une une de 6 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, danse, musique, architecture, voyage…) et sur une émission de radio au ton des années 50 : météo, actualités résumées par une IA à partir du texte des articles, agenda, trois tâches de ToDoToday et horoscope calculé d'après les astres (pour le divertissement). Une seule voix, la même sur le serveur et sur le téléphone, lit toute l'émission.",
-          "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit.",
+          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une une de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
+          "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.",
           "objectifs": [
             "Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.",
             "Ne pas montrer toujours les mêmes sources : les articles tournent selon la nouveauté de l'information.",
             "Que le projet reste gratuit à l'usage."
           ],
           "fonctionnalites": [
-            "Enveloppe déclenchée à l'heure choisie par une alarme (mode réveil), qui s'ouvre sur la une.",
-            "Une de 6 articles choisis parmi 188 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).",
-            "Articles payants résumés par l'IA d'après des sources gratuites qui traitent du même sujet, avec ces sources citées.",
-            "Émission de radio façon années 50, lue dans l'application : météo, actualités résumées par l'IA à partir du texte des articles, agenda, 3 tâches de ToDoToday, horoscope calculé d'après les astres (divertissement).",
-            "Univers steampunk : enveloppe, une « papier » et voix de radio d'époque, la même pour le journal, l'agenda et les tâches (synthèse vocale hors ligne sur le téléphone).",
-            "Génération nocturne sur Google Cloud : une API et un job planifié, qui descendent à zéro quand ils ne servent pas."
+            "Réveil parlé à l'heure choisie (musique réglable, puis météo, agenda, tâches et horoscope), sans nouvelles.",
+            "Journal de 10 h annoncé par une notification « lettre » : une de 10 articles, version longue de chaque article et 3 dossiers croisés entre plusieurs sources gratuites, avec l'auteur et son expertise quand elles sont connues.",
+            "Articles choisis parmi 188 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).",
+            "Thème décidé par le contenu de l'article, pas par la source (un article national qui parle de Besançon est classé « région »).",
+            "Équilibre des thèmes sur la semaine en pourcentages, ajusté par des votes 👍 / 👎 dans l'application.",
+            "Mémoire d'un mois : redites écartées et liens « Nous vous en parlions » vers une édition passée.",
+            "Mise à jour à 9 h 30 : un article nettement plus important remplace le moins pertinent.",
+            "Univers steampunk : enveloppe, lettre, une « papier » et voix de radio d'époque, la même pour le journal, l'agenda et les tâches (synthèse vocale hors ligne sur le téléphone).",
+            "Génération sur Google Cloud : une API et un job planifié, qui descendent à zéro quand ils ne servent pas."
           ],
           "defis": [
             {
               "probleme": "Rester gratuit : les appels à l'IA et les serveurs coûtent vite de l'argent.",
-              "solution": "Au plus 3 appels à l'IA par édition (offre gratuite de Gemini Flash) et Cloud Run qui descend à zéro, avec un job nocturne planifié."
+              "solution": "Au plus 10 appels à l'IA par jour, dont 6 sur le meilleur modèle (offre gratuite de Gemini), et Cloud Run qui descend à zéro, avec des jobs planifiés."
             },
             {
               "probleme": "Une radio fidèle aux sources, sans recopier le journal.",
@@ -794,15 +798,19 @@
             },
             {
               "probleme": "Éviter de coder à l'aveugle une application qui dépend de l'heure, du réseau et d'autres applications.",
-              "solution": "Tests d'acceptation écrits avant le code (scénarios A-01 à A-84), automatisés sur la JVM avec Robolectric quand c'est possible."
+              "solution": "Tests d'acceptation écrits avant le code (scénarios A-01 à A-152), automatisés sur la JVM avec Robolectric quand c'est possible."
             },
             {
               "probleme": "Le job nocturne dépassait la mémoire prévue (pic à 2,3 Go).",
               "solution": "Pic de mémoire mesuré en local, puis job passé à 4 Go ; il reste dans l'offre gratuite de Cloud Run."
             },
             {
-              "probleme": "Gemini est parfois surchargé et refuse la demande.",
-              "solution": "Nouveaux essais automatiques pour que l'édition soit quand même prête au réveil."
+              "probleme": "Gemini est souvent saturé la nuit : la première semaine, son modèle de secours, moins bon, a rédigé 6 éditions sur 7, et une panne de quota a privé une édition d'IA.",
+              "solution": "Comparaison avec Nemotron (NVIDIA, gratuit, sans quota journalier) sur une vraie édition : moins fidèle aux consignes que Gemini Flash, mais meilleur que son secours. Nemotron devient donc le secours de Gemini. Les essais de bout en bout ont fixé ses réglages : sans raisonnement (sinon le journal dépassait le délai deux fois sur trois), réponse reçue au fil de l'eau, 10 minutes au plus par nuit, et chaque relais signalé dans le rapport."
+            },
+            {
+              "probleme": "Des articles mal classés (une attaque au Yémen rangée en « moto », un journal national rangé en « région »).",
+              "solution": "Thème décidé par le contenu, comparé à une description de chaque thème, avec un filtre géographique des communes de la région ; un thème proposé par l'IA n'est accepté que s'il est plausible d'après le contenu."
             },
             {
               "probleme": "Une voix difficile à comprendre : la voix anglaise des mots étrangers coupait la phrase, les pauses tombaient au mauvais endroit et des syllabes étaient avalées (le « wear » de streetwear, « Formula One » incompréhensible, « a the Guardian »).",
@@ -822,7 +830,7 @@
             }
           ],
           "role": "Projet réalisé seule.",
-          "evolutions": "L'application et le serveur fonctionnent chaque jour depuis décembre 2026. La suite : vérifier la fidélité des résumés d'articles payants et la longueur de la radio quand l'IA passe à son modèle de secours, puis continuer scénario après scénario.",
+          "evolutions": "L'application et le serveur fonctionnent chaque jour depuis décembre 2026. La suite : vérifier sur plusieurs nuits la qualité de la radio quand Nemotron prend le relais, analyser un mois complet d'éditions pour régler l'équilibre des thèmes, puis continuer scénario après scénario.",
           "traces": []
         }
       }

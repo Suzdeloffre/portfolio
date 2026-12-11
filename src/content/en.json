@@ -14,12 +14,39 @@
   },
   "about": {
     "title": "About",
-    "intro": "Hello! I am a third-year Computer Science (BUT) student at the IUT of Belfort. I spent 14 months as a software development and IT support apprentice at the Établissement français du sang (EFS, the French blood service) in Besançon, where I developed two internal business tools.\n\nMy path has not been linear: literature, hospitality, then computer science. It taught me to listen to other people's needs and to meet them as well as I can, for example with the laboratory technicians at the Dijon biobank.\n\nI am looking for a 14-week internship starting on 25 January 2027, in France or abroad (Germany or another partner country), followed by a master's degree or an engineering school.\n\nOutside of computing, I enjoy creative activities: crochet, embroidery, cello and Argentine tango. They help me switch off and keep a balance that makes me enjoy computer science even more.",
+    "intro": "Hello! I am a third-year Computer Science (BUT) student at the IUT of Belfort. I spent 14 months as a software development and IT support apprentice at the Établissement français du sang (EFS, the French blood service) in Besançon, where I developed two internal business tools.\n\nMy path has not been linear: literature, hospitality, then computer science. It taught me to listen to other people's needs and to meet them as well as I can, for example with the laboratory technicians at the Dijon biobank.",
+    "internship": "I am looking for a 14-week internship starting on 25 January 2027",
+    "internshipEnd": ", in France or abroad (Germany or another partner country). After that, I plan to continue my studies with a master's degree or at an engineering school.",
+    "introEnd": "Outside of computing, I enjoy creative activities: crochet, embroidery, cello and Argentine tango. They help me switch off and keep a balance that makes me enjoy computer science even more.",
     "watchTitle": "Tech Watch & Research",
+    "watchLinksLabel": "Sources",
     "watchSources": [
-      "Cypress vs Playwright comparison (July 2026) — Playwright chosen for SSO support",
-      "Barcode terminal comparison Zebra TC22 / Honeywell EDA52 (Sept. 2026)",
-      "Nature, Courrier International, CERT-FR, Le Monde Informatique"
+      {
+        "title": "“Cypress or Playwright?”",
+        "detail": "comparison carried out at EFS (July 2026): Playwright was chosen for its single sign-on (SSO) support.",
+        "links": [
+          { "label": "Playwright: authentication", "href": "https://playwright.dev/docs/auth" },
+          { "label": "Cypress: cy.origin()", "href": "https://docs.cypress.io/api/commands/origin" }
+        ]
+      },
+      {
+        "title": "“Zebra TC22 or Honeywell EDA52?”",
+        "detail": "comparison of barcode scanning terminals carried out at EFS (September 2026).",
+        "links": [
+          { "label": "Zebra TC22", "href": "https://www.zebra.com/us/en/products/mobile-computers/handheld/tc2x-series.html" },
+          { "label": "Honeywell EDA52", "href": "https://automation.honeywell.com/us/en/products/productivity-solutions/mobile-computers/handheld-computers/eda52-handheld-computer" }
+        ]
+      },
+      {
+        "title": "Media I follow",
+        "detail": "science, international news, cybersecurity and IT news.",
+        "links": [
+          { "label": "Nature", "href": "https://www.nature.com" },
+          { "label": "Courrier International", "href": "https://www.courrierinternational.com" },
+          { "label": "CERT-FR", "href": "https://cert.cyber.gouv.fr" },
+          { "label": "Le Monde Informatique", "href": "https://www.lemondeinformatique.fr" }
+        ]
+      }
     ],
     "languagesTitle": "Languages",
     "languages": [
@@ -103,7 +130,7 @@
         "year": "2021 – 2022",
         "title": "1st Year Bachelor's in Modern Literature",
         "company": "UFR SLHS, Besançon",
-        "description": "Study of modern French and international literature, critical analysis.",
+        "description": "Study of modern French and world literature; critical analysis of texts.",
         "photo": "exp-lettres"
       }
     ]
@@ -116,36 +143,91 @@
         "label": "Programming Languages",
         "skills": [
           {
-            "name": "JavaScript",
-            "level": "Très bon"
-          },
-          {
-            "name": "PHP",
-            "level": "Bon"
-          },
-          {
-            "name": "Java",
-            "level": "Bon"
-          },
-          {
             "name": "Python",
-            "level": "Bon"
+            "level": "Maîtrisé",
+            "projects": [
+              "plazatango-billetterie",
+              "the-suzette-time"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "JavaScript",
+            "level": "Maîtrisé",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": "PowerShell",
-            "level": "Maîtrisé"
+            "level": "Maîtrisé",
+            "projects": [
+              "verifetiquette"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "SQL",
+            "level": "Maîtrisé",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": "BUT coursework"
           },
           {
             "name": "HTML / CSS",
-            "level": "Bon"
+            "level": "Maîtrisé",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": "This portfolio"
+          },
+          {
+            "name": "PHP",
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "Java",
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "BUT coursework"
           },
           {
             "name": "Kotlin",
-            "level": "Moyen"
+            "level": "Bon",
+            "projects": [
+              "retrofutur",
+              "farkle",
+              "the-suzette-time"
+            ],
+            "usedIn": ""
           },
           {
-            "name": "C / C# / C++ / Swift",
-            "level": "Novice"
+            "name": "Dart",
+            "level": "Notions",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "TypeScript",
+            "level": "Notions",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "C / C#",
+            "level": "Notions",
+            "projects": [],
+            "usedIn": "BUT coursework"
           }
         ]
       },
@@ -155,27 +237,49 @@
         "skills": [
           {
             "name": "Vue.js / Vite",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "This portfolio"
           },
           {
             "name": "Node.js / Axios",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Bootstrap",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": ".NET WinForms",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "verifetiquette"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Playwright",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Flutter",
-            "level": "Novice"
+            "level": "Notions",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
           }
         ]
       },
@@ -185,19 +289,29 @@
         "skills": [
           {
             "name": "Oracle",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": "MySQL / MariaDB",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "BUT coursework"
           },
           {
             "name": "PostgreSQL",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "BUT coursework"
           },
           {
             "name": "SQLite / MongoDB",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "BUT coursework"
           }
         ]
       },
@@ -207,37 +321,56 @@
         "skills": [
           {
             "name": "VS Code / IntelliJ / PyCharm / DataGrip",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "Every day, in all my projects"
           },
           {
             "name": "Git / GitHub",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "retrofutur",
+              "farkle",
+              "the-suzette-time"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Linux (Debian) / Windows",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "IT support at EFS"
           },
           {
             "name": "Jenkins / Gradle / Maven",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [
+              "retrofutur",
+              "the-suzette-time"
+            ],
+            "usedIn": "BUT coursework"
           },
           {
             "name": "Figma / Unity",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "BUT coursework"
           }
         ]
       }
     ],
     "levels": {
-      "Novice": "Beginner",
+      "Notions": "Basics",
       "Moyen": "Intermediate",
       "Bon": "Good",
-      "Très bon": "Very good",
       "Maîtrisé": "Proficient"
     },
     "voyage": "Journey to",
     "colSkill": "Skill",
-    "colLevel": "Level"
+    "colLevel": "Level",
+    "colUsedIn": "Used in",
+    "openProject": "Open the {name} project",
+    "hint": "Click a project name to see how the skill was used in it."
   },
   "projects": {
     "title": "Projects",
@@ -769,7 +902,7 @@
         "summary": "Steampunk-style Android app with two daily appointments: a spoken wake-up (weather, calendar, tasks, horoscope), then at 10 a.m. a letter that opens on a 10-article newspaper and a period radio show of about ten minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three ToDoToday tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a front page of 10 articles chosen from 188 RSS feeds across 23 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
+          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three ToDoToday tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 188 RSS feeds across 23 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
           "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
           "objectifs": [
             "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
@@ -835,11 +968,7 @@
         }
       }
     ],
-    "prev": "Prev",
-    "next": "Next",
-    "prevAria": "Previous project",
-    "nextAria": "Next project",
-    "selectAria": "Project selection",
+    "toc": "Contents",
     "postcard": "Post Card",
     "sections": {
       "resume": "In short",
@@ -867,7 +996,6 @@
       "name": "Last name",
       "firstname": "First name",
       "email": "Email",
-      "phone": "Phone (optional)",
       "message": "Message"
     },
     "consent": "I agree to have my personal data stored to be contacted, for a maximum of 1 year.",
@@ -882,12 +1010,6 @@
         "label": "Email",
         "value": "sc.deloffre@gmail.com",
         "icon": "email"
-      },
-      {
-        "id": "phone",
-        "label": "Phone",
-        "value": "07 60 37 55 76",
-        "icon": "phone"
       },
       {
         "id": "github",
@@ -923,7 +1045,7 @@
     "privacy": "Privacy policy",
     "backToTop": "Back to top",
     "legalText": "Site publisher: Suzanne Deloffre — BUT 3 Computer Science portfolio (IUT Nord Franche-Comté). Hosting: GitHub Pages (GitHub, Inc.).",
-    "privacyText": "The data entered in the contact form (last name, first name, email, phone, message) is sent through the Formspree service, which forwards it to me by email. It is only used to reply to you and is kept for 1 year at most. In accordance with the GDPR, you can ask by email to access or delete your data."
+    "privacyText": "The data entered in the contact form (last name, first name, email, message) is sent through the Formspree service, which forwards it to me by email. It is only used to reply to you and is kept for 1 year at most. In accordance with the GDPR, you can ask by email to access or delete your data."
   },
   "a11y": {
     "menuToggle": "Open or close the menu",

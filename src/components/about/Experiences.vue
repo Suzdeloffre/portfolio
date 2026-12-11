@@ -102,17 +102,9 @@ const tilts = ['-5deg', '3deg', '-1deg', '4deg', '-4deg']
   border: 1px solid rgb(var(--c-ink-rgb) / 0.22);
   box-shadow: var(--shadow-card);
   transform: rotate(var(--tilt, 0deg));
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-}
-
-@media (hover: hover) {
-  .exp-polaroid:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: var(--shadow-hover);
-  }
 }
 
 .clothespin-img {

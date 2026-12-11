@@ -286,3 +286,11 @@ a:hover {
   box-shadow: 0 0 8px 5px rgb(var(--c-linen-rgb) / 0.85);
   border-radius: 999px;
 }
+
+/* Everything clickable shows the hand cursor (only clickable things react to the mouse) */
+button:not(:disabled),
+a[href],
+label[for],
+input[type="radio"] {
+  cursor: pointer;
+}

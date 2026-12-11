@@ -1,69 +1,53 @@
 <template>
-  <!-- Project postcard rebuilt in HTML/CSS (inspired by carte-postale-projet.svg),
-       so it stays sharp at any size and text never overlaps the "Post Card" lettering -->
+  <!-- Compact project postcard (inspired by carte-postale-projet.svg).
+       The whole card is clickable: the "Read more" button stretches over it
+       (::after), so hover feedback only ever appears on something that acts. -->
   <article class="project-postcard">
-    <!-- Header band: the "Post Card" lettering has its own row -->
     <header class="postcard-header" aria-hidden="true">
-      <span class="postcard-caption">{{ t('projects.cardLeft') }}</span>
       <span class="postcard-lettering">{{ t('projects.postcard') }}</span>
-      <span class="postcard-caption caption-right">{{ t('projects.cardRight') }}</span>
+      <img
+        :src="$asset(`/img/${project.stamp || 'timbre'}.webp`)"
+        alt=""
+        width="120"
+        height="150"
+        loading="lazy"
+        class="stamp-img"
+      />
     </header>
 
-    <div class="postcard-body">
-      <!-- Left: message side (preview + summary) -->
-      <div class="postcard-message">
-        <div class="project-img-box">
-          <img
-            v-if="project.image && !imageBroken"
-            :src="$asset(project.image)"
-            :alt="project.title"
-            loading="lazy"
-            class="project-img"
-            @error="imageBroken = true"
-          />
-          <div v-else class="img-placeholder project-img-placeholder" aria-hidden="true">
-            <span class="placeholder-initial">{{ displayTitle.charAt(0) }}</span>
-          </div>
-        </div>
-
-        <p class="project-summary">{{ project.summary }}</p>
-      </div>
-
-      <!-- Vertical divider like a real postcard -->
-      <div class="postcard-divider" aria-hidden="true"></div>
-
-      <!-- Right: address side (stamp, title, dates, tech, button) -->
-      <div class="postcard-address">
-        <div class="stamp-slot">
-          <img
-            :src="$asset(`/img/${project.stamp || 'timbre'}.webp`)"
-            alt=""
-            width="120"
-            height="150"
-            loading="lazy"
-            aria-hidden="true"
-            class="stamp-img"
-          />
-        </div>
-
-        <span class="project-dates">{{ project.dates }}</span>
-        <h3 class="project-title" :title="project.title">{{ displayTitle }}</h3>
-
-        <ul class="tech-list" aria-label="Technologies">
-          <li v-for="tech in project.tech" :key="tech" class="tech-pill">
-            {{ tech }}
-          </li>
-        </ul>
-
-        <button
-          type="button"
-          class="btn btn-brick read-more-btn"
-          @click="$emit('open', project, $event.currentTarget)"
-        >
-          {{ t('projects.readMore') }}
-        </button>
+    <div class="project-img-box">
+      <img
+        v-if="project.image && !imageBroken"
+        :src="$asset(project.image)"
+        alt=""
+        loading="lazy"
+        class="project-img"
+        @error="imageBroken = true"
+      />
+      <div v-else class="img-placeholder project-img-placeholder" aria-hidden="true">
+        <span class="placeholder-initial">{{ displayTitle.charAt(0) }}</span>
       </div>
     </div>
+
+    <span class="project-dates">{{ project.dates }}</span>
+    <h3 :id="titleId" class="project-title" :title="project.title">{{ displayTitle }}</h3>
+
+    <p class="project-summary">{{ project.summary }}</p>
+
+    <ul class="tech-list" :aria-label="t('projects.tech')">
+      <li v-for="tech in project.tech" :key="tech" class="tech-pill">
+        {{ tech }}
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      class="btn btn-brick read-more-btn"
+      :aria-describedby="titleId"
+      @click="$emit('open', project, $event.currentTarget)"
+    >
+      {{ t('projects.readMore') }}
+    </button>
   </article>
 </template>
 
@@ -84,6 +68,7 @@ const { t } = useI18n()
 
 // Short title on the card; full title stays in the modal
 const displayTitle = computed(() => props.project.shortTitle || props.project.title)
+const titleId = computed(() => `card-title-${props.project.id}`)
 
 const imageBroken = ref(false)
 watch(() => props.project, () => { imageBroken.value = false })
@@ -95,74 +80,66 @@ watch(() => props.project, () => { imageBroken.value = false })
   --card-blue: var(--c-slate);
 
   position: relative;
-  width: 100%;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1rem 1.15rem 1.25rem;
   background:
     radial-gradient(ellipse at 85% 95%, rgb(var(--c-bronze-rgb) / 0.1), transparent 45%),
     radial-gradient(ellipse at 5% 0%, rgb(var(--c-bronze-rgb) / 0.07), transparent 40%),
     var(--card-paper);
   border: 1px solid rgb(var(--c-bronze-rgb) / 0.25);
   border-radius: 4px;
-  box-shadow: 4px 8px 20px rgb(var(--c-ink-rgb) / 0.25);
+  box-shadow: 3px 6px 14px rgb(var(--c-ink-rgb) / 0.22);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-/* Header row with the blue "Post Card" lettering */
+/* The card moves only because it is clickable as a whole (stretched button) */
+.project-postcard:hover {
+  transform: translateY(-4px);
+  box-shadow: 5px 12px 24px rgb(var(--c-ink-rgb) / 0.3);
+}
+
+/* Visible focus on the whole card when its button is focused with the keyboard */
+.project-postcard:has(.read-more-btn:focus-visible) {
+  outline: 3px solid var(--color-brick);
+  outline-offset: 4px;
+}
+
 .postcard-header {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: 1rem;
-  padding-bottom: 0.6rem;
-  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.4rem;
   border-bottom: 1px solid rgb(var(--c-slate-rgb) / 0.45);
 }
 
 .postcard-lettering {
   font-family: var(--font-title);
   font-style: italic;
-  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--card-blue);
   text-shadow: 1px 1px 0 rgb(var(--c-cream-rgb) / 0.6);
+  align-self: flex-end;
 }
 
-.postcard-caption {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--card-blue);
-}
-
-.caption-right {
-  text-align: right;
-}
-
-.postcard-body {
-  display: grid;
-  grid-template-columns: 1fr 2px 1fr;
-  gap: 1.75rem;
-}
-
-.postcard-divider {
-  background: rgb(var(--c-slate-rgb) / 0.5);
-  border-radius: 1px;
-}
-
-.postcard-message {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+/* Static decoration (never animated: it is not clickable on its own) */
+.stamp-img {
+  width: 58px;
+  height: auto;
+  transform: rotate(3deg);
+  filter: drop-shadow(1px 2px 4px rgb(var(--c-ink-rgb) / 0.25));
 }
 
 .project-img-box {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border: 6px solid var(--c-cream);
-  box-shadow: 0 2px 8px rgb(var(--c-ink-rgb) / 0.2);
-  transform: rotate(-1deg);
+  aspect-ratio: 16 / 10;
+  border: 5px solid var(--c-cream);
+  box-shadow: 0 2px 6px rgb(var(--c-ink-rgb) / 0.2);
   background: var(--c-cream);
 }
 
@@ -178,39 +155,14 @@ watch(() => props.project, () => { imageBroken.value = false })
 
 .placeholder-initial {
   font-family: var(--font-title);
-  font-size: 4rem;
+  font-size: 3rem;
   color: var(--color-coffee);
   opacity: 0.55;
 }
 
-.project-summary {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--color-ink);
-}
-
-.postcard-address {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* Stamp: large, on its own line at the top right, never covering text */
-.stamp-slot {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.stamp-img {
-  width: 120px;
-  height: auto;
-  transform: rotate(3deg);
-  filter: drop-shadow(2px 3px 6px rgb(var(--c-ink-rgb) / 0.25));
-}
-
 .project-dates {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--color-brick);
   font-weight: 600;
 }
@@ -219,7 +171,7 @@ watch(() => props.project, () => { imageBroken.value = false })
 .project-title {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: 1.35rem;
   color: var(--color-navy);
   line-height: 1.15;
   padding-bottom: 0.3rem;
@@ -227,19 +179,25 @@ watch(() => props.project, () => { imageBroken.value = false })
   overflow-wrap: anywhere;
 }
 
+.project-summary {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
 .tech-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.3rem;
   list-style: none;
 }
 
 .tech-pill {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   background: rgb(var(--c-cream-rgb) / 0.9);
   border: 1px solid var(--color-coffee);
-  padding: 0.12rem 0.5rem;
+  padding: 0.1rem 0.45rem;
   border-radius: 3px;
 }
 
@@ -248,35 +206,27 @@ watch(() => props.project, () => { imageBroken.value = false })
   margin-top: auto;
 }
 
-@media (max-width: 780px) {
-  .project-postcard {
-    padding: 1.25rem;
+/* Stretch the button's click area over the whole card */
+.read-more-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+}
+
+/* A transform on the button would shrink the stretched area: the card moves instead */
+.read-more-btn:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-postcard,
+  .read-more-btn {
+    transition: none;
   }
 
-  .postcard-header {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .postcard-caption {
-    display: none;
-  }
-
-  .postcard-body {
-    grid-template-columns: 1fr;
-  }
-
-  .postcard-divider {
-    display: none;
-  }
-
-  /* On phones the address side (title) comes first */
-  .postcard-address {
-    order: -1;
-  }
-
-  .stamp-img {
-    width: 84px;
+  .project-postcard:hover {
+    transform: none;
   }
 }
 </style>

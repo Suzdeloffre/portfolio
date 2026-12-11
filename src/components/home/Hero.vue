@@ -79,13 +79,6 @@ const { t } = useI18n()
   max-width: 615px;
   flex-shrink: 0;
   transform: rotate(-2.5deg);
-  transition: transform var(--transition-med);
-}
-
-@media (hover: hover) {
-  .hero-portfolio-card:hover {
-    transform: rotate(-0.5deg) translateY(-4px);
-  }
 }
 
 .hero-postcard-img {

@@ -67,8 +67,8 @@
             </span>
           </div>
 
-          <!-- Email -->
-          <div class="field-group">
+          <!-- Email (full width) -->
+          <div class="field-group field-wide">
             <label for="contact-email" class="field-label">
               {{ t('contact.fields.email') }} *
             </label>
@@ -84,19 +84,6 @@
             <span v-if="errors.email" id="err-email" class="field-error" role="alert">
               {{ errors.email }}
             </span>
-          </div>
-
-          <!-- Phone -->
-          <div class="field-group">
-            <label for="contact-phone" class="field-label">
-              {{ t('contact.fields.phone') }}
-            </label>
-            <input
-              id="contact-phone"
-              v-model.trim="form.phone"
-              type="tel"
-              class="dotted-input"
-            />
           </div>
         </div>
 
@@ -181,7 +168,6 @@ const form = reactive({
   name: '',
   firstname: '',
   email: '',
-  phone: '',
   message: '',
   consent: '',
   honeypot: ''
@@ -228,7 +214,6 @@ async function handleSubmit() {
         nom: form.name,
         prenom: form.firstname,
         email: form.email, // Formspree uses this field as the reply-to address
-        telephone: form.phone || '-',
         message: form.message,
         consentement: 'oui',
         langue: locale.value,
@@ -240,7 +225,7 @@ async function handleSubmit() {
 
     statusType.value = 'success'
     statusMessage.value = t('contact.successMsg')
-    Object.assign(form, { name: '', firstname: '', email: '', phone: '', message: '', consent: '' })
+    Object.assign(form, { name: '', firstname: '', email: '', message: '', consent: '' })
   } catch {
     // Network error or refusal by Formspree: the message was NOT sent, say so
     statusType.value = 'error'
@@ -338,6 +323,10 @@ async function handleSubmit() {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
 }
 
 .field-group {

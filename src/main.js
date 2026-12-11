@@ -24,7 +24,7 @@ document.documentElement.lang = savedLang
 
 const app = createApp(App)
 
-// Prefixes a public file path with the site base (/portfolio-BUT3/ on GitHub Pages),
+// Prefixes a public file path with the site base (/portfolio/ on GitHub Pages),
 // e.g. $asset('/img/timbre.webp'). External links and empty paths are left as they are.
 app.config.globalProperties.$asset = (path) =>
   !path || /^(https?:|data:|mailto:|tel:)/.test(path)

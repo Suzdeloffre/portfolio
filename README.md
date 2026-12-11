@@ -1,6 +1,6 @@
 # Portfolio — Suzanne Deloffre (BUT 3 Informatique)
 
-**Site en ligne : https://suzdeloffre.github.io/portfolio-BUT3/**
+**Site en ligne : https://suzdeloffre.github.io/portfolio/**
 
 Portfolio one-page au thème **cartes postales vintage / voyage / café**, développé avec **Vite + Vue 3 + Tailwind CSS**, bilingue **FR / EN**.
 
@@ -15,14 +15,14 @@ npm run dev
 
 - `npm run dev` : serveur de développement
 - `npm run build` : build statique dans `dist/`
-- `npm run preview` : prévisualise le build (adresse `/portfolio-BUT3/`)
+- `npm run preview` : prévisualise le build (adresse `/portfolio/`)
 - `npm run check-i18n` : vérifie que `fr.json` et `en.json` ont exactement les mêmes clés
 - `npm run sync-projects` : recopie `projects.md` dans `src/content/fr.json` (la version anglaise se met à jour dans `en.json`)
 
 ## Mise en ligne
 
 Chaque push sur `main` lance `.github/workflows/deploy.yml`, qui vérifie les traductions, construit le site et le publie sur GitHub Pages.
-Les chemins des fichiers publics passent par `$asset()` (défini dans `src/main.js`) pour fonctionner sous `/portfolio-BUT3/`.
+Les chemins des fichiers publics passent par `$asset()` (défini dans `src/main.js`) pour fonctionner sous `/portfolio/`.
 
 ## Structure
 
@@ -36,4 +36,9 @@ Les chemins des fichiers publics passent par `$asset()` (défini dans `src/main.
 ## Projets présentés
 
 VerifEtiquette et le module de stock DEDALE (alternance à l'EFS, code interne non publiable), l'analyse de la billetterie PlazaTango, Retrofutur et Farkle (projets personnels).
-Les dépôts des projets personnels seront reliés depuis le portfolio dès que leur code y sera publié.
+Dépôts des projets personnels :
+
+- [The Suzette Time](https://github.com/Suzdeloffre/TheSuzetteTime)
+- [Farkle](https://github.com/Suzdeloffre/Farkle) (jouable sur https://farkle-jeu.web.app)
+- [Retrofutur](https://github.com/Suzdeloffre/Retrofutur)
+- [PlazaTango, billetterie](https://github.com/Suzdeloffre/PlazaTango-billetterie)

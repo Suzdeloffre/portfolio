@@ -453,7 +453,7 @@ Application Android au style steampunk, en deux rendez-vous : un réveil parlé 
 
 ### resume
 
-Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une une de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
+Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
 
 ### contexte
 

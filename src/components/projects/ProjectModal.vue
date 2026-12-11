@@ -9,6 +9,7 @@
       @keydown="trapFocus"
     >
       <div
+        ref="dialogEl"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="`modal-title-${project.id}`"
@@ -42,25 +43,53 @@
           </button>
         </header>
 
+        <!-- Table of contents: jumps to each section inside the modal -->
+        <nav
+          v-if="tocItems.length > 1"
+          ref="tocEl"
+          class="modal-toc"
+          :aria-labelledby="`toc-label-${project.id}`"
+        >
+          <span :id="`toc-label-${project.id}`" class="toc-label">{{ t('projects.toc') }}</span>
+          <ul class="toc-list">
+            <li v-for="item in tocItems" :key="item.key">
+              <a
+                :href="`#${sectionId(item.key)}`"
+                class="toc-link"
+                @click.prevent="scrollToSection(item.key)"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          </ul>
+        </nav>
+
         <div class="modal-body">
           <!-- Tech tags -->
-          <div v-if="project.tech?.length" class="modal-block">
-            <h3 class="block-label">{{ t('projects.tech') }}</h3>
+          <section
+            v-if="project.tech?.length"
+            :id="sectionId('tech')"
+            class="modal-block"
+            :aria-labelledby="headingId('tech')"
+          >
+            <h3 :id="headingId('tech')" class="block-label" tabindex="-1">{{ t('projects.tech') }}</h3>
             <ul class="tech-list">
               <li v-for="tech in project.tech" :key="tech" class="tech-pill">
                 {{ tech }}
               </li>
             </ul>
-          </div>
+          </section>
 
           <!-- Sections, in the order of projects.md. Empty sections are hidden. -->
-          <div
+          <section
             v-for="section in sections"
+            :id="sectionId(section.key)"
             :key="section.key"
             class="modal-block"
             :class="{ wide: section.wide }"
+            :aria-labelledby="headingId(section.key)"
           >
-            <h3 class="block-label">{{ section.label }}</h3>
+            <h3 :id="headingId(section.key)" class="block-label" tabindex="-1">{{ section.label }}</h3>
 
             <p v-if="section.type === 'text'" class="block-text">{{ section.value }}</p>
 
@@ -78,11 +107,16 @@
                 <dd v-if="d.solution"><strong>{{ t('projects.solutionLabel') }} :</strong> {{ d.solution }}</dd>
               </div>
             </dl>
-          </div>
+          </section>
 
           <!-- Traces: real image when the file exists, otherwise a labelled placeholder -->
-          <div v-if="traces.length" class="modal-block wide">
-            <h3 class="block-label">{{ t('projects.sections.traces') }}</h3>
+          <section
+            v-if="traces.length"
+            :id="sectionId('traces')"
+            class="modal-block wide"
+            :aria-labelledby="headingId('traces')"
+          >
+            <h3 :id="headingId('traces')" class="block-label" tabindex="-1">{{ t('projects.sections.traces') }}</h3>
             <div class="traces-gallery">
               <figure v-for="(trace, i) in traces" :key="i" class="trace-card">
                 <!-- Click to see the image full size (code and diagrams are unreadable as thumbnails) -->
@@ -105,7 +139,7 @@
                 <figcaption class="trace-caption">{{ trace.label || trace.alt }}</figcaption>
               </figure>
             </div>
-          </div>
+          </section>
         </div>
       </div>
 
@@ -139,6 +173,7 @@
 <script setup>
 import { computed, reactive, ref, watch, nextTick, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useReducedMotion } from '@/composables/useReducedMotion'
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
@@ -184,6 +219,41 @@ const sections = computed(() => {
 })
 
 const traces = computed(() => props.project?.details?.traces || [])
+
+// Table of contents: every section actually shown, in display order
+const tocItems = computed(() => {
+  const p = props.project
+  if (!p) return []
+  const items = []
+  if (p.tech?.length) items.push({ key: 'tech', label: t('projects.tech') })
+  sections.value.forEach((sec) => items.push({ key: sec.key, label: sec.label }))
+  if (traces.value.length) items.push({ key: 'traces', label: t('projects.sections.traces') })
+  return items
+})
+
+const sectionId = (key) => `project-${props.project?.id}-${key}`
+const headingId = (key) => `${sectionId(key)}-title`
+
+const dialogEl = ref(null)
+const tocEl = ref(null)
+const { prefersReduced } = useReducedMotion()
+
+// Scrolls the modal (not the page) to a section, below the sticky contents bar,
+// then moves keyboard focus to its heading.
+function scrollToSection(key) {
+  const dialog = dialogEl.value
+  const target = document.getElementById(sectionId(key))
+  if (!dialog || !target) return
+  const tocHeight = tocEl.value ? tocEl.value.offsetHeight : 0
+  const top =
+    dialog.scrollTop +
+    target.getBoundingClientRect().top -
+    dialog.getBoundingClientRect().top -
+    tocHeight -
+    12
+  dialog.scrollTo({ top: Math.max(0, top), behavior: prefersReduced.value ? 'auto' : 'smooth' })
+  document.getElementById(headingId(key))?.focus({ preventScroll: true })
+}
 
 // Indexes of traces whose image file is missing
 const brokenTraces = reactive(new Set())
@@ -302,9 +372,76 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
-.close-btn:hover {
+.close-btn:hover,
+.close-btn:focus-visible {
   background: var(--color-brick);
   color: var(--c-cream);
+}
+
+/* Sticky table of contents, always reachable while reading */
+.modal-toc {
+  position: sticky;
+  top: -2rem; /* the dialog's top padding: sticks flush to its top edge */
+  z-index: 5;
+  margin: -0.5rem -2rem 1.25rem;
+  padding: 0.75rem 2rem;
+  background: var(--color-parchment);
+  border-bottom: 1px solid rgb(var(--c-bronze-rgb) / 0.35);
+  box-shadow: 0 6px 8px -6px rgb(var(--c-ink-rgb) / 0.25);
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.toc-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-brick);
+  flex-shrink: 0;
+}
+
+.toc-list {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgb(var(--c-bronze-rgb) / 0.35);
+  border-radius: 3px;
+  background: rgb(var(--c-linen-rgb) / 0.5);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.toc-link:hover,
+.toc-link:focus-visible {
+  background: var(--color-navy);
+  color: var(--c-cream);
+}
+
+.toc-link:focus-visible {
+  outline: 3px solid var(--color-brick);
+  outline-offset: 2px;
+}
+
+/* Headings receive focus after a jump: no ring for that programmatic focus */
+.block-label:focus {
+  outline: none;
 }
 
 .modal-body {
@@ -409,7 +546,8 @@ onUnmounted(() => {
   transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
-.trace-zoom-btn:hover {
+.trace-zoom-btn:hover,
+.trace-zoom-btn:focus-visible {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card);
 }
@@ -474,9 +612,37 @@ onUnmounted(() => {
   line-height: 1.35;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .trace-zoom-btn,
+  .toc-link {
+    transition: none;
+  }
+
+  .trace-zoom-btn:hover,
+  .trace-zoom-btn:focus-visible {
+    transform: none;
+  }
+}
+
 @media (max-width: 640px) {
   .modal-backdrop {
     padding: 0;
+  }
+
+  /* One scrollable row on phones so the bar stays small */
+  .modal-toc {
+    top: -1.25rem;
+    margin: -0.25rem -1.25rem 1rem;
+    padding: 0.6rem 1.25rem;
+  }
+
+  .toc-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .toc-link {
+    white-space: nowrap;
   }
 
   .modal-body {

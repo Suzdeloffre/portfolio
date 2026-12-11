@@ -1,7 +1,8 @@
 <template>
   <section id="skills" class="skills-section">
     <div class="skills-container">
-      <h2 class="section-title text-center mb-10">{{ t('skills.title') }}</h2>
+      <h2 class="section-title text-center mb-4">{{ t('skills.title') }}</h2>
+      <p class="skills-hint text-center mb-10">{{ t('skills.hint') }}</p>
 
       <div class="tickets-list">
         <!-- Each category is a train ticket rebuilt in CSS (so it can grow without being stretched) -->
@@ -24,6 +25,7 @@
               <thead>
                 <tr>
                   <th scope="col">{{ t('skills.colSkill') }}</th>
+                  <th scope="col">{{ t('skills.colUsedIn') }}</th>
                   <th scope="col" class="col-level">{{ t('skills.colLevel') }}</th>
                 </tr>
               </thead>
@@ -34,6 +36,22 @@
                   class="skill-row"
                 >
                   <td class="skill-name">{{ skill.name }}</td>
+                  <td class="skill-used">
+                    <!-- Each project is a real button that opens its project window -->
+                    <ul v-if="skillProjects(skill).length" class="project-chips">
+                      <li v-for="proj in skillProjects(skill)" :key="proj.id">
+                        <button
+                          type="button"
+                          class="project-chip"
+                          :aria-label="t('skills.openProject', { name: proj.shortTitle || proj.title })"
+                          @click="openProject(proj, $event.currentTarget)"
+                        >
+                          {{ proj.shortTitle || proj.title }}
+                        </button>
+                      </li>
+                    </ul>
+                    <span v-if="skill.usedIn" class="used-in-text">{{ skill.usedIn }}</span>
+                  </td>
                   <td class="skill-level-cell">
                     <span
                       class="skill-level"
@@ -49,16 +67,44 @@
         </article>
       </div>
     </div>
+
+    <!-- Same project window as in the Projects section -->
+    <ProjectModal
+      :is-open="isOpen"
+      :project="selectedProject"
+      :trap-focus="trapFocus"
+      @close="closeModal"
+    />
   </section>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useModal } from '@/composables/useModal'
+import ProjectModal from '@/components/projects/ProjectModal.vue'
 
 const { t, tm } = useI18n()
 const categories = computed(() => tm('skills.categories'))
 const levels = computed(() => tm('skills.levels'))
+
+// Projects by id, to turn each skill's "projects" list into clickable chips
+const projectsById = computed(() => {
+  const items = tm('projects.items') || []
+  return Object.fromEntries(items.map((p) => [p.id, p]))
+})
+
+function skillProjects(skill) {
+  return (skill.projects || []).map((id) => projectsById.value[id]).filter(Boolean)
+}
+
+const { isOpen, openModal, closeModal, trapFocus } = useModal()
+const selectedProject = ref(null)
+
+function openProject(project, trigger) {
+  selectedProject.value = project
+  openModal(trigger)
+}
 
 function levelClass(level) {
   const normalized = level
@@ -262,6 +308,58 @@ function levelClass(level) {
   border-right: 1px solid var(--ticket-green-light);
 }
 
+.skill-used {
+  padding: 0.35rem 0.75rem;
+  border-right: 1px solid var(--ticket-green-light);
+  font-size: 0.85rem;
+}
+
+.project-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin-right: 0.4rem;
+}
+
+/* Clickable: clear hover + focus, pointer cursor */
+.project-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  background: var(--c-cream);
+  border: 1px solid var(--color-navy);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  min-height: 28px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.project-chip:hover {
+  color: var(--c-cream);
+  background: var(--color-navy);
+}
+
+.project-chip:focus-visible {
+  outline: 3px solid var(--color-brick);
+  outline-offset: 2px;
+}
+
+.used-in-text {
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+.skills-hint {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-coffee);
+}
+
 .skill-level-cell {
   padding: 0.45rem 0.75rem;
   text-align: right;
@@ -296,6 +394,8 @@ function levelClass(level) {
   background: var(--c-cream); /* 6.9:1 */
 }
 
+.level-notions,
+.level-basics,
 .level-novice {
   color: var(--color-brick);
   background: var(--c-cream); /* 4.6:1 */

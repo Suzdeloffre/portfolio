@@ -35,11 +35,8 @@
       </ul>
     </nav>
 
-    <!-- The lace itself IS the sticky dropdown handle (no gap with nav-drawer) -->
-    <div
-      class="lace-handle"
-      @click="toggleMenu"
-    >
+    <!-- Lace strip under the drawer; only the medallion button toggles the menu -->
+    <div class="lace-handle">
       <div class="lace-repeat" aria-hidden="true"></div>
 
       <!-- Hanging medallion on the right side with Suzanne's face inside -->
@@ -49,7 +46,7 @@
         :aria-expanded="isExpanded"
         aria-controls="main-nav"
         :aria-label="t('a11y.menuToggle')"
-        @click.stop="toggleMenu"
+        @click="toggleMenu"
         @keydown.escape="closeMenu"
       >
         <div class="medallion-composite" :class="{ small: isScrolled }">
@@ -216,7 +213,6 @@ function closeMenu() {
   position: relative;
   height: 64px;
   margin-top: -1px;
-  cursor: pointer;
 }
 
 .lace-repeat {

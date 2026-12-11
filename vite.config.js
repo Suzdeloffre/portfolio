@@ -4,8 +4,8 @@ import { fileURLToPath, URL } from 'node:url'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // GitHub Pages address: https://suzdeloffre.github.io/portfolio-BUT3/
-  base: '/portfolio-BUT3/',
+  // GitHub Pages address: https://suzdeloffre.github.io/portfolio/
+  base: '/portfolio/',
   plugins: [vue()],
   resolve: {
     alias: {

@@ -1,5 +1,5 @@
 # Builds the site and publishes it on GitHub Pages at every push on main
-# Address: https://suzdeloffre.github.io/portfolio-BUT3/
+# Address: https://suzdeloffre.github.io/portfolio/
 name: Deploy to GitHub Pages
 
 on:

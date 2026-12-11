@@ -14,12 +14,39 @@
   },
   "about": {
     "title": "À propos",
-    "intro": "Bonjour ! Je suis étudiante en troisième année de BUT Informatique à l'IUT de Belfort. J'ai fait 14 mois d'alternance en développement et support informatique à l'Établissement français du sang (EFS) de Besançon, où j'ai développé deux outils métiers.\n\nMon parcours n'a pas été linéaire : lettres modernes, hôtellerie, puis informatique. Il m'a appris à écouter les besoins des autres et à y répondre le mieux possible, par exemple avec les techniciens de laboratoire de la biothèque de Dijon.\n\nJe cherche un stage de 14 semaines à partir du 25 janvier 2027, en France ou à l'étranger (Allemagne ou autre pays partenaire), puis une poursuite d'études en master ou en école d'ingénieur.\n\nEn dehors de l'informatique, j'aime les activités créatives : crochet, broderie, violoncelle, tango argentin. Elles me permettent de me déconnecter et de garder un équilibre qui me fait aimer l'informatique encore davantage.",
+    "intro": "Bonjour ! Je suis étudiante en troisième année de BUT Informatique à l'IUT de Belfort. J'ai fait 14 mois d'alternance en développement et support informatique à l'Établissement français du sang (EFS) de Besançon, où j'ai développé deux outils métiers.\n\nMon parcours n'a pas été linéaire : lettres modernes, hôtellerie, puis informatique. Il m'a appris à écouter les besoins des autres et à y répondre le mieux possible, par exemple avec les techniciens de laboratoire de la biothèque de Dijon.",
+    "internship": "Je cherche un stage de 14 semaines à partir du 25 janvier 2027",
+    "internshipEnd": ", en France ou à l'étranger (Allemagne ou un autre pays partenaire). Je souhaite ensuite poursuivre mes études en master ou en école d'ingénieurs.",
+    "introEnd": "En dehors de l'informatique, j'aime les activités créatives : crochet, broderie, violoncelle, tango argentin. Elles me permettent de me déconnecter et de garder un équilibre qui me fait aimer l'informatique encore davantage.",
     "watchTitle": "Veille & recherches techniques",
+    "watchLinksLabel": "Sources",
     "watchSources": [
-      "Comparatif Cypress / Playwright (juillet 2026) — choix de Playwright pour la gestion du SSO",
-      "Comparatif terminaux de scan Zebra TC22 / Honeywell EDA52 (septembre 2026)",
-      "Nature, Courrier International, CERT-FR, Le Monde Informatique"
+      {
+        "title": "« Cypress ou Playwright ? »",
+        "detail": "comparatif réalisé à l'EFS (juillet 2026) : Playwright a été retenu pour sa gestion de l'authentification unique (SSO).",
+        "links": [
+          { "label": "Playwright : authentification", "href": "https://playwright.dev/docs/auth" },
+          { "label": "Cypress : cy.origin()", "href": "https://docs.cypress.io/api/commands/origin" }
+        ]
+      },
+      {
+        "title": "« Zebra TC22 ou Honeywell EDA52 ? »",
+        "detail": "comparatif de terminaux de scan réalisé à l'EFS (septembre 2026).",
+        "links": [
+          { "label": "Zebra TC22", "href": "https://www.zebra.com/fr/fr/products/mobile-computers/handheld/tc2x-series.html" },
+          { "label": "Honeywell EDA52", "href": "https://automation.honeywell.com/us/en/products/productivity-solutions/mobile-computers/handheld-computers/eda52-handheld-computer" }
+        ]
+      },
+      {
+        "title": "Médias suivis",
+        "detail": "sciences, actualité internationale, cybersécurité et actualité informatique.",
+        "links": [
+          { "label": "Nature", "href": "https://www.nature.com" },
+          { "label": "Courrier International", "href": "https://www.courrierinternational.com" },
+          { "label": "CERT-FR", "href": "https://cert.cyber.gouv.fr" },
+          { "label": "Le Monde Informatique", "href": "https://www.lemondeinformatique.fr" }
+        ]
+      }
     ],
     "languagesTitle": "Langues",
     "languages": [
@@ -87,7 +114,7 @@
         "year": "Oct. 2023 – août 2024",
         "title": "Adjointe administrative",
         "company": "CIO de Besançon",
-        "description": "Modernisation de l'interface d'orientation numérique du public ; veille documentaire hebdomadaire ; accueil et rendez-vous.",
+        "description": "Modernisation de l'interface numérique d'information sur l'orientation, destinée au public ; veille documentaire hebdomadaire ; accueil et rendez-vous.",
         "photo": "exp-cio"
       },
       {
@@ -103,7 +130,7 @@
         "year": "2021 – 2022",
         "title": "1re année Licence de Lettres Modernes",
         "company": "UFR SLHS, Besançon",
-        "description": "Études de la littérature française et internationale moderne, analyse critique.",
+        "description": "Étude de la littérature moderne, française et étrangère ; analyse critique de textes.",
         "photo": "exp-lettres"
       }
     ]
@@ -116,36 +143,91 @@
         "label": "Langages de programmation",
         "skills": [
           {
-            "name": "JavaScript",
-            "level": "Très bon"
-          },
-          {
-            "name": "PHP",
-            "level": "Bon"
-          },
-          {
-            "name": "Java",
-            "level": "Bon"
-          },
-          {
             "name": "Python",
-            "level": "Bon"
+            "level": "Maîtrisé",
+            "projects": [
+              "plazatango-billetterie",
+              "the-suzette-time"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "JavaScript",
+            "level": "Maîtrisé",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": "PowerShell",
-            "level": "Maîtrisé"
+            "level": "Maîtrisé",
+            "projects": [
+              "verifetiquette"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "SQL",
+            "level": "Maîtrisé",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": "Cours du BUT"
           },
           {
             "name": "HTML / CSS",
-            "level": "Bon"
+            "level": "Maîtrisé",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": "Ce portfolio"
+          },
+          {
+            "name": "PHP",
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "Java",
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "Cours du BUT"
           },
           {
             "name": "Kotlin",
-            "level": "Moyen"
+            "level": "Bon",
+            "projects": [
+              "retrofutur",
+              "farkle",
+              "the-suzette-time"
+            ],
+            "usedIn": ""
           },
           {
-            "name": "C / C# / C++ / Swift",
-            "level": "Novice"
+            "name": "Dart",
+            "level": "Notions",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "TypeScript",
+            "level": "Notions",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
+          },
+          {
+            "name": "C / C#",
+            "level": "Notions",
+            "projects": [],
+            "usedIn": "Cours du BUT"
           }
         ]
       },
@@ -155,27 +237,49 @@
         "skills": [
           {
             "name": "Vue.js / Vite",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "Ce portfolio"
           },
           {
             "name": "Node.js / Axios",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Bootstrap",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": ".NET WinForms",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "verifetiquette"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Playwright",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Flutter",
-            "level": "Novice"
+            "level": "Notions",
+            "projects": [
+              "farkle"
+            ],
+            "usedIn": ""
           }
         ]
       },
@@ -185,19 +289,29 @@
         "skills": [
           {
             "name": "Oracle",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "dedale-stock"
+            ],
+            "usedIn": ""
           },
           {
             "name": "MySQL / MariaDB",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "Cours du BUT"
           },
           {
             "name": "PostgreSQL",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "Cours du BUT"
           },
           {
             "name": "SQLite / MongoDB",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "Cours du BUT"
           }
         ]
       },
@@ -207,37 +321,56 @@
         "skills": [
           {
             "name": "VS Code / IntelliJ / PyCharm / DataGrip",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "Au quotidien, dans tous mes projets"
           },
           {
             "name": "Git / GitHub",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [
+              "retrofutur",
+              "farkle",
+              "the-suzette-time"
+            ],
+            "usedIn": ""
           },
           {
             "name": "Linux (Debian) / Windows",
-            "level": "Bon"
+            "level": "Bon",
+            "projects": [],
+            "usedIn": "Support informatique à l'EFS"
           },
           {
             "name": "Jenkins / Gradle / Maven",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [
+              "retrofutur",
+              "the-suzette-time"
+            ],
+            "usedIn": "Cours du BUT"
           },
           {
             "name": "Figma / Unity",
-            "level": "Moyen"
+            "level": "Moyen",
+            "projects": [],
+            "usedIn": "Cours du BUT"
           }
         ]
       }
     ],
     "levels": {
-      "Novice": "Novice",
+      "Notions": "Notions",
       "Moyen": "Moyen",
       "Bon": "Bon",
-      "Très bon": "Très bon",
       "Maîtrisé": "Maîtrisé"
     },
     "voyage": "Voyage vers",
     "colSkill": "Compétence",
-    "colLevel": "Niveau"
+    "colLevel": "Niveau",
+    "colUsedIn": "Utilisée dans",
+    "openProject": "Ouvrir le projet {name}",
+    "hint": "Cliquez sur le nom d'un projet pour voir comment la compétence y a été utilisée."
   },
   "projects": {
     "title": "Projets",
@@ -769,7 +902,7 @@
         "summary": "Application Android au style steampunk, en deux rendez-vous : un réveil parlé (météo, agenda, tâches, horoscope) puis, à 10 h, une lettre qui s'ouvre sur un journal de 10 articles et une radio d'époque d'une dizaine de minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une une de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
+          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
           "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.",
           "objectifs": [
             "Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.",
@@ -835,11 +968,7 @@
         }
       }
     ],
-    "prev": "Préc.",
-    "next": "Suiv.",
-    "prevAria": "Projet précédent",
-    "nextAria": "Projet suivant",
-    "selectAria": "Sélection du projet",
+    "toc": "Sommaire",
     "postcard": "Carte Postale",
     "sections": {
       "resume": "En bref",
@@ -867,10 +996,9 @@
       "name": "Nom",
       "firstname": "Prénom",
       "email": "E-mail",
-      "phone": "Téléphone (optionnel)",
       "message": "Message"
     },
-    "consent": "J'accepte que mes données soient conservées pour être recontacté(e), pendant 1 an maximum.",
+    "consent": "J'accepte que mes données soient conservées 1 an maximum afin d'être recontacté(e).",
     "consentYes": "Oui",
     "consentNo": "Non",
     "send": "Envoyer",
@@ -882,12 +1010,6 @@
         "label": "E-mail",
         "value": "sc.deloffre@gmail.com",
         "icon": "email"
-      },
-      {
-        "id": "phone",
-        "label": "Téléphone",
-        "value": "07 60 37 55 76",
-        "icon": "phone"
       },
       {
         "id": "github",
@@ -923,7 +1045,7 @@
     "privacy": "Politique de confidentialité",
     "backToTop": "Retour en haut",
     "legalText": "Éditrice du site : Suzanne Deloffre — portfolio de BUT 3 Informatique (IUT Nord Franche-Comté). Hébergement : GitHub Pages (GitHub, Inc.).",
-    "privacyText": "Les données saisies dans le formulaire de contact (nom, prénom, e-mail, téléphone, message) sont transmises par le service Formspree, qui me les envoie par e-mail. Elles servent uniquement à vous répondre et sont conservées 1 an maximum. Conformément au RGPD, vous pouvez demander l'accès à vos données ou leur suppression par e-mail."
+    "privacyText": "Les données saisies dans le formulaire de contact (nom, prénom, e-mail, message) sont transmises par le service Formspree, qui me les envoie par e-mail. Elles servent uniquement à vous répondre et sont conservées 1 an maximum. Conformément au RGPD, vous pouvez demander l'accès à vos données ou leur suppression par e-mail."
   },
   "a11y": {
     "menuToggle": "Ouvrir ou fermer le menu",

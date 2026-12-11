@@ -31,12 +31,21 @@
 
               <div class="notebook-text">
                 <p class="notebook-intro">{{ t('about.intro') }}</p>
+                <!-- The internship sentence is shown in bold -->
+                <p class="notebook-intro"><strong>{{ t('about.internship') }}</strong>{{ t('about.internshipEnd') }}</p>
+                <p class="notebook-intro">{{ t('about.introEnd') }}</p>
 
                 <!-- Tech watch & languages, also written on the lines -->
                 <h3 class="watch-title">{{ t('about.watchTitle') }}</h3>
                 <ul class="watch-list">
-                  <li v-for="source in watchSources" :key="source">
-                    {{ source }}
+                  <li v-for="source in watchSources" :key="source.title">
+                    <span class="watch-item-title">{{ source.title }}</span> — {{ source.detail }}
+                    <span class="watch-links">
+                      {{ t('about.watchLinksLabel') }} :
+                      <template v-for="(link, i) in source.links" :key="link.href">
+                        <a :href="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a><span v-if="i < source.links.length - 1" aria-hidden="true"> · </span>
+                      </template>
+                    </span>
                   </li>
                 </ul>
 
@@ -224,6 +233,16 @@ const cvHref = computed(() => (locale.value === 'en' ? '/cv/CV_Suzanne_Deloffre_
   font-size: 0.95rem;
   line-height: var(--line);
   margin: 0 0 var(--line);
+}
+
+.watch-item-title {
+  font-weight: 600;
+}
+
+/* Sources start on their own line, still on the ruled lines */
+.watch-links {
+  display: block;
+  padding-left: 1.4em;
 }
 
 .lang-line {

@@ -403,13 +403,72 @@ function levelClass(level) {
 
 @media (max-width: 720px) {
   .train-ticket {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) lets the column shrink, so nothing gets cut by the mask */
+    grid-template-columns: minmax(0, 1fr);
     padding: 1.25rem 1.5rem;
     transform: none !important;
   }
 
   .vignette-inner {
     min-height: auto;
+  }
+
+  /* Each skill row becomes a small card: name + level on top, projects below */
+  .skills-table,
+  .skills-table tbody {
+    display: block;
+  }
+
+  /* Column headers hidden visually, kept for screen readers */
+  .skills-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name level'
+      'used used';
+    align-items: center;
+    column-gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .ticket-board {
+    min-width: 0;
+  }
+
+  .skill-name {
+    grid-area: name;
+    padding: 0;
+    border-right: none;
+    overflow-wrap: anywhere;
+  }
+
+  .project-chip {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-level-cell {
+    grid-area: level;
+    padding: 0;
+  }
+
+  .skill-used {
+    grid-area: used;
+    padding: 0.4rem 0 0;
+    border-right: none;
+  }
+
+  .skill-used:empty {
+    display: none;
   }
 }
 </style>

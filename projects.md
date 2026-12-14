@@ -454,7 +454,7 @@ Application Android au style steampunk, en deux rendez-vous : un réveil parlé 
 
 ### resume
 
-Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
+Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
 
 ### contexte
 
@@ -463,14 +463,16 @@ Projet personnel commencé le 2 décembre 2026, en cours de développement. L'ap
 ### objectifs
 
 - Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.
-- Ne pas montrer toujours les mêmes sources : les articles tournent selon la nouveauté de l'information.
+- Ne pas montrer toujours les mêmes sources : au plus un article par source et par édition, et une rotation des sources d'un jour à l'autre.
+- Choisir les articles d'après ce que la lectrice veut apprendre, décrit dans un portrait qu'elle écrit elle-même.
 - Que le projet reste gratuit à l'usage.
 
 ### fonctionnalites
 
-- Réveil parlé à l'heure choisie (musique réglable, puis météo, agenda, tâches et horoscope), sans nouvelles.
+- Réveil parlé à l'heure choisie (musique réglable, puis météo, agenda, tâches et horoscope), sans nouvelles, avec un écran du réveil (pause, arrêt), aussi sur l'écran verrouillé, et un bouton pour le rallumer dans la journée.
+- Portrait de lectrice écrit dans les réglages (goûts, attentes, sujets à éviter) : il guide le tri des articles et la rédaction des dossiers et de la radio.
 - Journal de 10 h annoncé par une notification « lettre » : une de 10 articles, version longue de chaque article et 3 dossiers croisés entre plusieurs sources gratuites, avec l'auteur et son expertise quand elles sont connues.
-- Articles choisis parmi 188 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).
+- Articles choisis parmi 207 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).
 - Thème décidé par le contenu de l'article, pas par la source (un article national qui parle de Besançon est classé « région »).
 - Équilibre des thèmes sur la semaine en pourcentages, ajusté par des votes 👍 / 👎 dans l'application.
 - Mémoire d'un mois : redites écartées et liens « Nous vous en parlions » vers une édition passée.
@@ -485,11 +487,13 @@ Projet personnel commencé le 2 décembre 2026, en cours de développement. L'ap
 - probleme: Une radio fidèle aux sources, sans recopier le journal.
   solution: Les résumés sont faits par l'IA à partir du texte des articles, puis lus à la façon d'une émission, sans réécrire la une.
 - probleme: Éviter de coder à l'aveugle une application qui dépend de l'heure, du réseau et d'autres applications.
-  solution: Tests d'acceptation écrits avant le code (scénarios A-01 à A-152), automatisés sur la JVM avec Robolectric quand c'est possible.
+  solution: Tests d'acceptation écrits avant le code (scénarios A-01 à A-175), automatisés sur la JVM avec Robolectric quand c'est possible.
 - probleme: Le job nocturne dépassait la mémoire prévue (pic à 2,3 Go).
   solution: Pic de mémoire mesuré en local, puis job passé à 4 Go ; il reste dans l'offre gratuite de Cloud Run.
 - probleme: Gemini est souvent saturé la nuit : la première semaine, son modèle de secours, moins bon, a rédigé 6 éditions sur 7, et une panne de quota a privé une édition d'IA.
   solution: Comparaison avec Nemotron (NVIDIA, gratuit, sans quota journalier) sur une vraie édition : moins fidèle aux consignes que Gemini Flash, mais meilleur que son secours. Nemotron devient donc le secours de Gemini. Les essais de bout en bout ont fixé ses réglages : sans raisonnement (sinon le journal dépassait le délai deux fois sur trois), réponse reçue au fil de l'eau, 10 minutes au plus par nuit, et chaque relais signalé dans le rapport.
+- probleme: Toujours les mêmes sources, et un dossier incohérent : une lettre d'information de Nature mêlait l'eau consommée par l'IA, l'Arctique et l'Iran, et une nouvelle de fiction était racontée comme une information.
+  solution: Lettres d'information multi-sujets et fiction écartées dès la collecte, au plus un article par source et par édition, pénalité pour une source retenue les jours précédents, et des consignes de rédaction (un seul sujet par dossier, définitions réservées aux termes techniques, manques d'information signalés). Un portrait de lectrice, écrit dans l'application, guide l'IA.
 - probleme: Des articles mal classés (une attaque au Yémen rangée en « moto », un journal national rangé en « région »).
   solution: Thème décidé par le contenu, comparé à une description de chaque thème, avec un filtre géographique des communes de la région ; un thème proposé par l'IA n'est accepté que s'il est plausible d'après le contenu.
 - probleme: Une voix difficile à comprendre : la voix anglaise des mots étrangers coupait la phrase, les pauses tombaient au mauvais endroit et des syllabes étaient avalées (le « wear » de streetwear, « Formula One » incompréhensible, « a the Guardian »).
@@ -507,7 +511,7 @@ Projet réalisé seule.
 
 ### evolutions
 
-L'application et le serveur fonctionnent chaque jour depuis décembre 2026. La suite : vérifier sur plusieurs nuits la qualité de la radio quand Nemotron prend le relais, analyser un mois complet d'éditions pour régler l'équilibre des thèmes, puis continuer scénario après scénario.
+L'application et le serveur fonctionnent chaque jour depuis décembre 2026. Depuis le 14 décembre 2026, un portrait de lectrice guide le choix et la rédaction. La suite : vérifier à l'écoute l'effet du portrait et de la rotation des sources, trouver des sources de fond pour la danse, l'artisanat d'art et l'anthropologie, analyser un mois complet d'éditions pour régler l'équilibre des thèmes, puis continuer scénario après scénario.
 
 ### traces
 

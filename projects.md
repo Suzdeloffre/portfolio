@@ -341,7 +341,7 @@ Jeu de dés inspiré de Kingdom Come: Deliverance II. La première version, en K
 
 ### contexte
 
-Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin. Les nouveautés de décembre 2026 (bot Henris, parties en groupe, nouvel affichage des dés et du bust, jeu en ligne plus fluide, chat chiffré, notifications fiables sur téléphone) m'ont été demandées par les utilisateurs du jeu.
+Projet personnel commencé en mars 2026, jouable et toujours en amélioration. Jouable dans le navigateur et installable sur téléphone : https://farkle-jeu.web.app. Code source publié sur GitHub : la version Flutter sur la branche principale, la version Kotlin conservée dans la branche version-kotlin. Les captures montrent la version Kotlin. Les nouveautés de décembre 2026 (bot Henris, parties en groupe, nouvel affichage des dés et du bust, jeu en ligne plus fluide, chat chiffré, notifications fiables sur téléphone, détail des derniers tours) m'ont été demandées par les utilisateurs du jeu.
 
 ### objectifs
 
@@ -358,6 +358,7 @@ Projet personnel commencé en mars 2026, jouable et toujours en amélioration. J
 - Fonction didactique pour apprendre les règles, consultables aussi pendant la partie.
 - Version Flutter : jeu local complet, avec des règles réécrites en Dart et couvertes par des tests (calcul des scores, sélections interdites refusées, déroulement d'un tour et d'une partie).
 - Version Flutter : chaque joueur choisit l'aide didactique ou un mode strict sans aide, et ce choix est affiché à tous pendant la partie.
+- Version Flutter : bouton « Scores » avec le détail des derniers tours (dés lancés, dés gardés, points), gardé par le serveur en ligne pour voir ce qu'a fait l'autre joueur pendant son absence.
 - Comptes joueurs (Firebase) : connexion par email ou Google, pseudo unique visible des autres, email privé, suppression du compte. Données hébergées à Paris, protégées par des règles de sécurité testées automatiquement.
 - Amis et invitations à jouer : ajout par pseudo, défi lancé à un ami, chacun annonce son mode (aide didactique ou strict), notifications push via des Cloud Functions.
 - Parties en ligne entre amis : le serveur tire les dés et valide chaque coup, avec les mêmes règles que l'appli (vérifiées par des cas de test communs). Historique des parties : résultat et points.

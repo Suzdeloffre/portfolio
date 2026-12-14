@@ -753,7 +753,7 @@
         "stamp": "timbre6",
         "details": {
           "resume": "Dice game inspired by Kingdom Come: Deliverance II. The first version, in Kotlin for Android, lets several players (at least two) take turns on the same device, with a tutorial feature that explains the rules. I rebuilt it in Flutter for Android, iOS and the web with a single codebase, with online play between friends. At the players' request, I then added a bot, Henris the King's Fool, to play alone, and online games for up to 6 players.",
-          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version. The December 2026 additions (the Henris bot, group games, the new dice and bust display, smoother online play, encrypted chat, reliable phone notifications) were requested by the game's users.",
+          "contexte": "Personal project started in March 2026, playable and still being improved. Playable in the browser and installable on a phone: https://farkle-jeu.web.app. Source code published on GitHub: the Flutter version on the main branch, the Kotlin version kept in the version-kotlin branch. The screenshots show the Kotlin version. The December 2026 additions (the Henris bot, group games, the new dice and bust display, smoother online play, encrypted chat, reliable phone notifications, the detail of the last turns) were requested by the game's users.",
           "objectifs": [
             "A dice game anyone can play, even without knowing the rules.",
             "Play online with friends on Android, iOS and the web, with a single codebase.",
@@ -767,6 +767,7 @@
             "Tutorial feature to learn the rules, which can also be read during the game.",
             "Flutter version: complete local game, with rules rewritten in Dart and covered by tests (score calculation, forbidden selections rejected, turn and game flow).",
             "Flutter version: each player chooses the tutorial help or a strict mode without help, and this choice is shown to everyone during the game.",
+            "Flutter version: a \"Scores\" button with the detail of the last turns (dice rolled, dice kept, points), kept by the server online so players can see what the other did while they were away.",
             "Player accounts (Firebase): sign-in by email or Google, unique username visible to others, private email, account deletion. Data hosted in Paris, protected by automatically tested security rules.",
             "Friends and game invitations: add by username, challenge a friend, each player announces their mode (tutorial or strict), push notifications through Cloud Functions.",
             "Online games between friends: the server rolls the dice and validates every move, with the same rules as the app (checked by shared test cases). Game history: result and points.",

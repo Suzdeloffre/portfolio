@@ -375,6 +375,13 @@
   "projects": {
     "title": "Projects",
     "readMore": "Read more",
+    "prev": "Prev",
+    "next": "Next",
+    "prevAria": "Previous project",
+    "nextAria": "Next project",
+    "selectAria": "Project selection",
+    "showAll": "See all projects",
+    "showLess": "Hide the project list",
     "close": "Close",
     "tech": "Technologies",
     "dates": "Dates",

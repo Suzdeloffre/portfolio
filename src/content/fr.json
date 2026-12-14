@@ -934,17 +934,19 @@
         "summary": "Application Android au style steampunk, en deux rendez-vous : un réveil parlé (météo, agenda, tâches, horoscope) puis, à 10 h, une lettre qui s'ouvre sur un journal de 10 articles et une radio d'époque d'une dizaine de minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 188 flux RSS de 23 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
+          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
           "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.",
           "objectifs": [
             "Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.",
-            "Ne pas montrer toujours les mêmes sources : les articles tournent selon la nouveauté de l'information.",
+            "Ne pas montrer toujours les mêmes sources : au plus un article par source et par édition, et une rotation des sources d'un jour à l'autre.",
+            "Choisir les articles d'après ce que la lectrice veut apprendre, décrit dans un portrait qu'elle écrit elle-même.",
             "Que le projet reste gratuit à l'usage."
           ],
           "fonctionnalites": [
-            "Réveil parlé à l'heure choisie (musique réglable, puis météo, agenda, tâches et horoscope), sans nouvelles.",
+            "Réveil parlé à l'heure choisie (musique réglable, puis météo, agenda, tâches et horoscope), sans nouvelles, avec un écran du réveil (pause, arrêt), aussi sur l'écran verrouillé, et un bouton pour le rallumer dans la journée.",
+            "Portrait de lectrice écrit dans les réglages (goûts, attentes, sujets à éviter) : il guide le tri des articles et la rédaction des dossiers et de la radio.",
             "Journal de 10 h annoncé par une notification « lettre » : une de 10 articles, version longue de chaque article et 3 dossiers croisés entre plusieurs sources gratuites, avec l'auteur et son expertise quand elles sont connues.",
-            "Articles choisis parmi 188 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).",
+            "Articles choisis parmi 207 flux RSS, notés selon l'intérêt, la nouveauté, l'importance (nombre de titres similaires), la fraîcheur et la fiabilité de la source (embeddings multilingues).",
             "Thème décidé par le contenu de l'article, pas par la source (un article national qui parle de Besançon est classé « région »).",
             "Équilibre des thèmes sur la semaine en pourcentages, ajusté par des votes 👍 / 👎 dans l'application.",
             "Mémoire d'un mois : redites écartées et liens « Nous vous en parlions » vers une édition passée.",
@@ -963,7 +965,7 @@
             },
             {
               "probleme": "Éviter de coder à l'aveugle une application qui dépend de l'heure, du réseau et d'autres applications.",
-              "solution": "Tests d'acceptation écrits avant le code (scénarios A-01 à A-152), automatisés sur la JVM avec Robolectric quand c'est possible."
+              "solution": "Tests d'acceptation écrits avant le code (scénarios A-01 à A-175), automatisés sur la JVM avec Robolectric quand c'est possible."
             },
             {
               "probleme": "Le job nocturne dépassait la mémoire prévue (pic à 2,3 Go).",
@@ -972,6 +974,10 @@
             {
               "probleme": "Gemini est souvent saturé la nuit : la première semaine, son modèle de secours, moins bon, a rédigé 6 éditions sur 7, et une panne de quota a privé une édition d'IA.",
               "solution": "Comparaison avec Nemotron (NVIDIA, gratuit, sans quota journalier) sur une vraie édition : moins fidèle aux consignes que Gemini Flash, mais meilleur que son secours. Nemotron devient donc le secours de Gemini. Les essais de bout en bout ont fixé ses réglages : sans raisonnement (sinon le journal dépassait le délai deux fois sur trois), réponse reçue au fil de l'eau, 10 minutes au plus par nuit, et chaque relais signalé dans le rapport."
+            },
+            {
+              "probleme": "Toujours les mêmes sources, et un dossier incohérent : une lettre d'information de Nature mêlait l'eau consommée par l'IA, l'Arctique et l'Iran, et une nouvelle de fiction était racontée comme une information.",
+              "solution": "Lettres d'information multi-sujets et fiction écartées dès la collecte, au plus un article par source et par édition, pénalité pour une source retenue les jours précédents, et des consignes de rédaction (un seul sujet par dossier, définitions réservées aux termes techniques, manques d'information signalés). Un portrait de lectrice, écrit dans l'application, guide l'IA."
             },
             {
               "probleme": "Des articles mal classés (une attaque au Yémen rangée en « moto », un journal national rangé en « région »).",
@@ -995,7 +1001,7 @@
             }
           ],
           "role": "Projet réalisé seule.",
-          "evolutions": "L'application et le serveur fonctionnent chaque jour depuis décembre 2026. La suite : vérifier sur plusieurs nuits la qualité de la radio quand Nemotron prend le relais, analyser un mois complet d'éditions pour régler l'équilibre des thèmes, puis continuer scénario après scénario.",
+          "evolutions": "L'application et le serveur fonctionnent chaque jour depuis décembre 2026. Depuis le 14 décembre 2026, un portrait de lectrice guide le choix et la rédaction. La suite : vérifier à l'écoute l'effet du portrait et de la rotation des sources, trouver des sources de fond pour la danse, l'artisanat d'art et l'anthropologie, analyser un mois complet d'éditions pour régler l'équilibre des thèmes, puis continuer scénario après scénario.",
           "traces": []
         }
       }

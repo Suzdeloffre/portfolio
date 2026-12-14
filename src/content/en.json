@@ -910,17 +910,19 @@
         "summary": "Steampunk-style Android app with two daily appointments: a spoken wake-up (weather, calendar, tasks, horoscope), then at 10 a.m. a letter that opens on a 10-article newspaper and a period radio show of about ten minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three ToDoToday tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 188 RSS feeds across 23 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
+          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three ToDoToday tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
           "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
           "objectifs": [
             "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
-            "Avoid always showing the same sources: articles rotate according to how new the information is.",
+            "Avoid always showing the same sources: at most one article per source in each edition, and sources rotate from one day to the next.",
+            "Choose articles according to what the reader wants to learn, described in a portrait she writes herself.",
             "Keep the project free to use."
           ],
           "fonctionnalites": [
-            "Spoken wake-up at the chosen time (adjustable music, then weather, calendar, tasks and horoscope), without news.",
+            "Spoken wake-up at the chosen time (adjustable music, then weather, calendar, tasks and horoscope), without news, with a wake-up screen (pause, stop), also on the lock screen, and a button to replay it during the day.",
+            "Reader portrait written in the settings (tastes, expectations, topics to avoid): it guides the choice of articles and the writing of the reports and the radio show.",
             "10 a.m. newspaper announced by a “letter” notification: front page of 10 articles, a long version of each article and 3 reports cross-checked across several free sources, with the author and their expertise when known.",
-            "Articles chosen from 188 RSS feeds, scored on interest, novelty, importance (number of similar headlines), freshness and source reliability (multilingual embeddings).",
+            "Articles chosen from 207 RSS feeds, scored on interest, novelty, importance (number of similar headlines), freshness and source reliability (multilingual embeddings).",
             "Theme decided by the article's content, not by its source (a national article about Besançon is filed under “region”).",
             "Weekly theme balance in percentages, adjusted by 👍 / 👎 votes in the app.",
             "One-month memory: repeats are discarded and “As we told you” links point to a past edition.",
@@ -939,7 +941,7 @@
             },
             {
               "probleme": "Avoid coding blindly an app that depends on time, the network and other apps.",
-              "solution": "Acceptance tests written before the code (scenarios A-01 to A-152), automated on the JVM with Robolectric whenever possible."
+              "solution": "Acceptance tests written before the code (scenarios A-01 to A-175), automated on the JVM with Robolectric whenever possible."
             },
             {
               "probleme": "The overnight job exceeded the planned memory (peak of 2.3 GB).",
@@ -948,6 +950,10 @@
             {
               "probleme": "Gemini is often overloaded at night: in the first week its weaker backup model wrote 6 editions out of 7, and a quota failure left one edition without AI.",
               "solution": "Comparison with Nemotron (NVIDIA, free, no daily quota) on a real edition: less faithful to the instructions than Gemini Flash, but better than its backup. Nemotron therefore became Gemini's backup. End-to-end trials set its settings: no reasoning (otherwise the newspaper timed out two times out of three), streamed answers, at most 10 minutes a night, and every handover flagged in the report."
+            },
+            {
+              "probleme": "Always the same sources, and an incoherent report: a Nature newsletter mixed the water used by AI, the Arctic and Iran, and a short story was told as news.",
+              "solution": "Multi-topic newsletters and fiction are dropped at collection time, at most one article per source in each edition, a penalty for a source kept on the previous days, and writing rules (one topic per report, definitions only for technical terms, missing information stated). A reader portrait, written in the app, guides the AI."
             },
             {
               "probleme": "Misfiled articles (an attack in Yemen filed under “motorcycles”, a national paper filed under “region”).",
@@ -971,7 +977,7 @@
             }
           ],
           "role": "Project carried out on my own.",
-          "evolutions": "The app and the server have been running every day since December 2026. Next: check over several nights the quality of the radio show when Nemotron takes over, analyse a full month of editions to tune the theme balance, then keep going scenario by scenario.",
+          "evolutions": "The app and the server have been running every day since December 2026. Since 14 December 2026, a reader portrait guides the choice and the writing. Next: check by ear the effect of the portrait and of the source rotation, find in-depth sources for dance, crafts and anthropology, analyse a full month of editions to tune the theme balance, then keep going scenario by scenario.",
           "traces": []
         }
       }

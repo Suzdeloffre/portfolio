@@ -25,26 +25,50 @@
         "title": "“Cypress or Playwright?”",
         "detail": "comparison carried out at EFS (July 2026): Playwright was chosen for its single sign-on (SSO) support.",
         "links": [
-          { "label": "Playwright: authentication", "href": "https://playwright.dev/docs/auth" },
-          { "label": "Cypress: cy.origin()", "href": "https://docs.cypress.io/api/commands/origin" }
+          {
+            "label": "Playwright: authentication",
+            "href": "https://playwright.dev/docs/auth"
+          },
+          {
+            "label": "Cypress: cy.origin()",
+            "href": "https://docs.cypress.io/api/commands/origin"
+          }
         ]
       },
       {
         "title": "“Zebra TC22 or Honeywell EDA52?”",
         "detail": "comparison of barcode scanning terminals carried out at EFS (September 2026).",
         "links": [
-          { "label": "Zebra TC22", "href": "https://www.zebra.com/us/en/products/mobile-computers/handheld/tc2x-series.html" },
-          { "label": "Honeywell EDA52", "href": "https://automation.honeywell.com/us/en/products/productivity-solutions/mobile-computers/handheld-computers/eda52-handheld-computer" }
+          {
+            "label": "Zebra TC22",
+            "href": "https://www.zebra.com/us/en/products/mobile-computers/handheld/tc2x-series.html"
+          },
+          {
+            "label": "Honeywell EDA52",
+            "href": "https://automation.honeywell.com/us/en/products/productivity-solutions/mobile-computers/handheld-computers/eda52-handheld-computer"
+          }
         ]
       },
       {
         "title": "Media I follow",
         "detail": "science, international news, cybersecurity and IT news.",
         "links": [
-          { "label": "Nature", "href": "https://www.nature.com" },
-          { "label": "Courrier International", "href": "https://www.courrierinternational.com" },
-          { "label": "CERT-FR", "href": "https://cert.cyber.gouv.fr" },
-          { "label": "Le Monde Informatique", "href": "https://www.lemondeinformatique.fr" }
+          {
+            "label": "Nature",
+            "href": "https://www.nature.com"
+          },
+          {
+            "label": "Courrier International",
+            "href": "https://www.courrierinternational.com"
+          },
+          {
+            "label": "CERT-FR",
+            "href": "https://cert.cyber.gouv.fr"
+          },
+          {
+            "label": "Le Monde Informatique",
+            "href": "https://www.lemondeinformatique.fr"
+          }
         ]
       }
     ],
@@ -380,7 +404,7 @@
     "prevAria": "Previous project",
     "nextAria": "Next project",
     "selectAria": "Project selection",
-    "showAll": "See all projects",
+    "showAll": "See all projects ({n})",
     "showLess": "Hide the project list",
     "close": "Close",
     "tech": "Technologies",
@@ -403,6 +427,7 @@
         "image": "/images/projets/verifetiquette.webp",
         "dates": "Sept. 2025 – Apr. 2026",
         "lien": "",
+        "featured": true,
         "competences": [
           "Requirements analysis",
           "Process modelling",
@@ -488,6 +513,7 @@
         "image": "/images/projets/dedale-stock.webp",
         "dates": "Jan. 2026 – Nov. 2026",
         "lien": "",
+        "featured": true,
         "competences": [
           "Integration into an existing application",
           "Database modelling",
@@ -582,6 +608,7 @@
         "image": "/images/projets/plazatango.webp",
         "dates": "June 2026 – Oct. 2026",
         "lien": "",
+        "featured": false,
         "competences": [
           "Data cleaning",
           "Statistical analysis",
@@ -646,6 +673,7 @@
         "image": "/images/projets/retrofutur-v3.webp",
         "dates": "May 2026 – present",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
+        "featured": true,
         "competences": [
           "Mobile development",
           "Interface design",
@@ -729,6 +757,7 @@
         "image": "/images/projets/farkle.webp",
         "dates": "March 2026 – present",
         "lien": "https://github.com/Suzdeloffre/Farkle",
+        "featured": true,
         "competences": [
           "Mobile and cross-platform development",
           "Game logic",
@@ -877,6 +906,7 @@
         "image": "/images/projets/the-suzette-time.webp",
         "dates": "Dec. 2026 – present",
         "lien": "https://github.com/Suzdeloffre/TheSuzetteTime",
+        "featured": false,
         "competences": [
           "Mobile development",
           "Interface design",
@@ -980,6 +1010,77 @@
           "evolutions": "The app and the server have been running every day since December 2026. Since 14 December 2026, a reader portrait guides the choice and the writing. Next: check by ear the effect of the portrait and of the source rotation, find in-depth sources for dance, crafts and anthropology, analyse a full month of editions to tune the theme balance, then keep going scenario by scenario.",
           "traces": []
         }
+      },
+      {
+        "id": "todotoday",
+        "numId": 7,
+        "groupe": "personnel",
+        "statut": "usable, still being improved",
+        "annee": "2026",
+        "title": "ToDoToday: tasks that rise in priority as their deadline gets closer",
+        "shortTitle": "ToDoToday",
+        "image": "/images/projets/todotoday.webp",
+        "dates": "Nov. 2026 – present",
+        "lien": "https://github.com/Suzdeloffre/ToDoToday",
+        "featured": false,
+        "competences": [
+          "Mobile development",
+          "Interface design",
+          "Databases",
+          "Unit testing",
+          "Acceptance testing"
+        ],
+        "tech": [
+          "Kotlin",
+          "Jetpack Compose (Material 3)",
+          "Room",
+          "WorkManager",
+          "kotlinx.serialization",
+          "Android widget (RemoteViews)",
+          "ContentProvider",
+          "JUnit",
+          "Robolectric"
+        ],
+        "summary": "Android task manager: priorities that rise as the deadline gets closer, dated steps, recurring tasks, home screen widget.",
+        "stamp": "timbre",
+        "details": {
+          "resume": "Android app written in Kotlin with Jetpack Compose and Room. Each task has a chosen priority, which rises automatically as the deadline gets closer and comes back down if the deadline is moved. A task can be split into steps, each with its own deadline and priority: the task moves through the list as the steps are done.",
+          "contexte": "Personal project, built on my own, November – December 2026. ToDoToday also feeds the tasks to my Retrofutur home screen. It will eventually be replaced by LifeQuest, which reuses the same task model and the same recurrence engine.",
+          "objectifs": [
+            "See first what matters today, without sorting tasks by hand.",
+            "Finish long tasks on time by giving each step a deadline.",
+            "Never lose data during an update."
+          ],
+          "fonctionnalites": [
+            "Five priorities: \"Important and urgent\", \"Urgent\", \"Important\", \"Other\" and \"Quick\", with an automatic, reversible rise as the deadline approaches (adjustable threshold).",
+            "Steps with a deadline and a priority: the first unticked step gives the task its priority; the task goes for instance from \"Important\" to \"Quick\", then \"Urgent\", until the end.",
+            "List, Eisenhower matrix and calendar views (tasks and steps), a \"Done\" section, statistics and a shopping list.",
+            "Recurring tasks: every N days, weeks, months or years, \"the 2nd Tuesday\", \"the last day of the month\"; skip an occurrence or stop the series while keeping the history.",
+            "Home screen widget: overdue tasks first, current step shown, a box to tick.",
+            "Deadline notifications, JSON backup and restore, task access for Retrofutur."
+          ],
+          "defis": [
+            {
+              "probleme": "An earlier update could erase every task, because the database was recreated on each schema change.",
+              "solution": "Room database at version 3 with an exported schema: every change must come with a migration, otherwise the app refuses to start instead of erasing the data."
+            },
+            {
+              "probleme": "The priority rise was permanent: moving a deadline back did not lower the task again.",
+              "solution": "The chosen priority is kept apart and the displayed priority is recomputed from it every day, which makes the rise reversible."
+            },
+            {
+              "probleme": "Adding a deadline and a priority to steps without putting the stored data at risk.",
+              "solution": "Optional fields added to the subtasks' JSON, left out when empty: older data is read without any migration."
+            },
+            {
+              "probleme": "Instrumented tests uninstall the app at the end, which would erase my tasks on the phone.",
+              "solution": "Functional tests on the JVM with Robolectric and an in-memory Room database, plus one acceptance scenario per requirement of the specification."
+            }
+          ],
+          "role": "Built on my own: specification, architecture, development and tests.",
+          "evolutions": "The app is used every day. Next: replace ToDoToday with LifeQuest, reusing the same task model and recurrence engine.",
+          "traces": []
+        }
       }
     ],
     "toc": "Contents",
@@ -1000,7 +1101,10 @@
     "cardLeft": "Correspondence",
     "cardRight": "Address",
     "repoLink": "View the GitHub repository",
-    "zoom": "Enlarge"
+    "zoom": "Enlarge",
+    "moreProjects": "+{n} projects",
+    "moreProjectsAria": "{n} more projects: see all projects",
+    "carouselHint": "{shown} featured projects out of {total}"
   },
   "contact": {
     "title": "Contact",

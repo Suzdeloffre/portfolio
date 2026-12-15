@@ -404,7 +404,7 @@
     "prevAria": "Projet précédent",
     "nextAria": "Projet suivant",
     "selectAria": "Sélection du projet",
-    "showAll": "Voir tous les projets",
+    "showAll": "Voir tous les projets ({n})",
     "showLess": "Masquer la liste des projets",
     "close": "Fermer",
     "tech": "Technologies",
@@ -427,6 +427,7 @@
         "image": "/images/projets/verifetiquette.webp",
         "dates": "Sept. 2025 – Avr. 2026",
         "lien": "",
+        "featured": true,
         "competences": [
           "Analyse du besoin",
           "Modélisation de processus",
@@ -512,6 +513,7 @@
         "image": "/images/projets/dedale-stock.webp",
         "dates": "Janv. 2026 – Nov. 2026",
         "lien": "",
+        "featured": true,
         "competences": [
           "Intégration dans un existant",
           "Modélisation de base de données",
@@ -606,6 +608,7 @@
         "image": "/images/projets/plazatango.webp",
         "dates": "Juin 2026 – Oct. 2026",
         "lien": "",
+        "featured": false,
         "competences": [
           "Nettoyage de données",
           "Analyse statistique",
@@ -670,6 +673,7 @@
         "image": "/images/projets/retrofutur-v3.webp",
         "dates": "Mai 2026 – aujourd'hui",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
+        "featured": true,
         "competences": [
           "Développement mobile",
           "Conception d'interface",
@@ -753,6 +757,7 @@
         "image": "/images/projets/farkle.webp",
         "dates": "Mars 2026 – aujourd'hui",
         "lien": "https://github.com/Suzdeloffre/Farkle",
+        "featured": true,
         "competences": [
           "Développement mobile et multiplateforme",
           "Logique de jeu",
@@ -901,6 +906,7 @@
         "image": "/images/projets/the-suzette-time.webp",
         "dates": "Déc. 2026 – aujourd'hui",
         "lien": "https://github.com/Suzdeloffre/TheSuzetteTime",
+        "featured": false,
         "competences": [
           "Développement mobile",
           "Conception d'interface",
@@ -1004,6 +1010,77 @@
           "evolutions": "L'application et le serveur fonctionnent chaque jour depuis décembre 2026. Depuis le 14 décembre 2026, un portrait de lectrice guide le choix et la rédaction. La suite : vérifier à l'écoute l'effet du portrait et de la rotation des sources, trouver des sources de fond pour la danse, l'artisanat d'art et l'anthropologie, analyser un mois complet d'éditions pour régler l'équilibre des thèmes, puis continuer scénario après scénario.",
           "traces": []
         }
+      },
+      {
+        "id": "todotoday",
+        "numId": 7,
+        "groupe": "personnel",
+        "statut": "utilisable, toujours en amélioration",
+        "annee": "2026",
+        "title": "ToDoToday : des tâches qui montent en priorité à l'approche de l'échéance",
+        "shortTitle": "ToDoToday",
+        "image": "/images/projets/todotoday.webp",
+        "dates": "Nov. 2026 – aujourd'hui",
+        "lien": "https://github.com/Suzdeloffre/ToDoToday",
+        "featured": false,
+        "competences": [
+          "Développement mobile",
+          "Conception d'interface",
+          "Base de données",
+          "Tests unitaires",
+          "Tests d'acceptation"
+        ],
+        "tech": [
+          "Kotlin",
+          "Jetpack Compose (Material 3)",
+          "Room",
+          "WorkManager",
+          "kotlinx.serialization",
+          "Widget Android (RemoteViews)",
+          "ContentProvider",
+          "JUnit",
+          "Robolectric"
+        ],
+        "summary": "Application Android de gestion de tâches : priorités qui montent à l'approche de l'échéance, étapes datées, tâches récurrentes, widget d'accueil.",
+        "stamp": "timbre",
+        "details": {
+          "resume": "Application Android écrite en Kotlin avec Jetpack Compose et Room. Chaque tâche a une priorité choisie, qui monte automatiquement quand l'échéance approche et redescend si on la repousse. Une tâche peut être découpée en étapes qui ont chacune leur échéance et leur priorité : la tâche change de place dans la liste au fil des étapes.",
+          "contexte": "Projet personnel, réalisé seule, novembre – décembre 2026. ToDoToday fournit aussi les tâches à mon écran d'accueil Retrofutur. Elle sera remplacée à terme par LifeQuest, qui reprend le même modèle de tâches et le même moteur de récurrence.",
+          "objectifs": [
+            "Voir d'abord ce qui compte aujourd'hui, sans trier les tâches à la main.",
+            "Finir à temps les tâches longues en donnant une échéance à chaque étape.",
+            "Ne jamais perdre de données lors d'une mise à jour."
+          ],
+          "fonctionnalites": [
+            "Cinq priorités : « Important et urgent », « Urgent », « Important », « Autre » et « Rapide », avec une montée automatique et réversible à l'approche de l'échéance (seuil réglable).",
+            "Étapes avec échéance et priorité : la première étape non cochée donne sa priorité à la tâche ; la tâche passe par exemple de « Important » à « Rapide », puis « Urgent », jusqu'à la fin.",
+            "Vues liste, matrice d'Eisenhower et calendrier (tâches et étapes), section « Terminées », statistiques et liste de courses.",
+            "Tâches récurrentes : tous les N jours, semaines, mois ou ans, « le 2e mardi », « le dernier jour du mois » ; sauter une occurrence ou arrêter la série en gardant l'historique.",
+            "Widget d'accueil : tâches en retard d'abord, étape en cours affichée, case pour cocher.",
+            "Notifications d'échéance, sauvegarde et restauration au format JSON, accès aux tâches pour Retrofutur."
+          ],
+          "defis": [
+            {
+              "probleme": "Une ancienne mise à jour pouvait effacer toutes les tâches, car la base était recréée à chaque changement de schéma.",
+              "solution": "Base Room en version 3 avec schéma exporté : toute évolution doit fournir une migration, sinon l'application refuse de démarrer au lieu d'effacer les données."
+            },
+            {
+              "probleme": "La montée de priorité était définitive : repousser une échéance ne faisait pas redescendre la tâche.",
+              "solution": "La priorité choisie est gardée à part et la priorité affichée en est recalculée chaque jour, ce qui rend la montée réversible."
+            },
+            {
+              "probleme": "Ajouter une échéance et une priorité aux étapes sans risquer les données déjà enregistrées.",
+              "solution": "Champs facultatifs ajoutés dans le JSON des sous-tâches, absents quand ils sont vides : les anciennes données se lisent sans migration."
+            },
+            {
+              "probleme": "Les tests instrumentés désinstallent l'application à la fin, ce qui effacerait mes tâches sur le téléphone.",
+              "solution": "Tests fonctionnels sur la JVM avec Robolectric et Room en mémoire, et un scénario d'acceptation par exigence du cahier des charges."
+            }
+          ],
+          "role": "Projet réalisé seule : cahier des charges, architecture, développement et tests.",
+          "evolutions": "L'application est utilisée chaque jour. La suite : remplacer ToDoToday par LifeQuest, en reprenant le même modèle de tâches et le même moteur de récurrence.",
+          "traces": []
+        }
       }
     ],
     "toc": "Sommaire",
@@ -1024,7 +1101,10 @@
     "cardLeft": "Correspondance",
     "cardRight": "Adresse",
     "repoLink": "Voir le dépôt GitHub",
-    "zoom": "Agrandir"
+    "zoom": "Agrandir",
+    "moreProjects": "+{n} projets",
+    "moreProjectsAria": "{n} autres projets : voir tous les projets",
+    "carouselHint": "{shown} projets à la une sur {total}"
   },
   "contact": {
     "title": "Contact",

@@ -94,6 +94,8 @@ const parsedProjects = blocks.map((block, idx) => {
     image: meta.image || '',
     dates,
     lien: meta.lien || '',
+    // `- carrousel: oui` in projects.md: shown in the carousel (the others are in "see all")
+    featured: meta.carrousel === 'oui',
     competences: parseJsonArr(meta.competences),
     tech: parseJsonArr(meta.technologies),
     summary: sections.description || '',

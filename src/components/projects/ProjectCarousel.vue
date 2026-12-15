@@ -27,7 +27,7 @@
           </button>
 
           <span class="carousel-counter" aria-live="polite">
-            {{ currentIndex + 1 }} / {{ projects.length }}
+            {{ currentIndex + 1 }} / {{ featured.length }}
           </span>
 
           <button
@@ -50,20 +50,35 @@
           />
         </div>
 
-        <!-- Pagination dots -->
-        <div class="pagination-dots" role="tablist" :aria-label="t('projects.selectAria')">
+        <!-- Pagination dots, then a "+N" stamp when more projects exist than the carousel shows -->
+        <div class="pagination-row">
+          <div class="pagination-dots" role="tablist" :aria-label="t('projects.selectAria')">
+            <button
+              v-for="(proj, idx) in featured"
+              :key="proj.id"
+              type="button"
+              role="tab"
+              :aria-selected="idx === currentIndex"
+              :aria-label="proj.shortTitle || proj.title"
+              class="dot-btn"
+              :class="{ active: idx === currentIndex }"
+              @click="currentIndex = idx"
+            ></button>
+          </div>
           <button
-            v-for="(proj, idx) in projects"
-            :key="proj.id"
+            v-if="hiddenCount > 0"
             type="button"
-            role="tab"
-            :aria-selected="idx === currentIndex"
-            :aria-label="proj.shortTitle || proj.title"
-            class="dot-btn"
-            :class="{ active: idx === currentIndex }"
-            @click="currentIndex = idx"
-          ></button>
+            class="more-btn"
+            :aria-label="t('projects.moreProjectsAria', { n: hiddenCount })"
+            aria-controls="projects-all"
+            @click="openAll"
+          >
+            {{ t('projects.moreProjects', { n: hiddenCount }) }}
+          </button>
         </div>
+        <p v-if="hiddenCount > 0" class="carousel-hint">
+          {{ t('projects.carouselHint', { shown: featured.length, total: projects.length }) }}
+        </p>
       </div>
 
       <!-- Button to show every project at once, as compact cards,
@@ -76,11 +91,11 @@
           aria-controls="projects-all"
           @click="showAll = !showAll"
         >
-          {{ showAll ? t('projects.showLess') : t('projects.showAll') }}
+          {{ showAll ? t('projects.showLess') : t('projects.showAll', { n: projects.length }) }}
         </button>
       </div>
 
-      <ul v-show="showAll" id="projects-all" class="projects-grid">
+      <ul v-show="showAll" id="projects-all" ref="allList" class="projects-grid">
         <li v-for="project in projects" :key="project.id" class="projects-grid-item">
           <ProjectPostcard :project="project" @open="handleOpenModal" />
         </li>
@@ -97,7 +112,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useModal } from '@/composables/useModal'
 import ProjectPostcard from './ProjectPostcard.vue'
@@ -105,10 +120,26 @@ import ProjectPostcardWide from './ProjectPostcardWide.vue'
 import ProjectModal from './ProjectModal.vue'
 
 const { t, tm } = useI18n()
+const MAX_FEATURED = 4
+
 const projects = computed(() => tm('projects.items') || [])
+// Projects marked `carrousel: oui` in projects.md (4 at most); the first ones if none is marked
+const featured = computed(() => {
+  const marked = projects.value.filter((p) => p.featured)
+  return (marked.length ? marked : projects.value).slice(0, MAX_FEATURED)
+})
+const hiddenCount = computed(() => projects.value.length - featured.value.length)
 const currentIndex = ref(0)
-const currentProject = computed(() => projects.value[currentIndex.value])
+const currentProject = computed(() => featured.value[currentIndex.value])
 const showAll = ref(false)
+const allList = ref(null)
+
+/** Opens the full list and scrolls to it */
+async function openAll() {
+  showAll.value = true
+  await nextTick()
+  allList.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const { isOpen, openModal, closeModal, trapFocus } = useModal()
 const selectedProject = ref(null)
@@ -116,14 +147,14 @@ const selectedProject = ref(null)
 let touchStartX = 0
 
 function nextSlide() {
-  if (!projects.value.length) return
-  currentIndex.value = (currentIndex.value + 1) % projects.value.length
+  if (!featured.value.length) return
+  currentIndex.value = (currentIndex.value + 1) % featured.value.length
 }
 
 function prevSlide() {
-  if (!projects.value.length) return
+  if (!featured.value.length) return
   currentIndex.value =
-    (currentIndex.value - 1 + projects.value.length) % projects.value.length
+    (currentIndex.value - 1 + featured.value.length) % featured.value.length
 }
 
 function onTouchStart(e) {
@@ -220,10 +251,49 @@ function handleOpenModal(project, triggerEl) {
   border-radius: 4px;
 }
 
+.pagination-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
 .pagination-dots {
   display: flex;
   justify-content: center;
   gap: 0.65rem;
+}
+
+/* "+N projects": small stamp-like label after the dots */
+.more-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-brick);
+  background: rgb(var(--c-cream-rgb) / 0.88);
+  border: 2px dashed var(--color-brick);
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.more-btn:hover,
+.more-btn:focus-visible {
+  transform: rotate(0deg) scale(1.06);
+  background: rgb(var(--c-cream-rgb) / 1);
+}
+
+.carousel-hint {
+  margin: -0.75rem 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-coffee);
 }
 
 .dot-btn {

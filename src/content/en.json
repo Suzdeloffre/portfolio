@@ -1081,6 +1081,78 @@
           "evolutions": "The app is used every day. Next: replace ToDoToday with LifeQuest, reusing the same task model and recurrence engine.",
           "traces": []
         }
+      },
+      {
+        "id": "lifequest",
+        "numId": 8,
+        "groupe": "personnel",
+        "statut": "running on my PC, still in development",
+        "annee": "2026",
+        "title": "LifeQuest: a gamified personal ERP built as microservices",
+        "shortTitle": "LifeQuest",
+        "image": "",
+        "dates": "Dec. 2026 – present",
+        "lien": "https://github.com/Suzdeloffre/LifeQuest-ERP",
+        "featured": false,
+        "competences": [
+          "Software architecture",
+          "Interface design",
+          "Databases",
+          "Data security",
+          "Unit testing",
+          "Acceptance testing",
+          "Deployment"
+        ],
+        "tech": [
+          "TypeScript",
+          "Fastify",
+          "Vue 3",
+          "Pinia",
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "NATS JetStream",
+          "Docker Compose",
+          "Caddy",
+          "Vitest",
+          "pytest"
+        ],
+        "summary": "Gamified personal ERP in a medieval setting: calendar, tasks, projects, notes, inventories, finances, with XP, gold and quests.",
+        "stamp": "timbre2",
+        "details": {
+          "resume": "Web application organised as microservices (planning, notes, household, finances, progression, AI) behind a gateway. Each service has its own PostgreSQL database and communicates through events with NATS JetStream. Sensitive fields are encrypted per user. The interface is a castle map where each room opens a module.",
+          "contexte": "Personal project started in December 2026 to replace my former “LIFE OS” and, eventually, the ToDoToday Android app. It runs on my PC with Docker Compose and is used daily.",
+          "objectifs": [
+            "Bring the calendar, tasks, notes, inventories and budget together in a single application.",
+            "Keep sensitive data encrypted and send nothing outside.",
+            "Make getting organised motivating: XP, levels, gold and quests.",
+            "Never lose data during an update."
+          ],
+          "fonctionnalites": [
+            "Monthly calendar and tasks with steps, priorities that rise as the deadline approaches, and recurring tasks (same engine as ToDoToday).",
+            "Projects, notes with a rich editor, castle map with a library, theatre, armoury and pantry.",
+            "Treasure room: accounts, envelopes, savings goals and forecasts, modelled on my Excel budget workbook.",
+            "Progression: XP by priority and steps, habit streaks, quests, rewards shop; expensive wishes are unlocked with the gold earned.",
+            "Search notes “by meaning” with an AI model that runs on the machine."
+          ],
+          "defis": [
+            {
+              "probleme": "Making six services communicate without losing an event when one of them is stopped.",
+              "solution": "An outbox table in each database, durable JetStream consumers and idempotent processing: an event published during a downtime is handled exactly once on restart."
+            },
+            {
+              "probleme": "Encrypting sensitive data while still being able to search it.",
+              "solution": "Per-user AES-GCM encryption and a blind index (HMAC) for exact lookups; meaning-based search runs on vectors computed locally."
+            },
+            {
+              "probleme": "Updating the running application without putting data at risk.",
+              "solution": "Additive-only migrations, an update script that backs up every database before rebuilding, and tests in an isolated Docker environment."
+            }
+          ],
+          "role": "Personal project: specifications, architecture, splitting the work between AI agents (Claude Code), review, testing and deployment.",
+          "evolutions": "Running on my PC since December 2026. Next: the mobile app with Capacitor, Google Calendar sync and replacing ToDoToday.",
+          "traces": []
+        }
       }
     ],
     "toc": "Contents",

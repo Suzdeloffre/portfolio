@@ -1090,9 +1090,9 @@
         "annee": "2026",
         "title": "LifeQuest: a gamified personal ERP built as microservices",
         "shortTitle": "LifeQuest",
-        "image": "",
+        "image": "/images/projets/lifequest.webp",
         "dates": "Dec. 2026 – present",
-        "lien": "https://github.com/Suzdeloffre/LifeQuest-ERP",
+        "lien": "",
         "featured": false,
         "competences": [
           "Software architecture",
@@ -1151,7 +1151,24 @@
           ],
           "role": "Personal project: specifications, architecture, splitting the work between AI agents (Claude Code), review, testing and deployment.",
           "evolutions": "Running on my PC since December 2026. Next: the mobile app with Capacitor, Google Calendar sync and replacing ToDoToday.",
-          "traces": []
+          "traces": [
+            {
+              "src": "/images/traces/lifequest-chateau.webp",
+              "alt": "Castle map: each room opens a module (library, theatre, armoury, pantry, treasury, throne)."
+            },
+            {
+              "src": "/images/traces/lifequest-taches.webp",
+              "alt": "Task list sorted by priority, with the current step and overdue tasks flagged."
+            },
+            {
+              "src": "/images/traces/lifequest-coffres.webp",
+              "alt": "Treasure room: monthly summary and budget envelopes (made-up data)."
+            },
+            {
+              "src": "/images/traces/lifequest-trone.webp",
+              "alt": "Throne room: level, XP to the next level and gains log."
+            }
+          ]
         }
       }
     ],

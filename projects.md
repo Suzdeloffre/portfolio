@@ -599,10 +599,10 @@ L'application est utilisée chaque jour. La suite : remplacer ToDoToday par Life
 - annee: 2026
 - titre: LifeQuest : un ERP personnel gamifié, en microservices
 - titreCourt: LifeQuest
-- image: ""
+- image: /images/projets/lifequest.webp
 - dateDebut: Déc. 2026
 - dateFin: aujourd'hui
-- lien: https://github.com/Suzdeloffre/LifeQuest-ERP
+- lien: ""
 - competences: ["Architecture logicielle", "Conception d'interface", "Base de données", "Sécurité des données", "Tests unitaires", "Tests d'acceptation", "Déploiement"]
 - technologies: ["TypeScript", "Fastify", "Vue 3", "Pinia", "Python", "FastAPI", "PostgreSQL", "NATS JetStream", "Docker Compose", "Caddy", "Vitest", "pytest"]
 
@@ -652,4 +652,11 @@ En service sur mon PC depuis décembre 2026. La suite : l'application mobile ave
 
 ### traces
 
-[]
+- src: /images/traces/lifequest-chateau.webp
+  alt: Carte du château : chaque salle ouvre un module (bibliothèque, théâtre, armurerie, garde-manger, coffres, trône).
+- src: /images/traces/lifequest-taches.webp
+  alt: Liste des tâches rangées par priorité, avec l'étape en cours et le retard signalé.
+- src: /images/traces/lifequest-coffres.webp
+  alt: Salle des coffres : récapitulatif du mois et enveloppes de budget (données inventées).
+- src: /images/traces/lifequest-trone.webp
+  alt: Salle du trône : niveau, XP restant et journal des gains.

@@ -588,3 +588,75 @@ L'application est utilisée chaque jour. La suite : remplacer ToDoToday par Life
 ### traces
 
 []
+
+---
+
+## projet: lifequest
+
+- id: 8
+- groupe: personnel
+- statut: en service sur mon PC, toujours en développement
+- annee: 2026
+- titre: LifeQuest : un ERP personnel gamifié, en microservices
+- titreCourt: LifeQuest
+- image: /images/projets/lifequest.webp
+- dateDebut: Déc. 2026
+- dateFin: aujourd'hui
+- lien: ""
+- competences: ["Architecture logicielle", "Conception d'interface", "Base de données", "Sécurité des données", "Tests unitaires", "Tests d'acceptation", "Déploiement"]
+- technologies: ["TypeScript", "Fastify", "Vue 3", "Pinia", "Python", "FastAPI", "PostgreSQL", "NATS JetStream", "Docker Compose", "Caddy", "Vitest", "pytest"]
+
+### description
+
+ERP personnel gamifié dans un univers médiéval : agenda, tâches, projets, notes, inventaires, finances, avec XP, or et quêtes.
+
+### resume
+
+Application web organisée en microservices (planning, notes, maison, finances, progression, IA) derrière une passerelle. Chaque service a sa base PostgreSQL et communique par événements avec NATS JetStream. Les champs sensibles sont chiffrés par utilisateur. L'interface est une carte de château dont chaque salle ouvre un module.
+
+### contexte
+
+Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et, à terme, l'application Android ToDoToday. Il tourne sur mon PC avec Docker Compose et sert au quotidien.
+
+### objectifs
+
+- Réunir dans une seule application l'agenda, les tâches, les notes, les inventaires et le budget.
+- Garder les données sensibles chiffrées et ne rien envoyer à l'extérieur.
+- Rendre l'organisation motivante : XP, niveaux, or et quêtes.
+- Ne jamais perdre de données lors d'une mise à jour.
+
+### fonctionnalites
+
+- Agenda mensuel et tâches avec étapes, priorités qui montent à l'approche de l'échéance et tâches récurrentes (même moteur que ToDoToday).
+- Projets, notes avec éditeur riche, carte du château avec bibliothèque, théâtre, armurerie, garde-manger.
+- Salle des coffres : comptes, enveloppes, objectifs d'épargne et prévisions, modelés sur mon classeur Excel de budget.
+- Progression : XP selon la priorité et les étapes, séries d'habitudes, quêtes, boutique de récompenses ; les envies chères se débloquent avec l'or gagné.
+- Recherche dans les notes « par le sens » avec un modèle d'IA qui tourne sur la machine.
+
+### defis
+
+- probleme: Faire communiquer six services sans perdre d'événement quand l'un d'eux est arrêté.
+  solution: Table « outbox » dans chaque base, consommateurs JetStream durables et traitement idempotent : un événement publié pendant un arrêt est traité une seule fois au redémarrage.
+- probleme: Chiffrer les données sensibles tout en pouvant chercher dedans.
+  solution: Chiffrement AES-GCM par utilisateur et index aveugle (HMAC) pour les recherches exactes ; la recherche par le sens se fait sur des vecteurs calculés localement.
+- probleme: Mettre à jour l'application en service sans risquer les données.
+  solution: Migrations uniquement additives, script de mise à jour qui sauvegarde toutes les bases avant de reconstruire, et essais dans un environnement Docker isolé.
+
+### role
+
+Projet personnel : cahier des charges, architecture, découpage du travail entre des agents IA (Claude Code), relecture, tests et déploiement.
+
+### evolutions
+
+En service sur mon PC depuis décembre 2026. La suite : l'application mobile avec Capacitor, la synchronisation avec Google Agenda et le remplacement de ToDoToday.
+
+### traces
+
+- src: /images/traces/lifequest-chateau.webp
+  alt: Carte du château : chaque salle ouvre un module (bibliothèque, théâtre, armurerie, garde-manger, coffres, trône).
+- src: /images/traces/lifequest-taches.webp
+  alt: Liste des tâches rangées par priorité, avec l'étape en cours et le retard signalé.
+- src: /images/traces/lifequest-coffres.webp
+  alt: Salle des coffres : récapitulatif du mois et enveloppes de budget (données inventées).
+- src: /images/traces/lifequest-trone.webp
+  alt: Salle du trône : niveau, XP restant et journal des gains.

@@ -956,8 +956,8 @@
         "summary": "Steampunk-style Android app with two daily appointments: a spoken wake-up (weather, calendar, tasks, horoscope), then at 10 a.m. a letter that opens on a 10-article newspaper and a period radio show of about ten minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three ToDoToday tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
-          "contexte": "Personal project started on 2 December 2026, in development. The Android app reads ToDoToday's tasks and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
+          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three LifeQuest tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
+          "contexte": "Personal project started on 2 December 2026, in development. The Android app reads the calendar and tasks from LifeQuest and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
           "objectifs": [
             "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
             "Avoid always showing the same sources: at most one article per source in each edition, and sources rotate from one day to the next.",
@@ -1031,12 +1031,12 @@
         "id": "todotoday",
         "numId": 7,
         "groupe": "personnel",
-        "statut": "usable, still being improved",
+        "statut": "replaced by LifeQuest",
         "annee": "2026",
         "title": "ToDoToday: tasks that rise in priority as their deadline gets closer",
         "shortTitle": "ToDoToday",
         "image": "/images/projets/todotoday.webp",
-        "dates": "Nov. 2026 – present",
+        "dates": "Nov. 2026 – Dec. 2026",
         "lien": "https://github.com/Suzdeloffre/ToDoToday",
         "featured": false,
         "competences": [
@@ -1061,7 +1061,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Android app written in Kotlin with Jetpack Compose and Room. Each task has a chosen priority, which rises automatically as the deadline gets closer and comes back down if the deadline is moved. A task can be split into steps, each with its own deadline and priority: the task moves through the list as the steps are done.",
-          "contexte": "Personal project, built on my own, November – December 2026. ToDoToday also feeds the tasks to my Retrofutur home screen. It will eventually be replaced by LifeQuest, which reuses the same task model and the same recurrence engine.",
+          "contexte": "Personal project, built on my own, November – December 2026. ToDoToday also fed the tasks to version 2 of my Retrofutur home screen. I have replaced it with LifeQuest, which reuses the same task model and the same recurrence engine.",
           "objectifs": [
             "See first what matters today, without sorting tasks by hand.",
             "Finish long tasks on time by giving each step a deadline.",
@@ -1073,7 +1073,7 @@
             "List, Eisenhower matrix and calendar views (tasks and steps), a \"Done\" section, statistics and a shopping list.",
             "Recurring tasks: every N days, weeks, months or years, \"the 2nd Tuesday\", \"the last day of the month\"; skip an occurrence or stop the series while keeping the history.",
             "Home screen widget: overdue tasks first, current step shown, a box to tick.",
-            "Deadline notifications, JSON backup and restore, task access for Retrofutur."
+            "Deadline notifications, JSON backup and restore, task access for other apps."
           ],
           "defis": [
             {
@@ -1094,7 +1094,7 @@
             }
           ],
           "role": "Built on my own: specification, architecture, development and tests.",
-          "evolutions": "The app is used every day. Next: replace ToDoToday with LifeQuest, reusing the same task model and recurrence engine.",
+          "evolutions": "I no longer use ToDoToday: LifeQuest has taken over, with the same task model and recurrence engine.",
           "traces": []
         }
       },
@@ -1137,7 +1137,7 @@
         "stamp": "timbre2",
         "details": {
           "resume": "Web application organised as microservices (planning, notes, household, finances, progression, AI) behind a gateway. Each service has its own PostgreSQL database and communicates through events with NATS JetStream. Sensitive fields are encrypted per user. The interface is a castle map where each room opens a module.",
-          "contexte": "Personal project started in December 2026 to replace my former “LIFE OS” and, eventually, the ToDoToday Android app. It runs on my PC with Docker Compose and is used daily.",
+          "contexte": "Personal project started in December 2026 to replace my former “LIFE OS” and the ToDoToday Android app. It runs on my PC with Docker Compose and is used daily.",
           "objectifs": [
             "Bring the calendar, tasks, notes, inventories and budget together in a single application.",
             "Keep sensitive data encrypted and send nothing outside.",
@@ -1166,7 +1166,7 @@
             }
           ],
           "role": "Personal project: specifications, architecture, splitting the work between AI agents (Claude Code), review, testing and deployment.",
-          "evolutions": "Running on my PC since December 2026. Next: the mobile app with Capacitor, Google Calendar sync and replacing ToDoToday.",
+          "evolutions": "Running on my PC since December 2026. Next: the mobile app with Capacitor and Google Calendar sync.",
           "traces": [
             {
               "src": "/images/traces/lifequest-chateau.webp",

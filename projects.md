@@ -466,11 +466,11 @@ Application Android au style steampunk, en deux rendez-vous : un réveil parlé 
 
 ### resume
 
-Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
+Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de LifeQuest et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
 
 ### contexte
 
-Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.
+Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit l'agenda et les tâches de LifeQuest et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.
 
 ### objectifs
 
@@ -535,13 +535,13 @@ L'application et le serveur fonctionnent chaque jour depuis décembre 2026. Depu
 
 - id: 7
 - groupe: personnel
-- statut: utilisable, toujours en amélioration
+- statut: remplacé par LifeQuest
 - annee: 2026
 - titre: ToDoToday : des tâches qui montent en priorité à l'approche de l'échéance
 - titreCourt: ToDoToday
 - image: /images/projets/todotoday.webp
 - dateDebut: Nov. 2026
-- dateFin: aujourd'hui
+- dateFin: Déc. 2026
 - lien: https://github.com/Suzdeloffre/ToDoToday
 - competences: ["Développement mobile", "Conception d'interface", "Base de données", "Tests unitaires", "Tests d'acceptation"]
 - technologies: ["Kotlin", "Jetpack Compose (Material 3)", "Room", "WorkManager", "kotlinx.serialization", "Widget Android (RemoteViews)", "ContentProvider", "JUnit", "Robolectric"]
@@ -556,7 +556,7 @@ Application Android écrite en Kotlin avec Jetpack Compose et Room. Chaque tâch
 
 ### contexte
 
-Projet personnel, réalisé seule, novembre – décembre 2026. ToDoToday fournit aussi les tâches à mon écran d'accueil Retrofutur. Elle sera remplacée à terme par LifeQuest, qui reprend le même modèle de tâches et le même moteur de récurrence.
+Projet personnel, réalisé seule, novembre – décembre 2026. ToDoToday fournissait aussi les tâches à la version 2 de mon écran d'accueil Retrofutur. Je l'ai remplacée par LifeQuest, qui reprend le même modèle de tâches et le même moteur de récurrence.
 
 ### objectifs
 
@@ -571,7 +571,7 @@ Projet personnel, réalisé seule, novembre – décembre 2026. ToDoToday fourni
 - Vues liste, matrice d'Eisenhower et calendrier (tâches et étapes), section « Terminées », statistiques et liste de courses.
 - Tâches récurrentes : tous les N jours, semaines, mois ou ans, « le 2e mardi », « le dernier jour du mois » ; sauter une occurrence ou arrêter la série en gardant l'historique.
 - Widget d'accueil : tâches en retard d'abord, étape en cours affichée, case pour cocher.
-- Notifications d'échéance, sauvegarde et restauration au format JSON, accès aux tâches pour Retrofutur.
+- Notifications d'échéance, sauvegarde et restauration au format JSON, accès aux tâches pour d'autres applications.
 
 ### defis
 
@@ -590,7 +590,7 @@ Projet réalisé seule : cahier des charges, architecture, développement et tes
 
 ### evolutions
 
-L'application est utilisée chaque jour. La suite : remplacer ToDoToday par LifeQuest, en reprenant le même modèle de tâches et le même moteur de récurrence.
+Je n'utilise plus ToDoToday : LifeQuest a pris le relais, avec le même modèle de tâches et le même moteur de récurrence.
 
 ### traces
 
@@ -623,7 +623,7 @@ Application web organisée en microservices (planning, notes, maison, finances, 
 
 ### contexte
 
-Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et, à terme, l'application Android ToDoToday. Il tourne sur mon PC avec Docker Compose et sert au quotidien.
+Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et l'application Android ToDoToday. Il tourne sur mon PC avec Docker Compose et sert au quotidien.
 
 ### objectifs
 
@@ -655,7 +655,7 @@ Projet personnel : cahier des charges, architecture, découpage du travail entre
 
 ### evolutions
 
-En service sur mon PC depuis décembre 2026. La suite : l'application mobile avec Capacitor, la synchronisation avec Google Agenda et le remplacement de ToDoToday.
+En service sur mon PC depuis décembre 2026. La suite : l'application mobile avec Capacitor et la synchronisation avec Google Agenda.
 
 ### traces
 

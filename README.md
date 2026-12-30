@@ -35,10 +35,11 @@ Les chemins des fichiers publics passent par `$asset()` (défini dans `src/main.
 
 ## Projets présentés
 
-VerifEtiquette et le module de stock DEDALE (alternance à l'EFS, code interne non publiable), l'analyse de la billetterie PlazaTango, Retrofutur et Farkle (projets personnels).
+VerifEtiquette et le module de stock DEDALE (alternance à l'EFS, code interne non publiable), l'analyse de la billetterie PlazaTango, Retrofutur, Farkle, The Suzette Time, ToDoToday et LifeQuest (projets personnels).
 Dépôts des projets personnels :
 
 - [The Suzette Time](https://github.com/Suzdeloffre/TheSuzetteTime)
 - [Farkle](https://github.com/Suzdeloffre/Farkle) (jouable sur https://farkle-jeu.web.app)
 - [Retrofutur](https://github.com/Suzdeloffre/Retrofutur)
+- [ToDoToday](https://github.com/Suzdeloffre/ToDoToday)
 - [PlazaTango, billetterie](https://github.com/Suzdeloffre/PlazaTango-billetterie)

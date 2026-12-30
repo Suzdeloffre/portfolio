@@ -956,8 +956,8 @@
         "summary": "Application Android au style steampunk, en deux rendez-vous : un réveil parlé (météo, agenda, tâches, horoscope) puis, à 10 h, une lettre qui s'ouvre sur un journal de 10 articles et une radio d'époque d'une dizaine de minutes.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de ToDoToday et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
-          "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit les tâches de ToDoToday et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.",
+          "resume": "Journal personnel pour Android, en deux rendez-vous. Au réveil, à l'heure choisie, une musique monte puis une voix d'époque donne la météo, l'agenda, trois tâches de LifeQuest et l'horoscope (calculé d'après les astres, pour le divertissement). À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.",
+          "contexte": "Projet personnel commencé le 2 décembre 2026, en cours de développement. L'application Android lit l'agenda et les tâches de LifeQuest et s'articule avec Retrofutur grâce à un ContentProvider. Un serveur prépare chaque édition la nuit et la met à jour à 9 h 30 si une nouvelle importante est arrivée. Version 3 en service depuis le 10 décembre 2026.",
           "objectifs": [
             "Remplacer l'ouverture d'applications d'actualité par un journal court, choisi à l'avance, à écouter ou à lire au réveil.",
             "Ne pas montrer toujours les mêmes sources : au plus un article par source et par édition, et une rotation des sources d'un jour à l'autre.",
@@ -1031,12 +1031,12 @@
         "id": "todotoday",
         "numId": 7,
         "groupe": "personnel",
-        "statut": "utilisable, toujours en amélioration",
+        "statut": "remplacé par LifeQuest",
         "annee": "2026",
         "title": "ToDoToday : des tâches qui montent en priorité à l'approche de l'échéance",
         "shortTitle": "ToDoToday",
         "image": "/images/projets/todotoday.webp",
-        "dates": "Nov. 2026 – aujourd'hui",
+        "dates": "Nov. 2026 – Déc. 2026",
         "lien": "https://github.com/Suzdeloffre/ToDoToday",
         "featured": false,
         "competences": [
@@ -1061,7 +1061,7 @@
         "stamp": "timbre",
         "details": {
           "resume": "Application Android écrite en Kotlin avec Jetpack Compose et Room. Chaque tâche a une priorité choisie, qui monte automatiquement quand l'échéance approche et redescend si on la repousse. Une tâche peut être découpée en étapes qui ont chacune leur échéance et leur priorité : la tâche change de place dans la liste au fil des étapes.",
-          "contexte": "Projet personnel, réalisé seule, novembre – décembre 2026. ToDoToday fournit aussi les tâches à mon écran d'accueil Retrofutur. Elle sera remplacée à terme par LifeQuest, qui reprend le même modèle de tâches et le même moteur de récurrence.",
+          "contexte": "Projet personnel, réalisé seule, novembre – décembre 2026. ToDoToday fournissait aussi les tâches à la version 2 de mon écran d'accueil Retrofutur. Je l'ai remplacée par LifeQuest, qui reprend le même modèle de tâches et le même moteur de récurrence.",
           "objectifs": [
             "Voir d'abord ce qui compte aujourd'hui, sans trier les tâches à la main.",
             "Finir à temps les tâches longues en donnant une échéance à chaque étape.",
@@ -1073,7 +1073,7 @@
             "Vues liste, matrice d'Eisenhower et calendrier (tâches et étapes), section « Terminées », statistiques et liste de courses.",
             "Tâches récurrentes : tous les N jours, semaines, mois ou ans, « le 2e mardi », « le dernier jour du mois » ; sauter une occurrence ou arrêter la série en gardant l'historique.",
             "Widget d'accueil : tâches en retard d'abord, étape en cours affichée, case pour cocher.",
-            "Notifications d'échéance, sauvegarde et restauration au format JSON, accès aux tâches pour Retrofutur."
+            "Notifications d'échéance, sauvegarde et restauration au format JSON, accès aux tâches pour d'autres applications."
           ],
           "defis": [
             {
@@ -1094,7 +1094,7 @@
             }
           ],
           "role": "Projet réalisé seule : cahier des charges, architecture, développement et tests.",
-          "evolutions": "L'application est utilisée chaque jour. La suite : remplacer ToDoToday par LifeQuest, en reprenant le même modèle de tâches et le même moteur de récurrence.",
+          "evolutions": "Je n'utilise plus ToDoToday : LifeQuest a pris le relais, avec le même modèle de tâches et le même moteur de récurrence.",
           "traces": []
         }
       },
@@ -1137,7 +1137,7 @@
         "stamp": "timbre2",
         "details": {
           "resume": "Application web organisée en microservices (planning, notes, maison, finances, progression, IA) derrière une passerelle. Chaque service a sa base PostgreSQL et communique par événements avec NATS JetStream. Les champs sensibles sont chiffrés par utilisateur. L'interface est une carte de château dont chaque salle ouvre un module.",
-          "contexte": "Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et, à terme, l'application Android ToDoToday. Il tourne sur mon PC avec Docker Compose et sert au quotidien.",
+          "contexte": "Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et l'application Android ToDoToday. Il tourne sur mon PC avec Docker Compose et sert au quotidien.",
           "objectifs": [
             "Réunir dans une seule application l'agenda, les tâches, les notes, les inventaires et le budget.",
             "Garder les données sensibles chiffrées et ne rien envoyer à l'extérieur.",
@@ -1166,7 +1166,7 @@
             }
           ],
           "role": "Projet personnel : cahier des charges, architecture, découpage du travail entre des agents IA (Claude Code), relecture, tests et déploiement.",
-          "evolutions": "En service sur mon PC depuis décembre 2026. La suite : l'application mobile avec Capacitor, la synchronisation avec Google Agenda et le remplacement de ToDoToday.",
+          "evolutions": "En service sur mon PC depuis décembre 2026. La suite : l'application mobile avec Capacitor et la synchronisation avec Google Agenda.",
           "traces": [
             {
               "src": "/images/traces/lifequest-chateau.webp",

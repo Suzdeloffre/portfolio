@@ -666,47 +666,63 @@
         "id": "retrofutur",
         "numId": 4,
         "groupe": "personnel",
-        "statut": "usable, still being improved",
+        "statut": "version 3 in development",
         "annee": "2025-2026",
         "title": "Retrofutur: a distraction-free phone home screen",
         "shortTitle": "Retrofutur",
-        "image": "/images/projets/retrofutur-v3.webp",
+        "image": "/images/projets/retrofutur-laiton.webp",
         "dates": "May 2026 – present",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "featured": true,
         "competences": [
           "Mobile development",
           "Interface design",
+          "Questioning a need",
+          "Visual identity",
           "Open data processing",
-          "Debugging",
-          "Unit testing"
+          "Automated testing"
         ],
         "tech": [
           "Kotlin",
           "Jetpack Compose",
+          "REST API (LifeQuest)",
           "GTFS and GTFS-RT (SNCF, Optymo, Ginko)",
-          "Android calendar (CalendarContract)",
-          "NotificationListenerService"
+          "NotificationListenerService",
+          "WorkManager",
+          "Robolectric"
         ],
-        "summary": "Android app that replaces the phone's home screen with three minimal pages: the essentials, the day's plan (tasks and calendar) and the next trains and buses.",
+        "summary": "Android app that replaces the phone's home screen with the essentials: the time, messages, the day and five tasks. Version 3 returns to the original goal, which I had lost sight of.",
         "stamp": "timbre4",
         "details": {
-          "resume": "Android app written in Kotlin that replaces the phone's home screen with three pages and no scrolling, to limit distraction: the essentials (clock, a few apps, alerts), the day's plan and the next trains and buses.",
-          "contexte": "Personal project started in May 2026, which I use as my phone's home screen. It is usable and still being improved.",
+          "resume": "Retrofutur is an Android home screen designed to limit distraction. As features piled up, version 2 had become a dashboard, and I stopped using it. Version 3 starts again from the original goal: an airlock you pass through, which shows the essentials and offers nothing else.",
+          "contexte": "Personal project started in May 2026. In December 2026, I realised I no longer used my own app: the more I added to it, the less sense it made. I had lost sight of the original goal, which was to use my phone deliberately. So I went back to the need and redesigned it, with mock-ups before any code.",
           "objectifs": [
-            "Limit distractions by keeping only the essentials on the home screen.",
-            "See my tasks, my calendar and my next trains and buses at a glance."
+            "Return to the original purpose: a phone that is useful outdoors and for communicating, then put down.",
+            "Keep one simple rule: nothing enters the home screen unless something leaves it.",
+            "Read a message in full to know whether to reply now.",
+            "Feel time passing, with a gauge of the day around the clock."
           ],
           "fonctionnalites": [
-            "Three pages with no scrolling, swiped sideways: home (clock, apps, alerts), plan, transport.",
-            "Today's tasks from my ToDoToday app, to tick or add, updated live.",
-            "Calendar for the next 7 days (Samsung Calendar, Google Calendar) with each calendar's colour, a countdown and ToDoToday deadlines.",
-            "Besançon – Belfort trains with a countdown, the next train highlighted, a colour per departure station and real-time delays (SNCF).",
-            "Belfort buses (Optymo) and Besançon buses and trams (Ginko): filter buttons, stops chosen in the app, one line per departure \"stop - time - in X min - line → destination\".",
-            "Notifications readable in full on the home screen, tap to open the app and reply, Do Not Disturb mode respected.",
-            "Shortcuts to the clock, the calendar and Spotify; screen lock."
+            "Clock surrounded by a gauge of the day: the magpie's lantern marks the present moment.",
+            "Messages (SMS, WhatsApp, Discord) readable in full; the panel keeps its size and scrolls, and a small triangle shows there is more to read.",
+            "The day and five tasks read from my LifeQuest app, ticked from the home screen, with the latest data kept offline.",
+            "Matching lock screen: a porthole, then the time and name of the next appointment.",
+            "\"Something else…\": to open another app, you type its name; nothing is suggested.",
+            "Transport page kept: real-time Besançon – Belfort trains, Belfort buses, Besançon buses and trams."
           ],
           "defis": [
+            {
+              "probleme": "I had stopped using the app: every gap called for an addition, and every addition moved it away from its goal.",
+              "solution": "Back to the need, then removal of everything that did not serve it (music, shortcuts, 7-day calendar), with the rule \"nothing enters unless something leaves\" written into the requirements."
+            },
+            {
+              "probleme": "The first three mock-ups of version 3 met the need, but their style was too childish for me.",
+              "solution": "I kept the best of each (the palette, the tabs, the dial) in a single steampunk direction, built around my logo, a magpie carrying a lantern."
+            },
+            {
+              "probleme": "Many notifications would have stretched the panel and pushed the rest of the screen away.",
+              "solution": "A fixed-size panel whose content scrolls, with a triangle that disappears once the bottom is reached."
+            },
             {
               "probleme": "No train was shown: in the SNCF archive, the timetable file (90 MB) comes before the trips file, and reading it as a stream lost every train.",
               "solution": "The archive is cached once a day and read in the required order; only today's trips and the stops shown are kept in memory."
@@ -722,26 +738,26 @@
             {
               "probleme": "Re-reading up to 90 MB of timetables every day drained the battery and slowed down start-up.",
               "solution": "Results of the day cached (a few KB), and computations done only when the transport page is visible and the screen is on."
-            },
-            {
-              "probleme": "All-day calendar events could slip to the previous day depending on the time zone.",
-              "solution": "Dates read in UTC, behaviour checked by unit tests."
             }
           ],
-          "role": "Project carried out on my own.",
-          "evolutions": "- Real-time buses: not published by Optymo, available from Ginko with an API key to request.\n- Choose the SNCF stations from the app.",
+          "role": "Project carried out on my own: need, design choices, art direction and logo. Version 3 mock-ups and code made with the help of an AI assistant.",
+          "evolutions": "- Use version 3 every day and check that it keeps to its goal.\n- Real-time buses: not published by Optymo, available from Ginko with an API key to request.",
           "traces": [
             {
-              "src": "/images/traces/retrofutur-accueil-v3.webp",
-              "alt": "Home page: clock, settings and lock, quick apps, media and alerts."
+              "src": "/images/traces/retrofutur-laiton-accueil.webp",
+              "alt": "Version 3 mock-up, home: gauge of the day with the lantern magpie, my logo, then messages, day and tasks (fictitious data)."
             },
             {
-              "src": "/images/traces/retrofutur-planning-v3.webp",
-              "alt": "Plan page: ToDoToday tasks and calendar with colours, countdown and deadlines (example with fictitious data)."
+              "src": "/images/traces/retrofutur-laiton-veille.webp",
+              "alt": "Version 3 mock-up, lock screen: my logo, the lantern magpie, in a porthole, and the next appointment (fictitious data)."
             },
             {
-              "src": "/images/traces/retrofutur-transport-v3.webp",
-              "alt": "Transport page: filters, real-time Besançon – Belfort trains, Belfort buses and Besançon buses and trams."
+              "src": "/images/traces/retrofutur-pistes.webp",
+              "alt": "Exploration: the first three mock-ups, Dusk, Aquarium and Cockpit; the final version takes their palette, tabs and dial."
+            },
+            {
+              "src": "/images/projets/retrofutur-v3.webp",
+              "alt": "Before: version 2, green on black, with its three pages, home, plan and transport, which had become a dashboard."
             }
           ]
         }

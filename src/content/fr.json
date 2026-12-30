@@ -666,47 +666,63 @@
         "id": "retrofutur",
         "numId": 4,
         "groupe": "personnel",
-        "statut": "utilisable, toujours en amélioration",
+        "statut": "version 3 en cours de développement",
         "annee": "2025-2026",
         "title": "Retrofutur : un écran d'accueil de téléphone sans distraction",
         "shortTitle": "Retrofutur",
-        "image": "/images/projets/retrofutur-v3.webp",
+        "image": "/images/projets/retrofutur-laiton.webp",
         "dates": "Mai 2026 – aujourd'hui",
         "lien": "https://github.com/Suzdeloffre/Retrofutur",
         "featured": true,
         "competences": [
           "Développement mobile",
           "Conception d'interface",
+          "Remise en question d'un besoin",
+          "Identité visuelle",
           "Traitement de données ouvertes",
-          "Débogage",
-          "Tests unitaires"
+          "Tests automatisés"
         ],
         "tech": [
           "Kotlin",
           "Jetpack Compose",
+          "API REST (LifeQuest)",
           "GTFS et GTFS-RT (SNCF, Optymo, Ginko)",
-          "Agenda Android (CalendarContract)",
-          "NotificationListenerService"
+          "NotificationListenerService",
+          "WorkManager",
+          "Robolectric"
         ],
-        "summary": "Application Android qui remplace l'écran d'accueil du téléphone par trois pages épurées : l'essentiel, le planning (tâches et agenda) et les prochains trains et bus.",
+        "summary": "Application Android qui remplace l'écran d'accueil du téléphone par l'essentiel : l'heure, les messages, la journée et cinq tâches. La version 3 revient à l'objectif de départ, que j'avais perdu de vue.",
         "stamp": "timbre4",
         "details": {
-          "resume": "Application Android écrite en Kotlin qui remplace l'écran d'accueil du téléphone par trois pages sans défilement, pour limiter la distraction : l'essentiel (horloge, quelques applications, alertes), le planning du jour et les prochains transports.",
-          "contexte": "Projet personnel commencé en mai 2026, que j'utilise comme écran d'accueil de mon téléphone. Il est utilisable et toujours en amélioration.",
+          "resume": "Retrofutur est un écran d'accueil Android conçu pour limiter la distraction. Au fil des ajouts, la version 2 était devenue un tableau de bord, et j'ai cessé de l'utiliser. La version 3 repart de l'objectif initial : un sas que l'on traverse, qui montre l'essentiel et ne propose rien d'autre.",
+          "contexte": "Projet personnel commencé en mai 2026. En décembre 2026, j'ai fait le constat que je n'utilisais plus ma propre application : plus j'y ajoutais d'éléments, plus elle perdait son sens. J'avais perdu de vue l'objectif de base, qui était d'utiliser mon téléphone de façon délibérée. J'ai donc repris la conception depuis le besoin, avec des maquettes avant de coder.",
           "objectifs": [
-            "Limiter les distractions en ne gardant sur l'écran d'accueil que l'essentiel.",
-            "Voir en un coup d'œil mes tâches, mon agenda et mes prochains trains et bus."
+            "Revenir au but premier : un téléphone qui sert dehors et pour communiquer, puis que l'on repose.",
+            "Tenir une règle simple : rien n'entre sur l'accueil sans que quelque chose en sorte.",
+            "Lire un message en entier pour savoir s'il faut répondre maintenant.",
+            "Ressentir le temps qui passe, avec une jauge de la journée autour de l'heure."
           ],
           "fonctionnalites": [
-            "Trois pages sans défilement, que l'on fait glisser : accueil (horloge, applications, alertes), planning, transports.",
-            "Tâches du jour de mon application ToDoToday, à cocher ou à ajouter, mises à jour en direct.",
-            "Agenda des 7 prochains jours (Samsung Calendar, Google Agenda) avec la couleur de chaque agenda, un compte à rebours et les échéances de ToDoToday.",
-            "Trains Besançon – Belfort avec compte à rebours, prochain train mis en évidence, couleur selon la gare de départ et retards en temps réel (SNCF).",
-            "Bus de Belfort (Optymo) et bus et tram de Besançon (Ginko) : filtres par boutons, arrêts choisis dans l'application, une ligne par départ « arrêt - heure - dans X min - ligne → destination ».",
-            "Notifications lisibles en entier sur l'accueil, appui pour ouvrir l'application et répondre, mode « Ne pas déranger » respecté.",
-            "Raccourcis vers l'horloge, l'agenda et Spotify ; verrouillage de l'écran."
+            "Heure entourée d'une jauge de la journée : la lanterne de la pie marque l'instant présent.",
+            "Messages (SMS, WhatsApp, Discord) lisibles en entier ; le panneau garde sa taille et défile, un petit triangle signale qu'il reste quelque chose à lire.",
+            "Journée et cinq tâches lues dans mon application LifeQuest, à cocher depuis l'accueil, avec les dernières données gardées hors connexion.",
+            "Écran de veille assorti : un hublot, puis l'heure et le nom du prochain rendez-vous.",
+            "« Autre chose… » : pour ouvrir une autre application, il faut taper son nom ; rien n'est suggéré.",
+            "Page des transports conservée : trains Besançon – Belfort en temps réel, bus de Belfort, bus et tram de Besançon."
           ],
           "defis": [
+            {
+              "probleme": "J'avais cessé d'utiliser l'application : chaque manque appelait un ajout, et chaque ajout l'éloignait de son objectif.",
+              "solution": "Retour au besoin, puis suppression de tout ce qui n'y répondait pas (musique, raccourcis, agenda sur 7 jours) et règle « rien n'entre sans que quelque chose sorte » inscrite dans le cahier des charges."
+            },
+            {
+              "probleme": "Les trois premières maquettes de la version 3 répondaient au besoin, mais leur style était trop enfantin pour moi.",
+              "solution": "J'ai gardé le meilleur de chacune (la palette, les onglets, le cadran) dans une seule direction steampunk, construite autour de mon logo, une pie qui porte une lanterne."
+            },
+            {
+              "probleme": "Beaucoup de notifications auraient agrandi le panneau et repoussé le reste de l'écran.",
+              "solution": "Panneau de taille fixe dont le contenu défile, avec un triangle qui disparaît une fois arrivé en bas."
+            },
             {
               "probleme": "Aucun train ne s'affichait : dans l'archive SNCF, le fichier des horaires (90 Mo) est placé avant celui des trajets, et la lecture en flux les perdait tous.",
               "solution": "Archive mise en cache une fois par jour puis lue dans l'ordre nécessaire ; seuls les trajets du jour et les arrêts affichés restent en mémoire."
@@ -722,26 +738,26 @@
             {
               "probleme": "Relire chaque jour jusqu'à 90 Mo d'horaires vidait la batterie et ralentissait le démarrage.",
               "solution": "Résultats du jour mis en cache (quelques Ko) et calculs faits seulement quand la page transports est visible et l'écran allumé."
-            },
-            {
-              "probleme": "Les événements « journée entière » de l'agenda risquaient de glisser au jour précédent selon le fuseau horaire.",
-              "solution": "Dates lues en UTC, comportement vérifié par des tests unitaires."
             }
           ],
-          "role": "Projet réalisé seule.",
-          "evolutions": "- Temps réel des bus : non publié par Optymo, disponible chez Ginko avec une clé d'API à demander.\n- Choisir les gares SNCF depuis l'application.",
+          "role": "Projet réalisé seule : besoin, choix de conception, direction artistique et logo. Maquettes et code de la version 3 réalisés avec l'aide d'un assistant IA.",
+          "evolutions": "- Utiliser la version 3 au quotidien et vérifier qu'elle tient son objectif.\n- Temps réel des bus : non publié par Optymo, disponible chez Ginko avec une clé d'API à demander.",
           "traces": [
             {
-              "src": "/images/traces/retrofutur-accueil-v3.webp",
-              "alt": "Page d'accueil : horloge, réglages et verrouillage, applications rapides, médias et alertes."
+              "src": "/images/traces/retrofutur-laiton-accueil.webp",
+              "alt": "Maquette de la version 3, accueil : jauge de la journée avec la pie à la lanterne, mon logo, puis messages, journée et tâches (données fictives)."
             },
             {
-              "src": "/images/traces/retrofutur-planning-v3.webp",
-              "alt": "Page planning : tâches ToDoToday et agenda avec couleurs, compte à rebours et échéances (exemple avec des données fictives)."
+              "src": "/images/traces/retrofutur-laiton-veille.webp",
+              "alt": "Maquette de la version 3, écran de veille : mon logo, la pie à la lanterne, dans un hublot, et le prochain rendez-vous (données fictives)."
             },
             {
-              "src": "/images/traces/retrofutur-transport-v3.webp",
-              "alt": "Page transports : filtres, trains Besançon – Belfort en temps réel, bus de Belfort et bus et tram de Besançon."
+              "src": "/images/traces/retrofutur-pistes.webp",
+              "alt": "Recherche : les trois premières maquettes, Crépuscule, Aquarium et Cockpit, dont la version finale reprend la palette, les onglets et le cadran."
+            },
+            {
+              "src": "/images/projets/retrofutur-v3.webp",
+              "alt": "Avant : la version 2, en vert sur noir, avec ses trois pages accueil, planning et transports, devenue un tableau de bord."
             }
           ]
         }

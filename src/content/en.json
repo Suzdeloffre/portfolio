@@ -567,10 +567,6 @@
               "solution": "A dedicated cleaning function, validated with a colleague."
             },
             {
-              "probleme": "A method of the application created a form inside a form.",
-              "solution": "Replaced with HTML submit buttons."
-            },
-            {
               "probleme": "A delay of more than a month, due to maintenance tasks (for example preparing workstations for the new apprentices) and to errors that do not show on screen, not planned in the schedule.",
               "solution": "Priorities reassessed and some features postponed to later deliverables."
             }
@@ -716,12 +712,8 @@
               "solution": "Back to the need, then removal of everything that did not serve it (music, shortcuts, 7-day calendar), with the rule \"nothing enters unless something leaves\" written into the requirements."
             },
             {
-              "probleme": "The first three mock-ups of version 3 met the need, but their style was too childish for me.",
-              "solution": "I kept the best of each (the palette, the tabs, the dial) in a single steampunk direction, built around my logo, a magpie carrying a lantern."
-            },
-            {
-              "probleme": "Many notifications would have stretched the panel and pushed the rest of the screen away.",
-              "solution": "A fixed-size panel whose content scrolls, with a triangle that disappears once the bottom is reached."
+              "probleme": "All-day calendar events could slip to the previous day depending on the time zone.",
+              "solution": "Dates read in UTC, behaviour checked by unit tests."
             },
             {
               "probleme": "No train was shown: in the SNCF archive, the timetable file (90 MB) comes before the trips file, and reading it as a stream lost every train.",
@@ -829,14 +821,6 @@
           ],
           "defis": [
             {
-              "probleme": "Choosing a cross-platform technology for online play, without a server to host and maintain.",
-              "solution": "Comparison of Kotlin Multiplatform and Flutter: Flutter chosen with Firebase (accounts, database, notifications, server functions), which are better integrated in Flutter."
-            },
-            {
-              "probleme": "Offering a mode without help, without letting any forbidden move through.",
-              "solution": "Rules that reject any selection containing a die that scores nothing, and an interface that does not say why in strict mode."
-            },
-            {
               "probleme": "Preventing cheating online, when any app can be modified.",
               "solution": "The server is the authority: a Cloud Function rolls the dice and validates every move; the database rejects any direct write to a game (security rules tested, then checked on the real project)."
             },
@@ -845,36 +829,12 @@
               "solution": "A single test-case file checked on both sides: the app and the server cannot diverge without a test failing."
             },
             {
-              "probleme": "Strict mode cannot be enforced technically: the dice are visible, and a modified app could compute the help.",
-              "solution": "Relying on transparency: each player's mode is shown to the opponent and recorded in the history."
-            },
-            {
               "probleme": "For the friend accepting a challenge: “Unable to load the game”.",
               "solution": "The app read the game one second before the server created it, and the read rule rejected it. Reading a missing game is now allowed (nothing to reveal), with a new test and a “Retry” button."
             },
             {
-              "probleme": "The database was created in the United States instead of Paris during a deployment.",
-              "solution": "Empty database deleted and recreated in Paris; since then, I check what a command creates automatically before running it."
-            },
-            {
-              "probleme": "Giving the bot a “king's fool” personality without making it absurd: it had to take a risk about once per game.",
-              "solution": "Simulation of thousands of games: a game lasts only about 6 turns for him, with about 4 chances to take a risk. A one-in-four chance at each opportunity gives one folly per game on average, checked by a test."
-            },
-            {
-              "probleme": "Handling a player who stops playing in a group game, without blocking the others or removing them too quickly.",
-              "solution": "Turns are limited to 3 minutes: the turn scores 0 and the host decides whether to remove or keep the player. The time limit is checked by the server, which reads the time itself."
-            },
-            {
-              "probleme": "The database security rules cannot loop over a list: they cannot check that every invitee is a friend of the host.",
-              "solution": "Lobbies are created by server functions, which check every friendship; the app cannot write to them directly."
-            },
-            {
-              "probleme": "Making online play smoother without paying for an always-on server.",
-              "solution": "An audit of the exchanges with the server, then several fixes: the end-of-turn notification no longer delays the reply to the player, the server is woken up as soon as a game is opened, a move only writes what changes, and the dice roll on screen while waiting. The live selection goes through a small separate document, validated by the security rules, instead of a server call on every tap."
-            },
-            {
               "probleme": "Notifications reached the computer but no longer the phone.",
-              "solution": "Diagnosis on the phone itself, by inspecting the web app remotely: the browser's notification service renewed the device identifier on its own, without telling the app, and the server then deleted the old one. The app now registers the identifier again every time it comes back to the foreground; a notification arrives in 1.5 s."
+              "solution": "By inspecting the web app on the phone remotely, I saw that the browser's notification service renewed the device identifier on its own and that the server deleted the old one. The app now registers the identifier again every time it comes back to the foreground: a notification arrives in 1.5 s."
             },
             {
               "probleme": "An “encrypted” chat even though the messages are stored by Firebase.",
@@ -883,10 +843,6 @@
             {
               "probleme": "Checking that the game handles the load and resists cheating, without risking the real database.",
               "solution": "Simulations of complete games with 2, 3 and 5 players: 50 simultaneous games without errors, 420 cheating attempts all refused, and real measurements in production (about 0.1 s per move). Caching cuts the reads of a 5-player game by about 30%."
-            },
-            {
-              "probleme": "GitHub flagged the Firebase API keys as exposed secrets.",
-              "solution": "They are public identifiers, present in any published app. The real protection: security rules, keys restricted to the site, and App Check (checking that requests come from the app)."
             }
           ],
           "role": "Project carried out on my own.",
@@ -953,19 +909,20 @@
           "Secret Manager",
           "Cloud Scheduler"
         ],
-        "summary": "Steampunk-style Android app with two daily appointments: a spoken wake-up (weather, calendar, tasks, horoscope), then at 10 a.m. a letter that opens on a 10-article newspaper and a period radio show of about ten minutes.",
+        "summary": "Steampunk-style Android app: at 10 a.m. a letter opens on a 10-article newspaper and a period radio show of about ten minutes, to listen to on the phone or on the speaker at home.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal newspaper for Android, in two appointments. At the chosen wake-up time, music rises, then a period voice gives the weather, the calendar, three LifeQuest tasks and the horoscope (calculated from the stars, for entertainment). At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. A single voice, the same on the server and on the phone, reads everything.",
-          "contexte": "Personal project started on 2 December 2026, in development. The Android app reads the calendar and tasks from LifeQuest and connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
+          "resume": "Personal newspaper for Android. At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. On Sundays, the show ends with the horoscope for the week (calculated from the stars, for entertainment). The radio can be listened to on the phone or on the speaker at home, played by the server.",
+          "contexte": "Personal project started on 2 December 2026, in development. The Android app connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
           "objectifs": [
-            "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read on waking up.",
+            "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read in the morning.",
             "Avoid always showing the same sources: at most one article per source in each edition, and sources rotate from one day to the next.",
             "Choose articles according to what the reader wants to learn, described in a portrait she writes herself.",
             "Keep the project free to use."
           ],
           "fonctionnalites": [
-            "Spoken wake-up at the chosen time (adjustable music, then weather, calendar, tasks and horoscope), without news, with a wake-up screen (pause, stop), also on the lock screen, and a button to replay it during the day.",
+            "Radio to listen to on the phone or on the speaker at home, played by the server, as you choose.",
+            "Horoscope for the week every Sunday, Western and Chinese, read at the end of the news; a tab shows the seven days.",
             "Reader portrait written in the settings (tastes, expectations, topics to avoid): it guides the choice of articles and the writing of the reports and the radio show.",
             "10 a.m. newspaper announced by a “letter” notification: front page of 10 articles, a long version of each article and 3 reports cross-checked across several free sources, with the author and their expertise when known.",
             "Articles chosen from 207 RSS feeds, scored on interest, novelty, importance (number of similar headlines), freshness and source reliability (multilingual embeddings).",
@@ -973,7 +930,7 @@
             "Weekly theme balance in percentages, adjusted by 👍 / 👎 votes in the app.",
             "One-month memory: repeats are discarded and “As we told you” links point to a past edition.",
             "9:30 a.m. update: a clearly more important article replaces the least relevant one.",
-            "Steampunk world: envelope, letter, paper front page and period radio voice, the same for the news, the calendar and the tasks (offline speech synthesis on the phone).",
+            "Steampunk world: envelope, letter, paper front page and period radio voice, the same on the server and on the phone (offline speech synthesis).",
             "Generation on Google Cloud: an API and a scheduled job, both scaling down to zero when not in use."
           ],
           "defis": [
@@ -982,24 +939,12 @@
               "solution": "At most 10 AI calls a day, 6 of them on the best model (Gemini free tier), and Cloud Run scaling down to zero, with scheduled jobs."
             },
             {
-              "probleme": "A radio show faithful to the sources, without copying the newspaper.",
-              "solution": "Summaries are made by the AI from the text of the articles, then read out like a show, without rewriting the front page."
-            },
-            {
-              "probleme": "Avoid coding blindly an app that depends on time, the network and other apps.",
-              "solution": "Acceptance tests written before the code (scenarios A-01 to A-175), automated on the JVM with Robolectric whenever possible."
-            },
-            {
-              "probleme": "The overnight job exceeded the planned memory (peak of 2.3 GB).",
-              "solution": "Peak memory measured locally, then the job raised to 4 GB; it stays within Cloud Run's free tier."
-            },
-            {
               "probleme": "Gemini is often overloaded at night: in the first week its weaker backup model wrote 6 editions out of 7, and a quota failure left one edition without AI.",
-              "solution": "Comparison with Nemotron (NVIDIA, free, no daily quota) on a real edition: less faithful to the instructions than Gemini Flash, but better than its backup. Nemotron therefore became Gemini's backup. End-to-end trials set its settings: no reasoning (otherwise the newspaper timed out two times out of three), streamed answers, at most 10 minutes a night, and every handover flagged in the report."
+              "solution": "Comparison with Nemotron (NVIDIA, free, no daily quota) on a real edition: less faithful to the instructions than Gemini Flash, but better than its backup, so it took its place. End-to-end trials set its settings: no reasoning, streamed answers, at most 10 minutes a night, every handover flagged in the report."
             },
             {
               "probleme": "Always the same sources, and an incoherent report: a Nature newsletter mixed the water used by AI, the Arctic and Iran, and a short story was told as news.",
-              "solution": "Multi-topic newsletters and fiction are dropped at collection time, at most one article per source in each edition, a penalty for a source kept on the previous days, and writing rules (one topic per report, definitions only for technical terms, missing information stated). A reader portrait, written in the app, guides the AI."
+              "solution": "Multi-topic newsletters and fiction are dropped at collection time, at most one article per source in each edition, and a penalty for a source kept on the previous days. Writing rules (one topic per report, missing information stated) and a reader portrait guide the AI."
             },
             {
               "probleme": "Misfiled articles (an attack in Yemen filed under “motorcycles”, a national paper filed under “region”).",
@@ -1007,19 +952,11 @@
             },
             {
               "probleme": "A voice that was hard to understand: the English voice used for foreign words broke up the sentence, pauses fell in the wrong place and syllables were swallowed (the “wear” in streetwear, an unintelligible “Formula One”, “a the Guardian”).",
-              "solution": "Samples compared by ear, changing a single setting at a time (filter, speed, pauses, articulation). A single French voice, slower, with a pause at every comma; English words are converted into close French sounds and every syllable is pronounced; a small editable pronunciation dictionary; and instructions to the AI (French names when they exist, never “The” before a name)."
-            },
-            {
-              "probleme": "The calendar and tasks were read by the phone's voice, not the radio's.",
-              "solution": "The same voice runs offline on the phone (sherpa-onnx). It was silent at first: a 32-bit phone, then a library version that no longer pronounced these voices; the phone logs showed the cause, and a test prevents both errors from coming back."
+              "solution": "Samples compared by ear, changing a single setting at a time (filter, speed, pauses, articulation). The result: a single French voice, slower, English words converted into close French sounds, and an editable pronunciation dictionary."
             },
             {
               "probleme": "Going from 72 to 188 sources: much longer collection and duplicate detection (2,962 articles, 104 s for duplicates alone).",
               "solution": "Identical headlines grouped before computing, computation limited to the start of each article, results kept from one night to the next; every stage is timed in the edition report."
-            },
-            {
-              "probleme": "With so many sources, picking the right articles: avoiding repeats without burying background topics under the news.",
-              "solution": "A reliability score per source, gradual weights (freshness fading over 5 days for news, 15 days for interests), importance growing with the number of similar headlines, and articles already broadcast left out. For each story, the article kept is the one from the most reliable free source."
             }
           ],
           "role": "Project carried out on my own.",

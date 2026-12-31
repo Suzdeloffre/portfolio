@@ -279,11 +279,12 @@ Projet personnel commencé en mai 2026. En décembre 2026, j'ai fait le constat 
 ### fonctionnalites
 
 - Heure entourée d'une jauge de la journée : la lanterne de la pie marque l'instant présent.
-- Messages (SMS, WhatsApp, Discord) lisibles en entier ; le panneau garde sa taille et défile, un petit triangle signale qu'il reste quelque chose à lire.
+- Messages (SMS, WhatsApp, Discord) lisibles en entier ; le panneau garde sa taille et défile, un petit triangle signale qu'il reste quelque chose à lire. Un appui ouvre l'application pour répondre, et le mode « Ne pas déranger » est respecté.
 - Journée et cinq tâches lues dans mon application LifeQuest, à cocher depuis l'accueil, avec les dernières données gardées hors connexion.
 - Écran de veille assorti : un hublot, puis l'heure et le nom du prochain rendez-vous.
 - « Autre chose… » : pour ouvrir une autre application, il faut taper son nom ; rien n'est suggéré.
-- Page des transports conservée : trains Besançon – Belfort en temps réel, bus de Belfort, bus et tram de Besançon.
+- Page des transports conservée : trains Besançon – Belfort en temps réel (SNCF) avec compte à rebours, prochain train mis en évidence et couleur selon la gare de départ ; bus de Belfort (Optymo) et bus et tram de Besançon (Ginko), avec filtres par boutons et arrêts choisis dans l'application.
+- Verrouillage de l'écran.
 
 ### defis
 
@@ -444,7 +445,7 @@ Application Android au style steampunk : à 10 h, une lettre s'ouvre sur un jour
 
 ### resume
 
-Journal personnel pour Android. À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF des années 1930. Le dimanche, l'émission se termine par l'horoscope de la semaine (calculé d'après les astres, pour le divertissement). La radio s'écoute sur le téléphone ou sur l'enceinte de la maison, jouée par le serveur.
+Journal personnel pour Android. À 10 h, une lettre arrive : elle s'ouvre sur une « une » de 10 articles choisis parmi 207 flux RSS de 24 thèmes (région Bourgogne-Franche-Comté, France, international, sciences, économie, art, voyage…), dont 3 dossiers détaillés (qui, quoi, où, quand, pourquoi, conséquences) croisés entre plusieurs sources, et sur une émission de radio d'une dizaine de minutes au ton soutenu de la TSF des années 1930. Le dimanche, l'émission se termine par l'horoscope de la semaine (calculé d'après les astres, pour le divertissement). La radio s'écoute sur le téléphone ou sur l'enceinte de la maison, jouée par le serveur. Une seule voix, la même sur le serveur et sur le téléphone, lit tout.
 
 ### contexte
 
@@ -571,7 +572,7 @@ Je n'utilise plus ToDoToday : LifeQuest a pris le relais, avec le même modèle 
 
 - id: 8
 - groupe: personnel
-- statut: en service sur mon PC, toujours en développement
+- statut: en service sur mon serveur maison, toujours en développement
 - annee: 2026
 - titre: LifeQuest : un ERP personnel gamifié, en microservices
 - titreCourt: LifeQuest
@@ -588,11 +589,11 @@ ERP personnel gamifié dans un univers médiéval : agenda, tâches, projets, no
 
 ### resume
 
-Application web organisée en microservices (planning, notes, maison, finances, progression, IA) derrière une passerelle. Chaque service a sa base PostgreSQL et communique par événements avec NATS JetStream. Les champs sensibles sont chiffrés par utilisateur. L'interface est une carte de château dont chaque salle ouvre un module.
+Application qui réunit gestion de projets, inventaires, budget, tâches et agenda, avec un système de jeu pour la motivation, pour éviter de multiplier les applications. C'est une application web organisée en microservices (planning, notes, maison, finances, progression, IA) derrière une passerelle. Chaque service a sa base PostgreSQL et communique par événements avec NATS JetStream. Les champs sensibles sont chiffrés par utilisateur. L'interface est une carte de château dont chaque salle ouvre un module.
 
 ### contexte
 
-Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et l'application Android ToDoToday. Il tourne sur mon PC avec Docker Compose et sert au quotidien.
+Projet personnel commencé en décembre 2026 pour remplacer mon ancien « LIFE OS » et l'application Android ToDoToday. Il tourne sur mon serveur maison avec Docker Compose (sur mon PC jusqu’au 17 décembre) et sert au quotidien.
 
 ### objectifs
 
@@ -624,7 +625,7 @@ Projet personnel : cahier des charges, architecture, découpage du travail entre
 
 ### evolutions
 
-En service sur mon PC depuis décembre 2026. La suite : l'application mobile avec Capacitor et la synchronisation avec Google Agenda.
+En service depuis décembre 2026, sur mon serveur maison depuis le 17 décembre. La suite : l'application mobile avec Capacitor et la synchronisation avec Google Agenda.
 
 ### traces
 

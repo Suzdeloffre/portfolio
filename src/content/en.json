@@ -700,11 +700,12 @@
           ],
           "fonctionnalites": [
             "Clock surrounded by a gauge of the day: the magpie's lantern marks the present moment.",
-            "Messages (SMS, WhatsApp, Discord) readable in full; the panel keeps its size and scrolls, and a small triangle shows there is more to read.",
+            "Messages (SMS, WhatsApp, Discord) readable in full; the panel keeps its size and scrolls, and a small triangle shows there is more to read. A tap opens the app to reply, and “Do not disturb” mode is respected.",
             "The day and five tasks read from my LifeQuest app, ticked from the home screen, with the latest data kept offline.",
             "Matching lock screen: a porthole, then the time and name of the next appointment.",
             "\"Something else…\": to open another app, you type its name; nothing is suggested.",
-            "Transport page kept: real-time Besançon – Belfort trains, Belfort buses, Besançon buses and trams."
+            "Transport page kept: Besançon – Belfort trains in real time (SNCF) with a countdown, the next train highlighted and a colour for each departure station; Belfort buses (Optymo) and Besançon buses and trams (Ginko), with filter buttons and stops chosen in the app.",
+            "Screen locking."
           ],
           "defis": [
             {
@@ -912,7 +913,7 @@
         "summary": "Steampunk-style Android app: at 10 a.m. a letter opens on a 10-article newspaper and a period radio show of about ten minutes, to listen to on the phone or on the speaker at home.",
         "stamp": "timbre5",
         "details": {
-          "resume": "Personal newspaper for Android. At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. On Sundays, the show ends with the horoscope for the week (calculated from the stars, for entertainment). The radio can be listened to on the phone or on the speaker at home, played by the server.",
+          "resume": "Personal newspaper for Android. At 10 a.m. a letter arrives: it opens on a “front page” of 10 articles chosen from 207 RSS feeds across 24 themes (Bourgogne-Franche-Comté region, France, international, science, economy, art, travel…), including 3 detailed reports (who, what, where, when, why, consequences) cross-checked across several sources, and on a radio show of about ten minutes in the formal tone of 1930s wireless. On Sundays, the show ends with the horoscope for the week (calculated from the stars, for entertainment). The radio can be listened to on the phone or on the speaker at home, played by the server. A single voice, the same on the server and on the phone, reads everything.",
           "contexte": "Personal project started on 2 December 2026, in development. The Android app connects with Retrofutur through a ContentProvider. A server prepares each edition overnight and updates it at 9:30 a.m. if important news has come in. Version 3 in service since 10 December 2026.",
           "objectifs": [
             "Replace opening news apps with a short newspaper, chosen in advance, to listen to or read in the morning.",
@@ -1039,7 +1040,7 @@
         "id": "lifequest",
         "numId": 8,
         "groupe": "personnel",
-        "statut": "running on my PC, still in development",
+        "statut": "running on my home server, still in development",
         "annee": "2026",
         "title": "LifeQuest: a gamified personal ERP built as microservices",
         "shortTitle": "LifeQuest",
@@ -1073,8 +1074,8 @@
         "summary": "Gamified personal ERP in a medieval setting: calendar, tasks, projects, notes, inventories, finances, with XP, gold and quests.",
         "stamp": "timbre2",
         "details": {
-          "resume": "Web application organised as microservices (planning, notes, household, finances, progression, AI) behind a gateway. Each service has its own PostgreSQL database and communicates through events with NATS JetStream. Sensitive fields are encrypted per user. The interface is a castle map where each room opens a module.",
-          "contexte": "Personal project started in December 2026 to replace my former “LIFE OS” and the ToDoToday Android app. It runs on my PC with Docker Compose and is used daily.",
+          "resume": "An app that brings together project management, inventories, budget, tasks and calendar, with a game system for motivation, to avoid piling up apps. It is a web application organised as microservices (planning, notes, household, finances, progression, AI) behind a gateway. Each service has its own PostgreSQL database and communicates through events with NATS JetStream. Sensitive fields are encrypted per user. The interface is a castle map where each room opens a module.",
+          "contexte": "Personal project started in December 2026 to replace my former “LIFE OS” and the ToDoToday Android app. It runs on my home server with Docker Compose (on my PC until 17 December) and is used daily.",
           "objectifs": [
             "Bring the calendar, tasks, notes, inventories and budget together in a single application.",
             "Keep sensitive data encrypted and send nothing outside.",
@@ -1103,7 +1104,7 @@
             }
           ],
           "role": "Personal project: specifications, architecture, splitting the work between AI agents (Claude Code), review, testing and deployment.",
-          "evolutions": "Running on my PC since December 2026. Next: the mobile app with Capacitor and Google Calendar sync.",
+          "evolutions": "In use since December 2026, on my home server since 17 December. Next: the mobile app with Capacitor and Google Calendar sync.",
           "traces": [
             {
               "src": "/images/traces/lifequest-chateau.webp",
